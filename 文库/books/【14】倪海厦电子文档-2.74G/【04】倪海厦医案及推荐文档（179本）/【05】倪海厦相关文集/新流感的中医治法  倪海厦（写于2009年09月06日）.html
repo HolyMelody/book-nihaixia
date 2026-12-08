@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新流感的中医治法  倪海厦（写于2009年09月06日）</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">文集与评论<small>新流感的中医治法  倪海厦（写于2009年09月06日）</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>新流感的中医治法  倪海厦（写于2009年09月06日）</h1>
+    <div class="sub">专题文章、事实评论、疾病专题、讲稿随笔与真言。</div>
+    <div class="badges"><span class="badge">文集与评论</span><span class="badge">2 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>新流感的中医治疗法倪海厦</p>
+<p>有鉴于台湾人民受到新流感的威胁，以西医药至上的台湾政府又无能于处理，为了配合世卫组织提出的治疗方式，只知道一眛的使用西药克流感与尽快的生产疫苗，这些人民期盼的抗病毒药物与疫苗等，实际上不但无效于治疗新流感，甚至于有人会因此而丧失生命，再加上现在陆续的出现有无辜的百姓因为得到新流感而失去生命，已经证明西药是无效的，由于政府领导的方向是错误的，所以我必须要提出修正，否则我保证必将继续出现死亡案例，不会终止的</p>
+<p>新流感的中医治疗方式如下:</p>
+<p>第一  : 当你得到感冒时，出现身体肌肉关节疼痛、咳嗽、无汗、发烧、没有胃口、呼吸困难等症状时，请服用大青龙汤，如果使用科学中药，请买仙丰牌GMP 厂所生产的粉剂，成人服用五克，小孩减半，婴儿再减半，如果是买到胶囊装的，成人请服用七颗，小孩四颗，婴儿二颗但是需要打开胶囊将粉剂溶于温水中或是母奶中，让他吞服</p>
+<p>如果买不到粉剂，可以使用汤剂，处方如下:</p>
+<p>麻黄三钱杏仁五钱石膏八钱炙甘草五钱桂枝五钱生姜二片红枣十二枚打碎(有做过心脏手术的病人不可以用麻黄,请改用荆芥五钱,防风三钱,浮萍三钱来取代麻黄.)用六碗水大火快煮成二碗，汤成后立刻关火，待温时空腹喝第一碗，如果一小时内汗出烧退咳止，就不须要喝第二碗，如果三小时内无出汗，就再喝第二碗，汗出时就不用再喝了，当身体出汗时须待静室中，等到出汗自然停止后，再出房间，切不可以出汗时吹到风，如此病毒将无法排尽,还会再发的。 成人每次一碗，小孩每次半碗，婴儿每次四分之一碗， 记住一旦汗出，就不用再喝第二碗了，因为已经好转了，再喝恐怕伤到津液。一般病人在服药后第二天中午时会感到很饿，胃口大开，这就表示你已经恢复正常了</p>
+<p>第二  : 如果出现恶心、呕吐、下利等症状时，这是因为当病在表时失去治疗时机，以致病毒进入肠胃所造成的症状，此时可以服用生姜泻心汤，如果同时伴随着有忽冷、忽热的症状出现时，表示病毒是进入淋巴系统，这是小柴胡汤证，大家可以去买科中粉剂来服用。剂量跟上面服用大青龙汤是一样的</p>
+<p>第三  : 如果病人出现极度呼吸困难，送急诊又无法解决时，请立刻让病人服用大青龙汤，如果从一出现呼吸困难时就开始吃大青龙汤的话，病人应该立刻就恢复过来了，如果还是无法恢复，再送急诊也不迟</p>
+<p>我将密切的替大家注意新流感的发展，一但出现新的症状时，我就立刻在这里做更新处方的动作，请民众安心，不需要害怕，这种新流感虽然传染力很强，但是本身是不具有杀伤力的，只要处理得当，是很容易被治愈的，上述的处方，不单是可以治疗新流感，同时也可以治疗一般的流行性感冒的，请大家安心的使用，我保证绝对没有任何副作用存在</p>
+<p>任何对病人有利的治疗，我就要做，任何会伤害病人的治疗，我就反对，这是当医师的天职。现在事实上已经证明台湾西医师们的态度是，宁可看到病人死去，也坚决不会使用中药来给病人在死亡前的最后一线机会，真是烂到无以附加了</p>
+<p>汉唐中医倪海厦谨记于佛州2009 年09 月06 日</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-麻黄">麻黄<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-感冒">感冒<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-生姜">生姜<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-小柴胡汤">小柴胡汤<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-生姜泻心汤">生姜泻心汤<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-咳嗽">咳嗽<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-桂枝">桂枝<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-石膏">石膏<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-柴胡">柴胡<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">文集与评论</span><a href="../【03】倪海厦事实评论/01事实评论一.html">01事实评论一</a></li><li><span class="tag">文集与评论</span><a href="../【03】倪海厦事实评论/02事实评论二.html">02事实评论二</a></li><li><span class="tag">文集与评论</span><a href="../【03】倪海厦事实评论/03事实评论三.html">03事实评论三</a></li><li><span class="tag">文集与评论</span><a href="《梁冬对话倪海厦七讲合集》.html">《梁冬对话倪海厦七讲合集》</a></li><li><span class="tag">文集与评论</span><a href="../【02】倪海厦专题/乳癌篇.html">乳癌篇</a></li><li><span class="tag">文集与评论</span><a href="倪師講解針灸（橫版-至dvd2孔最）.html">倪师讲解针灸（横版-至dvd2孔最）</a></li><li><span class="tag">文集与评论</span><a href="倪海厦36条真言.html">倪海厦36条真言</a></li><li><span class="tag">文集与评论</span><a href="【文】倪海厦文集(2006年06月06日).html">倪海厦文集(2006年06月06日)</a></li></ul></section>
+  <nav class="pager"><a href="../【07】其他中医书籍/十问问诊单.html">← 十问问诊单</a><a href="汉唐中医文章集锦1.html">汉唐中医文章集锦1 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 2 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

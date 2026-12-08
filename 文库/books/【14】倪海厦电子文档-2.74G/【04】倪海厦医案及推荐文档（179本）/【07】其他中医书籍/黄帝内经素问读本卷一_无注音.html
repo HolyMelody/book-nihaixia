@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黄帝内经素问读本卷一_无注音</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>黄帝内经素问读本卷一_无注音</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>黄帝内经素问读本卷一_无注音</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">11 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>黄帝内经 ‧ 素问读本卷一</p>
+<p>上古天真论篇第一</p>
+<p>昔在黄帝，生而神灵，弱而能言，幼而徇齐，长而敦敏，成而登天。迺问于天师曰：余闻上古之人，春秋皆度百岁，而动作不衰；今时之人，年半百而动作皆衰者，时世异耶，人将失之耶？歧伯对曰：上古之人，其知道者，法于阴阳，和于术数，食饮有节，起居有常，不妄作劳，故能形与神俱，而尽终其天年，度百岁乃去。今时之人不然也，以酒为浆，以妄为常，醉以入房，以欲竭其精，以耗散其真，不知持满，不时御神，务快其心，逆于生乐，起居无节，故半百而衰也</p>
+<p>夫上古圣人之教下也，皆谓之虚邪贼风，避之有时，恬惔虚无，真气从之，精神内守，病安从来 。是以志闲而少欲，心安而不惧，形劳而不倦，气从以顺，各从其欲 ，皆得所愿。故美其食，任其服，乐其俗，高下不相慕 ，其民故曰朴。是以嗜欲不能劳其目，淫邪不能惑其心，愚智贤不肖不惧于物，故合于道。所以能年皆度百岁，而动作不衰者，以其德全不危也</p>
+<p>帝曰：人年老而无子者，材力尽耶，将天数然也？歧伯曰：</p>
+<p>女子七岁。肾气盛，齿更发长；二七而天癸至，任脉通，太冲脉盛，月事以时下，故有子；三七，肾气平均，故真牙生而长极；四七，筋骨坚 ，发长极，身体盛壮；五七，阳明脉衰，面始焦，发始堕；六七，三阳脉衰于上，面皆焦，发始白；七七，任脉虚，太冲脉衰少，天癸竭，地道不通，故形坏而无子也</p>
+<p>丈夫八岁，肾气实，发长齿更；二八，肾气盛，天癸至，精气溢写，阴阳和，故能有子；三八，肾气平均，筋骨劲强，故真牙生而长极；四八， 筋骨隆盛，肌肉满壮；五八，肾气衰，发堕齿槁；六八，阳气衰竭于上，面焦，发鬓颁白；七八，肝气衰，筋不能动，天癸竭，精少，肾藏衰，形体皆极；八八，则齿发去，肾者主水，受五藏六府之精而藏之，故五藏盛，乃能写。今五藏皆衰，筋骨解堕，天癸尽矣。故发鬓白，身体重，行步不正，而无子耳</p>
+<p>帝曰：有其年已老而有子者何也？歧伯曰：此其天寿过度，气脉常通，而肾气有余也。此虽有子，男不过尽八八，女不过尽七七，而天地之精气皆竭矣。帝曰：夫道者年皆百数，能有子乎？歧伯曰：夫道者能却老而全形身，年虽寿，能生子也</p>
+<p>黄帝曰：余闻上古有真人者，提挈天地，把握阴阳，呼吸精气，独立守神，肌肉若一，故能寿敝天地 ，无有终时，此其道生中古之时，有至人者，淳德全道，和于阴阳，调于四时，去世离俗，积精全神，游行天地之间，视听八达之外，此盖益其寿命而强者也，亦归于真人</p>
+<p>其次有圣人者，处天地之和，从八风之理，适嗜欲于世俗之间。无恚嗔之心，行不欲离于世，被服章，举不欲观于俗，外不劳形于事，内无思想之患，以恬愉为务，以自得为功，形体不敝，精神不散，亦可以百数</p>
+<p>其次有贤人者，法则天地，象似日月，辨列星辰，逆从阴阳，分别四时，将从上古，合同于道，亦可使益寿而有极时四气调神大论篇第二</p>
+<p>春三月，此谓发陈，天地俱生，万物以荣 ，夜卧早起，广步于庭，被发缓形，以使志生，生而勿杀 ，予而勿夺，赏而勿罚，此春气之应，养生之道也。逆之则伤肝 ，夏为寒变，奉长者少</p>
+<p>夏三月，此谓蕃秀，天地气交，万物华实 ，夜卧早起，无厌于日，使志无怒，使华英成秀，使气得泄 ，若所爱在外，此夏气之应，养长之道也。逆之则伤心，秋为痎疟，奉收者少，冬至重病</p>
+<p>秋三月，此谓容平，天气以急，地气以明 ，早卧早起，与鸡俱兴，使志安宁，以缓秋刑，收敛神气 ，使秋气平，无外其志，使肺气清，此秋气之应，养收之道也 ，逆之则伤肺，冬为飧泄，奉藏者少</p>
+<p>冬三月，此谓闭藏，水冰地坼，无扰乎阳 ，早卧晚起，必待日光，使志若伏若匿，若有私意，若已有得 ，去寒就温，无泄皮肤使气亟夺，此冬气之应，养藏之道也。逆之则伤肾，春为痿厥，奉生者少</p>
+<p>天气清净光明者也，藏德不止，故不下也。天明则日月不明，邪害空窍，阳气者闭塞，地气者冒明 ，云雾不精，则上应白露不下。交通不表，万物命故不施，不施则名木多死。恶气不发，风雨不节，白露不下，则菀稿一不荣。贼风数至，暴雨数起，天地四时不相保，与道相失，则未央绝灭。唯圣人从之，故身无奇病，万物不失，生气不竭</p>
+<p>逆春气，则少阳不生，肝气内变。逆夏气，则太阳不长，心气内洞。逆秋气，则太阴不收，肺气焦满 。逆冬气，则少阴不藏，肾气独沈。夫四时阴阳者，万物之根本也。所以圣人春夏养阳，秋冬养阴，以从其根，故与万物沈浮于生长之门。逆其根，则伐其本，坏其真矣</p>
+<p>故阴阳四时者，万物之终始也，死生之本也，逆之则灾害生，从之则苛疾不起，是谓得道。道者，圣人行之，愚者佩之</p>
+<p>从阴阳则生。逆之则死，从之则治，逆之则乱 。反顺为逆，是谓内格。是故圣人不治已病，治未病，不治已乱，治未乱，此之谓也。夫病已成而后药之，乱已成而后治之，譬犹渴而穿井，斗二而铸锥，不亦晚乎</p>
+<p>一原文为「藁」，系「稿」之异体字</p>
+<p>一原文作「 ￿」，系「斗」之异体字生气通天论篇第三</p>
+<p>黄帝曰：夫自古通天者，生之本，本于阴阳，天地之间，六合之内，其气九州九窍五藏十二节，皆通乎天气。其生五，其气三，数犯此者，则邪气伤人，此寿命之本也</p>
+<p>苍天之气清净，则志意治，顺之则阳气固，虽有贼邪，弗能害也，此因时之序。故圣人传精神，服天气，而通神明。失之则内闭九窍，外壅肌肉，卫气散解，此谓自伤，气之削也</p>
+<p>阳气者若天与日，失其所，则折寿而不彰，故天运当以日光明。是故阳因而上，卫外者也。因于寒 ，欲如运枢，起居如惊，神气乃浮。因于暑，汗烦则喘喝，静则多言，体若燔炭，汗出而散。因于湿，首如裹，湿热不攘，大筋緛短，小筋弛长，緛短为拘，弛长为痿。因于气，为肿，四维相代，阳气乃竭</p>
+<p>阳气者，烦劳则张，精绝，辟积于夏，使人煎厥。目盲不可以视，耳闭不可以听，溃溃乎若坏都，汨汨乎不可止</p>
+<p>阳气者，大怒则形气绝，而血菀于上，使人薄厥。有伤于筋纵，其若不容。汗出偏沮，使人偏枯。汗出见湿，乃生痤疿</p>
+<p>高梁之变，足生大丁，受如持虚。劳汗当风 ，寒薄为皶，郁乃痤</p>
+<p>阳气者，精则养神，柔则养筋。开阖不得 ，寒气从之，乃生大偻。陷脉为瘘 ，留连肉腠。俞气化薄，传为善畏，及为惊骇</p>
+<p>荣气不从，逆于肉理，乃生痈肿。魄汗未尽，形弱而气烁，穴俞以闭，发为风疟。故风者 ，百病之始也，清静则肉腠闭拒，虽有大风苛毒，弗之能害，此因时之序也。故病久则传化，上下不并，良医弗为。故阳畜积病死，而阳气当隔 ，隔者当写，不亟正治，粗乃败之</p>
+<p>故阳气者，一日而主外，平旦人气生，日中而阳气隆，日西而阳气已虚，气门乃闭。是故暮而收拒，无扰筋骨，无见雾露，反此三时，形乃困薄</p>
+<p>歧伯曰：阴者，藏精而起亟也，阳者，卫外而为固也。阴不胜其阳，则脉流薄疾，并乃狂。阳不胜其阴，则五藏气争，九窍不通。是以圣人陈阴阳，筋脉和同，骨髓坚固，气血皆从</p>
+<p>如是，则内外调和，邪不能害，耳目聪明，气立如故</p>
+<p>风客淫气，精乃亡，邪伤肝也。因而饱食 ，筋脉横解，肠澼为痔。因而大饮，则气逆。因而强力，肾气乃伤，高骨乃坏</p>
+<p>凡阴阳之要，阳密乃固，两者不和，若春无秋 ，若冬无夏，因而和之，是谓圣度。故阳强不能密，阴气乃绝 ，阴平阳秘，精神乃治，阴阳离决，精气乃绝，因于露风，乃生寒热</p>
+<p>是以春伤于风，邪气留连，乃为洞泄。夏伤于暑，秋为痎疟。秋伤于湿，上逆而欬，发为痿厥。冬伤于寒，春必温病</p>
+<p>四时之气，更伤五藏</p>
+<p>阴之所生，本在五味，阴之五宫，伤在五味。是故味过于酸，肝气以津，脾气乃绝。味过于咸，大骨气劳，短肌，心气抑。味过于甘，心气喘满，色黑肾气不衡 。味过于苦，脾气不濡，胃气乃厚。味过于辛，筋脉沮弛，精神乃央。是故谨和五味，骨正筋柔，气血以流，腠理以密，如是，则骨气以精，谨道如法，长有天命金匮真言论篇第四</p>
+<p>黄帝问曰：天有八风 ，经有五风，何谓？歧伯对曰：八风发邪，以为经风，触五藏，邪气发病。所谓得四时之胜者，春胜长夏，长夏胜冬，冬胜夏，夏胜秋，秋胜春，所谓四时之胜也</p>
+<p>东风生于春，病在肝，俞在颈项；南风生于夏，病在心，俞在胸胁；西风生于秋， 病在肺，俞在肩背；北风生于冬，病在肾，俞在腰股；中央为土，病在脾，俞在脊。故春气者病在头，夏气者病在藏，秋气者病在肩背，冬气者病在四支。故春善病鼽衄，仲夏善病胸胁，长夏善病洞泄寒中，秋善病风疟，冬善病痺厥。故冬不按𫏋，春不鼽衄，春不病颈项，仲夏不病胸胁，长夏不病洞泄寒中，秋不病风疟，冬不病痺厥，飧泄而汗出也。夫精者身之本也。故藏于精者春不病温。夏暑汗不出者，秋成风疟。此平人脉法也</p>
+<p>故曰：阴中有阴，阳中有阳。平旦至日中，天之阳，阳中之阳也；日中至黄昏 ，天之阳，阳中之阴也；合夜至鸡鸣，天之阴，阴中之阴也；鸡鸣至平旦，天之阴，阴中之阳也。故人亦应之</p>
+<p>夫言人之阴阳，则外为阳，内为阴。言人身之阴阳，则背为阳，腹为阴。言人身之藏府中阴阳。则藏者为阴，府者为阳</p>
+<p>肝心脾肺肾五藏，皆为阴。胆胃大肠小肠膀胱三焦六府，皆为阳。所以欲知阴中之阴、阳中之阳者，何也，为冬病在阴，夏病在阳，春病在阴，秋病在阳，皆视其所在 ，为施针石也。故背为阳，阳中之阳，心也；背为阳，阳中之阴，肺也；腹为阴，阴中之阴，肾也；腹为阴 ，阴中之阳，肝也；腹为阴，阴中之至阴，脾也。此皆阴阳表里内外雌雄相输应也，故以应天之阴阳也</p>
+<p>帝曰：五藏应四时 ， 各有收受乎？歧伯曰：有。东方青色，入通于肝，开窍于目，藏精于肝，其病发惊骇 ，其味酸，其类草木，其畜鸡，其谷麦 ，其应四时，上为岁星，是以春气在头也，其音角，其数八，是以知病之在筋也，其臭臊</p>
+<p>南方赤色，入通于心，开窍于耳，藏精于心，故病在五藏，其味苦，其类火，其畜羊，其谷黍，其应四时，上为荧惑星，是以知病之在脉也，其音征，其数七，其臭焦</p>
+<p>中央黄色，入通于脾，开窍于口，藏精于脾，故病在舌本，其味甘，其类土，其畜牛，其谷稷，其应四时，上为镇星，是以知病之在肉也，其音宫，其数五，其臭香</p>
+<p>西方白色，入通于肺，开窍于鼻，藏精于肺，故病在背其味辛，其类金，其畜马，其谷稻，其应四时，上为太白星，是以知病之在皮毛也，其音商，其数九，其臭腥</p>
+<p>北方黑色，入通于肾，开窍于二阴，藏精于肾，故病在谿，其味咸，其类水，其畜彘，其谷豆，其应四时，上为辰星，是以知病之在骨也，其音羽，其数六，其臭腐</p>
+<p>故善为脉者，谨察五藏六府，一逆一从，阴阳表里，雌雄之纪，藏之心意，合心于精，非其人勿教 ，非其真勿授，是谓得道</p>
+  </div>
+  <section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="中医象数思维是提高悟性的关键档.html">中医象数思维是提高悟性的关键</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li></ul></section>
+  <nav class="pager"><a href="黄帝内经白话文.html">← 黄帝内经白话文</a><a href="黄帝外经.html">黄帝外经 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 11 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

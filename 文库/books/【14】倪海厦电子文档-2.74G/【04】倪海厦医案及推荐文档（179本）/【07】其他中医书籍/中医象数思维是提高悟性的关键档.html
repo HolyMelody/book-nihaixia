@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中医象数思维是提高悟性的关键档</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>中医象数思维是提高悟性的关键档</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>中医象数思维是提高悟性的关键档</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">3 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>李洪渊</p>
+<p>中医象数思维是提高悟性的关键</p>
+<p>山西中医学院</p>
+<p>什么是象数？简单的理解就是宇宙万物的内在的规律是数字的变化，而这种变化我们难以用数字表达，只能用“象”（图象、表象）表达。阴阳的变化就是最基本的形式，比如阳以白色表示，阴以黑色表示，黑白电视机屏幕有520625（625X833）个象素，能显示2520625 幅图象。每一个图象本质都是一个由０和１构成的二进位制的数字，不要小看这个520625，这不是指的数字，而是指的位数，亿位只是9 位数，５０多万位的数字是巨大的，它们的变化用数字是难以表达的，人的大脑也不能认识的，但由它构成的图像我们却可以一眼看清是什么，在《大唐圣教序》中讲到的“窥天鉴地，庸愚不惑，形潜莫睹，在智犹迷”，用象来表达，庸愚的人也明白，用数字来表达，智者也会迷惑，即使是这些象也是庞大的，即使全人类不做别的事，专门分工去看，也看不完。人类遗传信息远比电视银屏复杂，更是无法穷尽。我们的这个世界每时每刻发生的事情，也是这种内在数字模式在起作用，也就是说是阴阳的变化决定了我们的这个世界，所以用阴阳理论认识世界是最接近本质的，最朴素的就是最真实的</p>
+<p>中国人和西方人的思维模式不同。我们的祖先，对无穷有一个清醒的认识。“天至广不可度，地至大不可量”，“五色之变，不可胜视”，“五味之美，不可胜极”</p>
+<p>（《素问?六节藏象论》）；“五声之变，不可胜听”，“奇正之变，不可胜穷”</p>
+<p>（《孙子兵法》）； “天地阴阳者，不以数推，以象之谓也”（《素问?五运行大论》）古人很清楚，对于大数领域，（如对生命的研究）不能用有限数学，不能用极限数学，不能用实证数学，而必须用易数学，用象数学</p>
+<p>穷尽无数相对真理，去接近绝对真理，则是一个填不满的认识论陷井，一个可望不可及的海市蜃楼。假定我们开头讲的电视银屏发了疯，以每秒一亿亿次（1016）的速度显示，运转320 亿年（1018 秒），也只显示了不到2112 幅，对2520625 幅的显示极限，还刚刚起步，根本谈不上趋近。因此中医的理论体系，并不是精确的，它是在建立一种模式，这种模式就以阴阳为纲，以六气为纲，这种模式使得我们能直观的分析清楚事实的真象，但是现在的中医学研究方向，尤其是中西医结合研究试图用精确的用简单的数学方式去认识中医，方向错误。对中医理论的认识，如果不警觉，很容易掉进这种陷阱。华夏文明给我们的文化遗产中，不仅有医学实践，而且有医学的系统的完备的理论。这是一块和氏之壁，是盖世无双的国宝。古中医学只有能为今用才有价值，今人只有借鉴古人才会少走弯路，避开陷井。因此对古代中医的正确认识与理解是学习中医的必经之路</p>
+<p>道家对世界的认识是东方文化的源头，与中医是一脉相承的。宇宙由三部分组成，气，数和象。三者共存，不可分开。人通过象认识气数，而象有“无”和“有”的分别，人的感官不能直接感知的客观存在为无，可直接感知的客观存在为有。不能用语言表达其象的客观存在为常，或恒，可以用语言表达其象的客观存在为特化。所有具体的道、名、气、数，都是特化的</p>
+<p>气，或能量，是客观存在。物质只是能量的一种较为稳固的特化形态。物质和能量相互转化的例子，在高能物理中屡见不鲜（E 能量=M 质量c 光速2）。宇宙最初只有能，没有物质。世界上繁多的物种，是宇宙诞生后，在150 亿年中，按２的Ｎ次方序列，阴阳二气演变到今天而形成。《周易参同契》讲“体本一元”即此。中医认为的“气一元论”，宇宙是一气所化生也是讲这个对世界的最根本的认识，而“聚则成形，散则化气”，是讲能量与物质的转化关系</p>
+<p>数字的变化是有规律的，这个规律表达信息的变化，能量根据数字信息指令改变其象（形式或态势），信息按其程序工作。《素问?五常政大论》讲，“气始而生化，气散而有形，气布而番育，气终而象变”。信息和能量同在。信息是主导，能量是基础</p>
+<p>没有孤立的信息，也没有孤立的能量。所谓纯信息，是全部能量只用作信息载体的信息能量共生体。正因为其共生，我国古代的许多作者未将它们作明显分别。比如真一之气，点明一与气共生。但有时字面言气，而实指真一。当然也有言数而指气的情况</p>
+<p>我国古代科技理论认为，整个宇宙，只有一个常道。信息是全息的，人是小宇宙，宇宙是大人身。能量不灭，信息不灭。《老子》称“周行而不殆”。能量可以转换，它在常名的层次守恒。信息可转录，所有信息都是常道的复制品。《参同契》称作“道无形象，真一难图。变而分布，各自独居”。宇宙按着常道的工作程序演变</p>
+<p>存在于客观的指令信息叫精，存在于主观的指令信息叫神，意也是存在于主观的指令信息，神与意的区别在于，神是非工作态的主观信息，意是工作态的主观指令。意即意念，包括意识和下意识两类。意识指意之可言部分，下意识指意之不可尽言的部分</p>
+<p>意念指挥能量作功，就是气功，是自我的身心锻炼方法象数，我们通常称周易，大易。周不是姓氏，不是朝代名，而是周行，即《老子》的“周行而不殆”。易，有人作变化解。有学派认为“日月为易”。易是日月在天赤道带屈伸往来的数学模式。易数模式，乾坤坎离，坎离，八卦纳甲，辟卦，乾卦，屯蒙，六十卦等无一不和天文历法有关。《周易系辞》说，“天地设位，而易行乎其中”，“悬象著明，莫大乎日月”，“天垂象见吉凶，圣人象之”，“易者象也，象也者像也”。无穷的宇宙（宇，空间，“蒙东西南北”；宙，时间，“含古今旦暮”），不能用有限领域的精确数学表示，只能用易象数学，比类取象，以简驭繁。懂此，国君可以明堂布政，国无害道；医家可以辨证施治，妙手回春；丹家可以归根返元，化形而仙；艺人可以成竹在胸，形神兼备；将帅可以运筹帷幄，千里决胜</p>
+<p>宇宙浩茫无垠，不可尽知，宇宙信息同源，且具有全息性。处理这种无限领域的问题，有限领域的方法不适用。我国古代，采用少量模式，比类取象，有效处理纷繁复杂的无限领域的问题。常常采用的模式，主要有太极，二仪（阴阳），三家（三五，气数象，精气神），四时（春夏秋冬，龙雀虎龟），五行（金木水火土），八卦（乾坤坎离艮震巽兑），十天干（甲乙丙丁戊已庚辛壬癸），十二地支（十二辟卦，钟律），六十甲子，六十四卦等。其中，阴阳、五行是医学理论中最常用的模式</p>
+<p>中医认识事物，首先从模式上去认识，也就是从结构上去认识，从结构的关系中去认识，内在的结构特性从表象上去认识，而这就是象数思维。其认识的客观存在是气，是宇宙万物的基本构成，而对这些认知的过程也是悟道的过程，医道的精通不仅是对医疗技术的提高，更是对自然、社会认识的提高</p>
+<p>学习中医的个人体悟，作为同道交流资源，不一定全对，请同道指正</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-阴阳">阴阳<span class="tag" style="margin-left:.3rem">8</span></a></li><li><a href="../../../../联动对照.html#term-五行">五行<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-辨证">辨证<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li><li><span class="tag">中医参考书籍</span><a href="功夫全在阴阳上打算中——火神派案例赏析之....html">功夫全在阴阳上打算中——火神派案例赏析之</a></li></ul></section>
+  <nav class="pager"><a href="三部六病脉象观 档.html">← 三部六病脉象观</a><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 3 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

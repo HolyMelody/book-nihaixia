@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阴阳为纲  分万病上———郑钦安学术思想探讨之一</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>阴阳为纲  分万病上———郑钦安学术思想探讨之一</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>阴阳为纲  分万病上———郑钦安学术思想探讨之一</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">1 页</span></div>
+  </header>
+  <div class="banner">本册为 OCR 文本，可能存在错字与断行；关键剂量、数字、专有名词请对照原 PDF。</div>
+  <div class="prose">
+  <p>1 5 8 ·                                        辽宁中医杂志2005 年第32 卷第2 期·壶天漫笔·37·阴阳为纲统分万病(上)———郑钦安学术思想探讨之一张存悌(沈阳抗癌止痛研究所,辽宁沈阳110011)关键词:火神派;学术思想;宗师;传人;著作;医话中图分类号:R249176  文献标识码:A  文章编号:1000 - 1719(2005) 02 - 0158 - 01清末,四川名医郑钦安(1824 —1911) 创造了一个法”</p>
+<p>独特而有影响的医学流派———火神派,擅用干姜附子    “予治一切病证与此血证,只要无外感病形,即握等温热之药,郑钦安被尊为“火神派首领”、“郑火神”、 定阴阳盈缩治之,见功屡屡,获效多多,真不传之秘法,“姜附先生”,其传人有吴佩衡、祝味菊等著名医家,当实度世之金针。”</p>
+<p>代亦有不少火神派的传人,如成都唐步琪先生等。那    “万病起于一元伤损。分而言之,上中下各有阴么郑钦安或者说火神派的学术思想都有哪些呢? 笔者阳,十二经各有阴阳;合而观之,一阴一阳而已”</p>
+<p>拟对此作些探讨,分题予以论述。             “病有千端, ⋯⋯苟能识得阴阳两字,而万变万化郑钦安著有《医理真传》、《医法圆通》、《伤寒恒论》  之机,亦可由此而推也。”</p>
+<p>等书,其学术思想的最基本观点,是以阴阳为纲,认识    “学者苟能于阴阳上探求至理,便可入仲景之门人体生理病理,辨证识病,选方用药等等一切医学问也。”</p>
+<p>题,由此出发,郑钦安所论乾坤坎离、脏腑生克、五行六以阴阳为纲统分万病,可以使医者执纲挚领,不在气、三焦六经、气血水火、外感内伤等均以阴阳为纲,形五行脏腑上追求,不被复杂的症状迷惑,不至陷入“见成非常鲜明而独特的的学术体系和理论特色。其中最病医病”的粗浅地步。郑钦安在书中屡次批评世医头重要的是从元阴元阳立论,重视肾中真阴真阳,认为是痛医头,脚痛医脚的流俗和一见什么病就用什么方,袭人身立命之根本,也是人体疾病善恶转化的关键。因用“套方套药”的市习。他们不问阴阳,“不求至理”,一此他“认证只分阴阳”,“功夫全在阴阳上打算”。     味在“五行生克上追求”,“逐经、逐脏、逐腑论之,旨多1  阴阳为纲,统分万病反晦,诚不若少之为愈也。”“方愈多而旨愈乱”,“是知其末而未知其本也”。他指出:“仲景立法,只在这先天郑钦安以《易经》、《内经》、《伤寒论》为宗,“沉潜于之元阴元阳上探取盛衰,不专在后天五行生克上追求。斯二十余载,始知人身阴阳合一之道,张仲景立方垂法⋯⋯”开口即在这五行生克上论盛衰,是知其末而未知之美。”“思之日久,偶悟得天地一阴阳耳,分之为亿万阴阳,合之为一阴阳。于是以病参究,一病有一病之虚其本也。”</p>
+<p>“历代以来,著作者数十余家,皆含糊不清,并未将实,一病有一病之阴阳,知此始明张仲景之六经还是一阴阳底蕴明明指出,一味在后天五行生克上论,铺张满经,人身之五气还是一气,三焦还是一焦,万病总是在纸, ⋯⋯宗旨不明,源头不澈,故知斯道之精者寡矣。” 阴阳之中”(《医法园通》郑序)</p>
+<p>“总之,病情变化非一二端能尽,其实万变万化,不  “一病有一病之阴阳”,“万病总是在阴阳之中”,以越阴阳两法。若欲逐经、逐脏、逐腑论之,旨多反晦,诚阴阳为纲统分万病,这就是郑钦安临床辨证的最基本不若少之为愈也。”</p>
+<p>的学术思想,他称之为阴阳“至理”。因此他“认证只分“至于受病,浅深各有旨归。然分类以治之,未始不阴阳”,“功夫全在阴阳上打算”</p>
+<p>当,但方愈多而旨愈乱,若不再行推醒,拈出旨归,将来后  “认证只分阴阳”,以阴阳为纲统分万病,体现了学无从下手。当今之际,谁非见肿治肿,见胀消胀者哉。”《内经》“善诊者,察色按脉,先别阴阳”的精神和张仲景“学者切切不可一味见病治病,务要将内外病形,以阴阳为总纲的思想,具有高屋建瓴、执简驭繁的辨证阴明实据熟悉胸中,方不致误人性命。”总而言之,郑钦特点,郑钦安在其著作中,反复阐述这一观点:</p>
+<p>安在辨证论治中,坚持突出阴阳这个总纲,不在诸病名“万病不出阴阳两字”。“发病损伤各有不同,总以目上寻枝叶,只在阴阳上求根本;不在脏腑生克上绕圈阴、阳两字为主。阴盛则阳必衰,阳盛则阴必弱,不易子,而是讲究阴阳两纲之“至理”。套用一句《内经》的之理也。”</p>
+<p>话来说,就是“谨熟阴阳,无与众谋”,这在历代医家中“病情变化非一端能尽,万变万化,不越阴阳两确实别具一格,诚如郑钦安自述,“虽非万举万当,亦可为医林一助云尔。” 收稿日期:2004 - 10 - 19作者简介:张存悌(1947 - ) ,男,辽宁沈阳人,主任医师,学士,研究方向注:引文均出自郑钦安所著《医理真传》和《医法圆通》</p>
+<p>为中医药防治肿瘤和疑难病症</p>
+<p class="garble">1995-2005 Tsinghua Tongfang Optical Disc Co., Ltd.  All rights reserved</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-阴阳">阴阳<span class="tag" style="margin-left:.3rem">37</span></a></li><li><a href="../../../../联动对照.html#term-五行">五行<span class="tag" style="margin-left:.3rem">6</span></a></li><li><a href="../../../../联动对照.html#term-辨证">辨证<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-脏腑">脏腑<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-六经">六经<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-附子">附子<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-干姜">干姜<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-气血">气血<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="中医象数思维是提高悟性的关键档.html">中医象数思维是提高悟性的关键</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li></ul></section>
+  <nav class="pager"><a href="阳气困郁  每仗附子.html">← 阳气困郁 每仗附子</a><a href="麻黄细辛附子汤加味治疗肾阳虚感冒100例疗....html">麻黄细辛附子汤加味治疗肾阳虚感冒100例疗 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 1 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>湿重于热++即重附子</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>湿重于热++即重附子</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>湿重于热++即重附子</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">1 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>中国社区医师                                                              !""# 年第$% 卷第$$ 期（总第!## 期）</p>
+<p>徐小圃</p>
+<p>见微知著擅用附子</p>
+<p>!*//0)*#(#%，沪上名医，著名中医儿科学家徐氏医理深邃，经验宏富，治小儿病有其独到之处。他指出为前提。例如一病儿外感风邪，发热四日，多汗肢冷，面白光神烦，阴为体，阳为用，阳气在生理状态下是全身动力，在病理状态下畏寒蜷卧，小溲清长，舌苔白，脉濡数。审属阳虚感邪，治以温潜又是抗病主力，而在儿科尤为重要。小儿机体的特点乃肉脆血少解肌。药用：桂枝",，白芍",，黄厚附片&amp;’(,，活磁石*(,，煅龙气虚，属稚阴稚阳之体。他推崇“圣人则扶阳抑阴”之论，主张治骨*(,，煅牡蛎*(,，生姜",。服药- 剂即热退肢和，诸症悉除而小儿应处处顾及阳气。并且善于在明辨阴阳的基础上识别真寒愈</p>
+<p>假热。临证广泛应用扶正达邪，温培脾肾，潜阳育阴，清上温下等   "  邪正兼顾，配伍得宜法，都是建立在以上认识基础上的。                小儿稚阴稚阳，外感病在儿科属常见，尤其是一些时行疾病徐氏治小儿外感病，每取温阳扶正法则，尤擅用附子一药。 多在幼儿期罹患。又因小儿疾病易寒易热，易虚易实，一旦得病，其心法有二。                        每因邪盛正伤，往往出现虚实寒热夹杂或邪恋正虚之证。徐氏治!  审证明确，用药及时病的特点是及时祛邪，祛邪的同时勿忘扶正，而以维护气阳为小儿外感病大抵症势骤急，变幻多端，倘因失治或遭误治， 主。在应用解表，宣肺，清热等法时，常配以温阳扶正的附子以邪则祸若反掌。徐氏充分运用四诊八纲法则，对病孩症状细心体正兼顾。附子配桂枝扶阳解肌，多用于外有表邪而阳气不足之认，从而作出精确诊断。虚寒证明确者则及早施用温阳药。小儿证；附子配麻黄扶阳宣肺，多用于肺气不宣而阳气不足之证；附外感病见有面色白光白，神疲，多汗，肢冷，口不渴，便溏，溺清，往子配黄连扶阳清热，多用于邪实正虚，寒热互见之证；附子配银往是阳气虚衰的表现或征兆，故但见一二证即放手应用附子顾柴胡、青蒿、白薇益气阳，清虚热，多用于正虚邪恋之证。又如肾及阳气，乃杜渐御变，防患未然之计。他常谓：“宁曲突徙薪，毋焦阳不足或虚阳上浮者，附子更合磁石、龙齿、牡蛎温肾潜阳，以专头烂额”，“阳虚证端倪既露，变幻最速，若疑惧附子之辛热而举温下之力；中寒阳虚者，附子更合干姜温中回阳；属阳衰气虚者，棋不定，必待少阴证悉具而后用，往往有噬脐莫及之悔。”徐氏应附子更配人参温阳益气</p>
+<p>用附子果敢及时，毫无患得患失之心，而以辨证精细，审证明确湿重于热即重附子马云翔（*#*-) ）江苏省名老中医湿温表证解后，病情往往向两个方面发展：一是化热化火， 伤阳。通过实践，证明了这一点。关于附子的用量，根据临床分析或热胜于湿，发展成白虎汤证；一是湿重于热，向着发热缠绵，昏湿、热的比例!主要看口渴、苔腻的程度和困倦等精神状态的变沉困倦，口不渴或渴不多饮，四肢烦疼的湿温证方向发展。除上化等%，每次处方&amp;’()*+, 不等。另外配用苍术、陈皮、蔻仁、青蒿、述症象以外，在体检时客观上的体温虽较高!"#$或"#$以上%， 藿香、佩兰之属。药味一般不超过# 味</p>
+<p>但病人自己只觉昏沉憋闷，并不知道有这样的高热，也无烦躁现象。                       温度升高自然杀死病毒无依据对这一证型的治法，历来是清热化湿，或者说是化湿清解。      夏季防非典注意四点用湿热分利，解其胶结，也就是叶氏所谓“渗湿于热外”。根据患立夏以后，天气将变得越来越热，有些人认为，病毒在夏天高温下者的表现，分析其湿与热的比重，在临床具体运用时，又有淡渗就会降低活力。对此，专家指出，认为温度一高就会自然杀死病毒的观利湿，芳香化湿，苦辛燥湿等法。但在实践中，所有这些方法，都点是没有科学依据的，应该继续做好非典预防工作</p>
+<p>不能速效，病情往往仍反复缠绵不清，所以古人对它有“抽丝剥专家提醒，夏天预防非典要注意以下几个方面：</p>
+<p>茧，层出不穷”之喻。根据临床实践，发现以附子为主的扶阳逐湿第一，要特别注意饮食卫生，防治消化道疾病，消化道也是非典传法治疗本病，不但毫无不良反应，并且退热快而稳定。凡是发热播的主要途径之一</p>
+<p>不烦躁、口不渴或口渴不多饮的病人，都用附子。舌苔腻的程度，    第二，尽量穿长袖上衣和长裤，减少皮肤在外裸露的时间</p>
+<p>可作为用附子剂量多少的根据；脉搏表现，一般只作参考，不作第三，尽量减少空调使用时间，在空调运行期间要经常开窗通风，为是否可用附子的标准，用后疗效都较好。            同时要注意定期清洗空调过滤网</p>
+<p>阳被湿困，无以透发，才致病情淹缠。阳得援而振奋，湿浊自第四，对于游泳馆、浴池等公共场所，应该严格做好日常消毒，加强然可逐。不一定寒湿才会伤阳，湿是阴邪，湿温湿热证，同样可以卫生管理。（健卫工作室摘自新华网-++".+(.*+）</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-附子">附子<span class="tag" style="margin-left:.3rem">19</span></a></li><li><a href="../../../../联动对照.html#term-阳气">阳气<span class="tag" style="margin-left:.3rem">6</span></a></li><li><a href="../../../../联动对照.html#term-扶阳">扶阳<span class="tag" style="margin-left:.3rem">5</span></a></li><li><a href="../../../../联动对照.html#term-桂枝">桂枝<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-白虎汤">白虎汤<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-麻黄">麻黄<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-柴胡">柴胡<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-干姜">干姜<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-黄连">黄连<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-人参">人参<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="中医象数思维是提高悟性的关键档.html">中医象数思维是提高悟性的关键</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li></ul></section>
+  <nav class="pager"><a href="浅谈附子之毒.html">← 浅谈附子之毒</a><a href="王光宇老师独特的脉诊档.html">王光宇老师独特的脉诊 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 1 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

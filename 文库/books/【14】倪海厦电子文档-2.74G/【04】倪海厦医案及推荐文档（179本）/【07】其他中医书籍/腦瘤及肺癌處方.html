@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>腦瘤及肺癌處方</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">方剂与药方集<small>腦瘤及肺癌處方</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>脑瘤及肺癌处方</h1>
+    <div class="sub">经方、汉唐处方、秘方验方、方剂讲解与配伍研究。</div>
+    <div class="badges"><span class="badge">方剂与药方集</span><span class="badge">3 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>颅咽管瘤</p>
+<p>男，51 岁，中国人，是旅美教授，留法十二年，美国七年，任教于美国大学，专长电脑，于三年前被诊断出得到颅咽管瘤，由于肿瘤位置不好，开刀风险过大，于是找传统中医治疗，曾经到北京求助于中医，但是无效，后于北京西医院开刀取出肿瘤，住院43 天后，视力仍然逐渐糢糊，而且术后被要求使用眼用激素与服用甲状腺素，因而导致全身骨痛，停药则面目双脚浮肿，精神萎顿昏睡，开口忘句，无法说出整句话，于今年三月去医院做MRI 后，又被告知肿瘤复发，现在视力已经几乎完全成盲了，病人到诊时，须要由妻子扶持走路，读者说他该怎么办呢? 心中只有西医的请注意了，如果今天这病发生在你身上时，你该如何做呢? 即使给西医弄到死亡为止，还是要相信西医的人，就请不要继续看下去了</p>
+<p>这位教授于四月十六日到我诊所来治疗，初诊时见其四肢末梢已经肥大，这是危症，多不治，但是人命千金，我不出手又交给谁来治呢? 此案例我采用的方式是利用鼻孔通脑的观念，先给予喷鼻粉来刺激鼻子，使得涕水不断被引出，如此可以减少脑中停积液体，预防脑部积水，任何肿瘤的成长，都有二个必要原素，第一就是水的供应，第二是营养的供应， 水的来源断绝后，营养的来源就要靠食物的选择，读者请记住，我一再强调维他命不能吃，就是因为维他命是人工制造出来的，是小分子营养，这会去喂食癌肿，而天然食物是巨分子，只有人体可以吸收，癌细胞是无法吃到的，所以我强力要求病人改变饮食习惯，禁止吃任何只能给你的敌人吃的维他命与含有人工添加物的食物跟饮料</p>
+<p>针刺穴位我选用睛明、头临泣、太阳、前顶、百会、后顶、风府、天柱、肾俞、痞根、消积、委中、迎香、合谷等穴道，开的处方要保秘，今天是6 月12 日，病人已经可以看到我们大家长的样子，可以自己走进诊疗室，不须要他太太来缠扶他了，从开始治病至今，病人一直在恢复中，读者认为中医强还是西医强呢?此人是中国的高级知识份子，世界上有多少中国人的法文比中文还好的，然后又到美国在大学中用英语来教授电脑，我能够做的是尽全力将他自鬼门关前拉回来，他是学者出身，财力必然有限，到时如果经济上出现困难，我必定会帮助他，胡小姐与陈小姐还有张先生的义助捐款都在我这，到时我会将它们用在这种最需要的人身上，替国家保留下这位人才</p>
+<p>近来实在忙坏了，所以这案例到今天才再次更新，到时颜医师与李医师跟我返台后，再跟人纪班同学详细讨论这病例。病人太太笃信基督教，她告诉我，只有圣经中的神可以将瞎子的视力恢复过来，她今天是遇到神迹了，我告诉她圣经中只叫人饿时，要吃食物，生病时要人吃草药，从未提过一字说，要人生病时吃西药与维他命的，对不? 她一直点头</p>
+<p>今天06/13/2007 更新，病人今天来做针灸时说，他已经可以看到上厕所时的便桶了，还好是在美国，如果在大陆旅游时，我希望他那时再变回瞎子会比较好些</p>
+<p>脑瘤处方：</p>
+<p>刺激鼻子流涕流水：以麝香矾石散：１：５０比例喷鼻粉一日二次：辛夷（通鼻） 水菖蒲（利水） 苍术（去湿）</p>
+<p>处方：基本方（眼盲属肝）柴胡三钱黄芩三钱玉金五钱龙胆草三钱细辛二钱（走小肠） 乌药五钱（令水气化治频尿）</p>
+<p>桂枝炮附子白术炙甘草各三钱（病人有风寒湿，以甘草附子汤）</p>
+<p>硫磺（阳药）</p>
+<p>牡蛎（攻坚） 龙骨（歛阳）</p>
+<p>生大黄片二钱泡水饮（患者眼白有红丝）肺癌（３－４期）</p>
+<p>02/12/2007，男，67 岁，被诊断得到肺癌第三期，此人的确抽烟很重（４０余年），我这不抽烟的人一闻就闻到他身上的烟味了，他已经咳出脓血，在金匮中，仲师有言  : 吐脓者死。我当然不会这么直接告诉他，你准备死了，我必当尽力救他，我最担心的就是病人害怕，不开心等这种心理问题，那晓得他居然拿出一张上面有艘大游艇的照片给我看，他说他要完成他的梦，他要去海上享受他的余生，我听了真是开心爆了，真是豪迈，此人是对的，做为病人就好好享受人生，生病由我来烦恼才对，病人加入我的烦恼群，只会造成病情恶化更快，完全于事无补，所以他非常聪明，昨天是他第二诊，自述睡眠好转，咳嗽好许多，有咳一次脓血块出来，原先右侧胸口的刺痛感已经消失，现在是炙热感了，仍然咳白色泡沫痰，这种痰就是标准肺癌病人会有的痰色了</p>
+<p>与上面脑瘤患者相同，半夜身热。 癌患者只要低烧持不断，癌细胞便极活跃</p>
+<p>因为夜晚是阳入阴才能睡，阳若不入阴，阳阴分离便身热而不能睡</p>
+<p>肺癌寒湿</p>
+<p>处方：桔梗甘草汤</p>
+<p>桔梗一两炙甘草三钱（若无余症只咳白痰用此两药便可，甘草用至一两）</p>
+<p>生半夏</p>
+<p>干姜（与炙甘草去肺寒） 皂荚三钱（清抽烟所成肺热焦痰） 红枣十枚病人躺时便咳为有水，以射干麻黄汤：紫苑三钱冬花二钱麻黄三钱射干三钱（天气热而咳凶，与有表证之咳不同）</p>
+<p>复诊：右左脉，一洪一细若无，为阴阳相隔，以苇茎汤通右左相隔苇茎三钱冬瓜仁三钱丹皮二钱桃仁三钱(！！</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-附子">附子<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-咳嗽">咳嗽<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-桂枝">桂枝<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-柴胡">柴胡<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-半夏">半夏<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-合谷">合谷<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">方剂与药方集</span><a href="../【05】倪海厦相关文集/倪海夏-汉唐中医方剂讲解(打印版).html">倪海厦-汉唐中医方剂讲解(打印版)</a></li><li><span class="tag">方剂与药方集</span><a href="../【05】倪海厦相关文集/倪海厦汉唐药方全集.html">倪海厦汉唐药方全集</a></li><li><span class="tag">方剂与药方集</span><a href="../【05】倪海厦相关文集/汉唐中医倪海厦医师对猪流感的分析及其处方[1].html">汉唐中医倪海厦医师对猪流感的分析及其处方</a></li><li><span class="tag">方剂与药方集</span><a href="../../汉唐中医方剂讲解.html">汉唐中医方剂讲解</a></li><li><span class="tag">方剂与药方集</span><a href="../../汉唐处方临床案例.html">汉唐处方临床案例</a></li><li><span class="tag">方剂与药方集</span><a href="../../汉唐药方.html">汉唐药方</a></li><li><span class="tag">方剂与药方集</span><a href="生姜泻心汤.html">生姜泻心汤</a></li><li><span class="tag">方剂与药方集</span><a href="../../【02】倪海厦文档全集-可打印（24本）/经典配方.html">经典配方</a></li></ul></section>
+  <nav class="pager"><a href="../../【02】倪海厦文档全集-可打印（24本）/经典配方.html">← 经典配方</a><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 3 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

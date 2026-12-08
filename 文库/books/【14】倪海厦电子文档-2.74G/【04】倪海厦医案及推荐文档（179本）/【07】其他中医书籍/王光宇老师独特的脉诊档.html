@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>王光宇老师独特的脉诊档</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>王光宇老师独特的脉诊档</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li><a class="lv2" href="#sec-1">脉诊部位与指法</a></li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>王光宇老师独特的脉诊档</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">14 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>胡清华整理</p>
+<p>王光宇老师经过多年临床经验感受将弦脉分了七个层次,即:(弦,微弦,略弦,稍弦,稍许弦,点弦,点点弦).涩脉分了五个层次,即:(似点点涩,点涩,点稍涩,稍许涩,稍涩五个脉度,)其强弱程度不同往往预示病症的差别,也可以前后对比,发现病症的好转或更为严重,进而也可用于检验用药后的效果</p>
+<p>王老认为的涩脉是指:</p>
+<p>1,顺正常血流方向,按中取强度取脉,(与弦脉要求不一样)脉速快慢不一,但每一次尾端力度较大突停,紧接着以低强度向前散进,距离长短因人因病情轻重而不一,重者长而轻者短2,逆正常血流方向,按中取强度取脉,脉速快慢不一,但脉速一般快(流利)尾端力度较大突停,紧接着向来向返还,无人何人复来距离决短于此前距离,依复来长短定病情与轻重</p>
+<p>左寸侯心,脑,左关侯肝,胆,胰,右寸侯肺,脑,右关侯胃,脾,左右尺侯肾,输尿管,膀胱,子宫,附件,阑尾,肛门.无论何脏器有病均有弦脉的出现,但它却有强弱之分具体诊病方法为:左寸弦,微弦,略弦患者往往可出现心悸,失眠,恶梦等症状,稍弦者梦境出现的情况较轻,次数减少,指端左右均有弦感时,病人往往还有头痛症状的出现,脑血流图可能就会有异常.但左寸中取指感弱,沉取有力左右皆弦或微弦的同时,又明显出现了涩脉,则就需要考虑脑部占位性病变,可嘱咐病人作CT,核磁共振来检查以明确诊断</p>
+<p>左关弦主肝脏,胆囊有病,但弦的程度不一样,病情也就会有不一样.比如:左关弦,微弦,略弦,加轮廓乳头凸起等等症状,应建议其查乙肝三系,肝功能,此类病人往往考虑已患乙肝</p>
+<p>舌头菌状乳头不凸,而舌腹静脉末梢又出现了紫色,红色丝状或淤点时则要考虑为血吸虫病肝(少数为脂肪肝,酒精肝).这里要考虑居住史,现居住地,应建议检查血吸虫.亦可两种特点同有则同时患有乙肝和血吸虫病肝,如果在此基础上此类病人又出现涩脉的话,就需查甲胎球蛋白排除肝癌</p>
+<p>有人左关弦但并非是肝脏有疾病而是胆囊出现了异常,胰腺有病.其脉象区别为左关中取力度较沉取有力,指端两侧都有弦感,问诊的话右肋下疼痛并向右背放射为胆囊炎,放射至肩胛且疼感剧烈多应考虑有胆结石.而左肋下疼向左背放射者为胰腺炎,可以去查彩超,造影等项检查确诊</p>
+<p>右寸点弦或稍许弦时,病人多有极短暂的头晕现象.稍弦以上者头晕次数增多,持续时间较长.弦者头晕,正常活动可受限制.右寸中取弱,沉取有力而弦,此时支气管或肺部往往会有炎症.可结合听诊器听诊,问诊,X 光透视,拍片可证实.但沉取时指端远端也弦,此人应考虑患肺炎,肺结核的可能性极大,涩脉又要考虑肺癌,可作拍片,查痰,CT 等确诊.右寸弱沉弦,左寸弱沉,病人又出现端坐呼吸时应考虑判断患者为肺心病右关主脾胃,如果点弦或稍许弦者多为浅表性胃炎.略弦的话,胃镜检查多为充血性胃炎,当右关弱沉左右皆弦时,根据指端远端弦的程度不一,多可判断为胃黏膜少数地方轻度糜烂,胃体或十二指肠溃疡.有涩脉时要考虑胃癌.要求病人作胃镜,幽门螺旋杆菌或病理检查尺脉所容括的脏器较多,有肾,输尿管,膀胱,尿道,大肠小肠,子宫,附件,前列腺,肛门,不作问诊触诊,仅凭脉诊难断疾病之所在,然尺为十二经脉之根本,脉诊意义很大,通过王老师多年的实践亦也有所得尺脉独沉,寸关皆可,男性则前列腺,肠道,女则月经不调,白带或泌尿系统有疾,查小便常规以鉴别肾炎,泌尿系统感染或结石.尺脉中取极弱或沉加之涩脉出现,妇女轻者就要考虑有卵巢肿瘤存在,左右皆涩的话就要考虑子宫肌瘤并存.可以作B 超来确诊.膀胱,子宫肿瘤时涩脉表现明显,尺沉且弱,多伴随贫血以及下身出血.肠炎时尺脉中取比较弱,但决无涩脉存在.当然出现尺脉弱或沉,下肢浮肿则首先要查小便常规以明确诊断.重者再行肾功能检查.对乙肝患者无急性肾炎史,突发肾病综合症,应考虑为乙肝肾,治疗上两者并重.高血压肾病,肾病引起高血压尺脉异常且寸脉亦有变化.要结合寸口脉和脉的硬度一同来作综合的分析再行必要实验室检查来鉴别从实践中探知(包括病人的证实,现代化仪器,实验的验证)寸.关.尺所候脏器可进一步细分,如此细分的结果,多可达到中医诊断的明确化,现概述如下;</p>
+<p>左寸, 候心,脑, 右寸, 候肺,支气管,脑, 左关, 无论男.女候肝.胆.胰, 右关, 候胃.十=指肠</p>
+<p>脾, 左尺, 候左肾.输尿管.膀胱.肠道.子宫.左卵巢.左输卵管.左输精管.左睾丸.肛门.而右尺与之对应, 候右肾.输尿管.膀胱.肠道.阑尾.子宫.右卵巢.右输卵管.右输精管.右睾丸.肛门</p>
+<p>脉诊初探</p>
+<h3 id="sec-1">脉诊部位与指法</h3>
+<p>这是一个十分明确的问题,；但又是一个不容忽视的问题,部位拿捏不对结果往往错误,濒湖脉学言;初持脉时,令仰其掌o 掌后高骨,是渭关上o 关前为阳,关后为阴,阳寸阴尺,先后推寻o 即,桡骨茎头内侧脉动处为关,关前为寸,关后为尺,食.中.无名指分取三部,初学者看后似明,深究有别,病人有长短,茎突非一点,指距有远近,医者指头有粗细,若不区分具体情况具体对待,就可能对病情的诊断出现,差之毫厘,谬之千里1,明确以茎骨头中央点定关位,2,掌后横纹与关位之间中心奌定寸位,3,依寸与关之间相等间距.定关与尺的间距从而确定尺位,达长者稀布指,矮者密布指,医者指粗,患者矮,不能三指同布4,小儿单指逐个脉位行脉诊,医者指粗.患者个矮,三指同布超出范围时,亦只能单指逐个脉位分层次行脉诊o指法;</p>
+<p>一般寸口脉法称寸.关.尺为三部.对各部轻按为浮取(浮候),稍加用力按中取［中候),用力按为沉取(沉候),3X3=9,故称三部九侯o 然寸口处(除胖人外)皮肉较薄,浮取易为,中.沉取较难区分,力过则中取部位超过.力轻则达不到,沉取力过致骨往不见沉候.太轻又接近中取,如此初学者心中无标准,导致产生脉难摸,更难摸准而易弃之,当无师带传之时更覚切脉之难.难于上青天o 通过多年研究.我将脉诊内容简化,在某些方面又给予细化有较大收获,利于掌握,带徒13 个短则3 个多月.长不过一年均能掌握,具体方法如下;</p>
+<p>1,定中取标准;无认寸.关.尺.最强感受的为中取标准,亦可总按寸.关.尺强度最盛时为中取标准,各脉强弱依此比照确定,不同的人就有了相对可参照的标准了,但脉象仍不脱离常规,2,定沉取标准;此仍中取时弱于中取最强标准时,即超过中取部位仍向下慢慢搜寻至最有力时定沉取脉强度,3,浮取不必轻按,触肤即开始,4,上三点相当三候,但行指如上还不能细分,那么倒底分几层搜寻呢回答;多层次.依人.依当时病情定,归纳讲;从浮取指缓慢下压至中取停,确定浮取强度,中取与中取标准比,确定中取强度,中取后指头缓慢向下压至沉取最强时,为沉取强度,再向下至指肚下无感觉,此时指两侧很多人近心端(左侧)仍跳动,依与中取强度标准定弦强度,也有人远心端(指头另一则)也在跳动,定强度与左相同,亦有两侧皆跳者,实践证明,左,右,强.弱对确定病症,病轻重,转归意义极大,在后面还要逐个详述o寸口脉诊法的要求脉诊是一个要求十分精细的诊断手法之一,它容不得半点浮躁.更不能王顾左右而言它,有很多人切脉之时边行问诊,事后问及,知心朋友皆说;切脉我不过是摸个浮.沉.迟.数,主以问诊.望诊为主,啊!原来如此.那幺脉诊具体应有什幺要求呢综合一下主要为下述几条1,医患平息,患者远道而来需休息片刻.医亦需静下心来,诊室安静.避免干扰,清晨体内外环境尤佳,但遇有病随时皆可,不拘平旦,2,患者体位,正坐或仰卧皆可,前臂自然平伸,尽量与心脏平齐,手指自然微曲,在腕关节下置一脉枕,使气血运行通畅,以求反映真实脉象,3,正确布指,前述,另,医者手指微曲,三指平齐,指目(指尖和指腹交界棱起处)触肤,此态感覚最敏感,予平按或手指垂直下按均不适宜4,总按与单按相结合</p>
+<p>点点弦. 点弦. 点稍弦. 稍许弦. 稍弦.略稍弦. 略弦. 微弦. 弦,很多时候这9 个脉度还不能完全表达清,如是在点弦右上角打一个'十'或'一'符号,意思'十'者比点弦脉度强一点,而比奌稍弦弱一些,其它脉度亦如此,故有人问分多少层次取定脉,我言;多层次,原因就是基于上述状况涩脉:用重量轻的刀去用力刮竹,始速度快待胳博伸直而突停,复勿需大力而持刀收回,准备下一次的同样动作,以血流反方向体会,涩脉尾有突停之感,紧接着向回流动涩脉体会有两点:</p>
+<p>1,顺正常血流方向,按中取强度取脉,(与弦脉要求不一样)脉速快慢不一,但每一次尾端力度较大突停,紧接着以低强度向前散进,距离长短因人因病情轻重而不一,重者长而轻者短2,逆正常血流方向,按中取强度取脉,脉速快慢不一,但脉速一般快(流利)端力度较大突停,紧接着向来向返还,无人何人复来距离决短于此前距离,依复来长短定病情与轻重,长者重,短者依距离逐轻.以单按最易确定部位,总按有涩感但定寸.关.尺中最弱的一部有恙,容易出错</p>
+<p>涩脉的脉度,现时我分成似点点涩,点涩,点稍涩,稍许涩,稍涩五个脉度,有时如点稍涩右上角加'十'或'一号,十者比点稍涩略重但又达不到稍许涩强度, 一者似定点稍涩略过,而定奌涩又定轻了,简言介于两者之间但又靠拢点稍涩,体验一; 左寸近心端.以下简称左或不写,按我弦脉确定之法,以其强度即脉度,可分为点点弦.点弦.点稍弦.稍许弦.稍弦.略弦.微弦.弦,八个脉度,有奌点弦.点弦患者,少数例外,大多睡眠基本正常.少数会间断有短时梦境出现,醒后不知梦境如何. 有奌稍弦者梦增多但难记清大部份梦境, 稍许弦.稍弦患者梦多.睡眠质量差</p>
+<p>醒后梦境如何能较清淅叙出, 略弦以上者.恶梦连连.时梦呓.且有大叫惊醒.体出冷汗之状上述点稍弦以上患者,若脉率在每分钟80 次以上者,随脉率的增加.心慌发生的次数和时间与脉率数成正相关的关系, 与气虚.气滞亦正相关,当确诊病情后开方疗病时提示我们要作相应补气.行气.化瘀之治疗,体验二; 左寸远心端.以下简称右.其脉度可分为似点点弦.点点弦.点弦.点稍弦.稍许弦</p>
+<p>稍弦.略弦.微弦.弦</p>
+<p>似点点弦者.其左寸右侧在指肚下脉动无感觉时.依稀有极微弱跳动.似有似无.指稍压即无.正确判断必须在指肚下压至脉动刚无之时的感觉,否则虽指肚下脉动无.实已过,切记,此类患者多可出现白天头部感觉昏昏然或出现极少次数的轻微头痛,脑电图不对称.脑血流图正常或稍有单侧血管少部供血不足,此类患者多有滑.浮脉同时出现,经解表.祛头风往可解除症状点点弦者有较少次数的轻微头痛,点弦者头痛次数增多,此类患者往可出现脑血流图不对称状况,经辨证治疗,如解表.祛湿.通络.祛风而治愈点稍弦者.头痛感明显.无需提示即言头痛,大多数患者伴有不同程度失眠状况,按奌弦者治疗方案可凑效.但时日延长,有一部份患者无效或不明显,此类患者多同具涩脉.濡脉.另论,稍许弦.稍弦者.头痛明显.发作次数增多.增强,按点弦者治疗方案难凑效,需引起重视,仔细用多种方法给予明确诊断,临床具体辨症施治,少数脑瘤患者就有此脉出现,并伴有涩脉.灰舌苔,故不可忽视而致延误病情,略弦以上者.头痛欲裂.危矣,脑血管痉挛者.头疼剧烈.有轻度涩脉问之不语者有之,脑血管外因所致出血者有之,初时可有芤脉.但无涩脉,中.后期才出现,脑溢血昏迷者有之,伴有涩.濡,硬脉,反脑瘤患者未见此脉度,可能为病例太少未遇到之故,此类患者病情凶险,往仅用中药治疗难控制,多需西.中结合抢救,后期治疗才能以中药.理疗为主,此乃本人一孔之见体验三;左寸与心血管疾病关系密切</p>
+<p>1,当总按出现不同程度濡脉,左寸奌弦左右强度时,患者血脂一组.血粘度会出现一定程度异常, 似点点濡时血脂检查结果多在正常指标内,但逐向临界值靠拢,点濡时血脂略超标,强度在此上时血脂.胆固醇.超标,高密度脂蛋白数下降或低于正常值下限,血液粘度上升至异常偏高水平2,总按或单按左寸,当指肚感觉脉硬挺指时,此脉本人暂定为硬脉,查濒湖脉学未见与此相同之叙述,此脉之形成估计为现代医学认识的属血管壁胆固醇含量增高而致硬化而形成,故有此脉者,无论血压高低与否,心血管疾病已上身,此类患者心率快,脉有力者往血压高过正常值,而心率正常.稍慢.力弱者多可因服用降压药量大或心功能差,此类患者血压可大致正常,但大多脉差偏少.甚至低于30mmhg,3,同具濡.硬.涩脉者,预后;心率慢者易发生心肌或脑部硬塞, 反之,易致脑溢血,右寸,濒湖脉学言主肺,言虽简但岀自祖先之口,实属不易,如今视之亦正确无误,然经实际多年考证,并经现代医学和仪器不断校正,本人认为其诊断疾病范畴应具体化,并需言明,右寸主肺.脑为宜,除极少数病人外,当出现右寸近心端不同程度的"弦"时,患者多出现脑部不同程度的头晕现象,本人言右寸能主"脑"理由即出自于此1,点弦之时,患者可偶而在24h 内出现瞬时.次数极少的头晕现象,只有个别患者感觉有异,其一,时感头晕者有之, 其二,无头晕感觉者极少,2,点稍弦者,时感短暂头晕,尤蹲下后再起立者.感觉尤为明显,3,稍许弦者,头晕次数增多.持续时间延长,4,稍弦者,头晕更甚.发作频繁.对日常工作.学习.生活会带来较大影响,表现精神萎糜难振,晨起工作已无精打采,5,略弦已上者,彻夜难眠,白天昏昏欲睡又睡不作,表现为西医所言植物神经功能紊乱现象.很难或已不能维持正常工作或学习</p>
+<p>文章引用自: 从一个胃疼患者的経历看中医脉诊的重要性胆囊</p>
+<p>胆囊常见之疾病有.胆囊炎,胆结石,胆道蛔虫,胆管阻塞和极少数癌症.如,胆管癌,怎样从脉诊上探知,又怎样去明确诊断呢1,胆囊炎, 其病脉象多为:a.左关弱沉 b.左关弱沉右点点弦 c.左关弱沉右点弦,无论指右侧是否弦,只要有左关弱沉脉象存在.定胆囊炎应无问题,至于右点点弦,点弦出现则病情更明显罢了病人体会,偶而在右肋下出现短暂瞬间即逝的轻微疼痛,尤其容易在受凉,酒后,多食高脂肪食物,鸡蛋,暴食,加上紧接着的较剧烈运动后发生,但随着脉感右弦程度的加重,症状亦加重,有的疼痛持续时间延长,有的右后腰酸.胀.疼,另有少数患者胃部疼.甚至发生痉挛性疼痛,但反映胃的右关位并无大的变化,极少数患者虽有同样脉象及脉度变化,但自身从未疼过,其中后发生上述症状者屡见不鲜,此展示"未病"可由脉诊先病发前发现,B 超检查;较多的病员结果会发现"胆囊壁毛糙或粗糙,"亦有较多患者B 超检查什么也发现不了,但按胆囊炎治疗,立竿见影,2,胆结石,其病脉象与胆囊炎相似,但脉度就不同了,一般为左关弱沉,右稍许弦以上脉度,病人感觉,诱因与胆囊炎相同,而右肋下疼痛加剧,且多向右背部肩胛骨放射性疼痛,重者冷汗淋漓,面色苍白,甚至呕吐B 超检查;在胆囊甚至胆管内发现大小不等结石,同时胆囊壁粗糙,因而有胆结石的患者通常伴胆囊炎,治疗上用中药利胆排石煎剂效速价廉,远比用西药价廉3,胆道蛔虫;脉象,脉度似胆结石,但可有极轻微涩脉出现,胆道蛔虫患者,其疼痛钻心,呕吐多剧烈,甚至可吐出蛔虫,用醋.乌梅.山楂.芹菜子末服下,止痛效速4,胆管阻塞,脉象,左关弱沉右点弦以上,并有轻度涩脉出现,巩膜黄染,甚者发绿,指甲.皮肤都发黄,肝功能检查,黄胆指数急剧上升,GPT,GQT 亦同时显着上升,按黄胆型肝炎行中</p>
+<p>西药治疗无效,反每况愈下</p>
+<p>凸将消失</p>
+<p>左关点稍弦以上,舌下静脉不同程度显现,其末稍为红丝状,无论有否明显的病人自知的感染史,此人感染过血吸虫的可能性极大,一般我臆断为"血吸虫"肝,当舌下静脉显露明显,甚至曲张,其末稍紫丝状,有瘀点,下肢水肿较明显,此人患血吸虫肝病巳较重了,肝硬化腹水可能巳形成,应作血吸虫.肝功能和B 超检查,较轻感染者或感染虽重但时间已逾20 年者,多不易查出阳性,但B 超往可提示"血吸虫肝,"如果舌下静脉具上述特点,但左关不弦,左寸脉象异常时则不是血吸虫而是心血管疾患</p>
+<p>1. 浅表性胃炎, 2.充血性胃炎, 3,充血性胃炎加部份糜烂, 4. 糜烂性胃炎,5. 胃溃疡, 十二指肠球部溃疡, 6,胃癌, 7,贲门癌,上述胃部疾病的脉象变化. 1,浅表性胃炎, 右关点弦.点稍弦,2.充血性胃炎, 右关弱沉奌稍弦.稍许弦或稍弦者,3.充血性胃炎且胃粘膜少部地方巳出现糜烂, 右关弱沉点稍弦右点点弦或部份点弦者,4.糜烂性胃炎, 右关弱沉.脉度为点稍弦以上且右侧点弦或低于点稍弦者,5.胃溃疡,十二指肠球部溃疡, 右关脉度较弱沉右点稍弦以上者,6.胃癌. 右关弱沉脉度点稍弦.右点弦以上, 单按有不同脉度涩脉出现者,7. 贲门癌. 脉象.脉度.涩脉等与6 项相似, 但患者吞咽困难.有时连喝水都难吞下,反复吞咽后水或牛奶等流质才得顺利饮用,右关点点浮而寸.尺不浮时,示受凉巳久, 寸点浮关.尺不浮者示近2 日内受凉轻微,寸.关</p>
+<p>尺轻触不浮而轻按不到中取部位脉浮下者,受凉久矣,涩脉; 单按以确定部位, 总按用以明确涩以脉度较单按准确,心率太快不易感受,稍缓可现,涩脉; 单按以确定部位, 总按用以明确涩以脉度较单按准确,心率太快不易感受,稍缓可现,以上为个人研究右关的体会, 我自认为还远远不足,需不断覌察总结深化中医脉诊这个中华民族祖先传下来的精华之一,我们一定要继承,同时必须运用现代诊疗技术去不断对照,实践,总结出规律性的.适合现代人的.能被不断发展的科学映证的脉诊系统诊疗技术,不断中医能用,西医也能用的无创伤诊疗技术,个人认为把这发展的脉诊技术开发出来制成类似心电图类似的仪器也完全有可能, 我的医学同仁们咱们为中医发展一定要争口气.破除清规戒律,坚持努力.共同奋斗.让脉诊发出更灿烂的光辉</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-脉诊">脉诊<span class="tag" style="margin-left:.3rem">35</span></a></li><li><a href="../../../../联动对照.html#term-头痛">头痛<span class="tag" style="margin-left:.3rem">8</span></a></li><li><a href="../../../../联动对照.html#term-咳嗽">咳嗽<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-肾病">肾病<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-肝癌">肝癌<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-高血压">高血压<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-失眠">失眠<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-望诊">望诊<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-肝硬化">肝硬化<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-月经">月经<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="中医象数思维是提高悟性的关键档.html">中医象数思维是提高悟性的关键</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li></ul></section>
+  <nav class="pager"><a href="湿重于热++即重附子.html">← 湿重于热++即重附子</a><a href="现代名中医内科绝技.html">现代名中医内科绝技 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 14 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

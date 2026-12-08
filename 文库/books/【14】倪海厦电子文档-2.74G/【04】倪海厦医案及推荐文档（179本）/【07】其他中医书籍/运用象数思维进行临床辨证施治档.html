@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>运用象数思维进行临床辨证施治档</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>运用象数思维进行临床辨证施治档</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>运用象数思维进行临床辨证施治档</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">5 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>戴晓云</p>
+<p>运用象数思维进行临床辨证施治</p>
+<p>中华古文化的灿烂不仅是因为她有源远流长历史，而是因为她是一个蕴藏着丰富自然规律、深刻人生哲理的半神文化，其具有将自然之道与人文之道相结合的认识事物的超然能力、内涵浩瀚广博。顺着中华古文化的脉络学习、养生、修炼，可以升华自身、成就智者</p>
+<p>中医仅是中华古文化的一个细小的分支。中医根基于淳厚的中华文化，以阴阳、五行、八卦、河图、园周十二次模式及二十四节气等理论构成中华医道的理论根源。庄子曰：“通于一而万事毕”。应用中华古文化指导中医临床辨证治疗，方法简便、疗效显著。中华古文化功底深厚的人员学习中医较之一般学者，往往轻便快捷许多。现代很多人学习中医，常因传统文化底子薄，不易走入中医特殊的思维方式，常走弯路，甚至误入歧途。本人在长期临床过程中，边学习、边思考，从常规的中医辨证过度到运用象数思维进行临床辨证施治。本人不揣简陋，在此和大家共同学习、探讨，不妥之处，请各位同行指正</p>
+<p>一、象数概念</p>
+<p>象数是中国古文化最具特色、并贯彻中国文化始终的一种对事物认识的思维表现方式。象：为象征、比拟；数：以此来规范、度数天下万物，自然界一切均可数字化（现代计算机技术就采用了数来区分世间万事万物）。二者结合而全面认识事物，从而达到“问一类而万事达者，谓之知道”（《周髀算经》句）</p>
+<p>易曰：无极生太极、太极生两仪、两仪生四象、四象生八卦，八卦化万物</p>
+<p>医道以阴阳（两仪）为最基本。阴阳：可以解释万物、自然的变化，解释生物生老病死的过程其次五行：木、火、土、金、水，解释天地间万物属性，解释五音、五味、五色，与人体密不可分的五脏功能、相互联系、相互制约。也与八封、河图相应，左木右金、上火下水、中土呈四象之态。八卦：解释自然的整体性和具体性及无限的象征性。天（干）、地（坤）、雷（震）、风（巽）、山（艮）、泽（兑）、水（离）、火（坎）</p>
+<p>与二十四节气及十二经脉相应，说明自然与人体阳气升浮降沉。如惊蛰、春分、清明、谷雨为震、巽卦，位东方，由封藏于坎水之中阳经小寒由艮卦上升而成，故此时用药不可寒凉，要固护下焦阳根</p>
+<p>河图：最具代表的中国数理哲学。一、二、三、四、五代表五种物质，水、火、木、金、土之数，一代水数，二代表火数，三代表木数，四代表金数，五代表土数。一下、二上、三左、四右、五中，一加五为六为水（天一生水，地六成之），二加五为七为火（地二生火，天七成之），三加五为八为木（天三生木，地八成之），四加五为九为金（地四生金，天九成之），五加五为十为土（天五生土，地十成之）。奇数代表阳，偶数代表阴，为阴中有阳，阳中有阴，左升右降（左青龙，右白虎），上浮下沉，互为运动，互为交融。均加五（土），表示治疗任何疾病时应顾护先天之本的同时一定要顾护后天之气（土）</p>
+<p>圆周十二模式：对天体地球的定量（经天纬地）、时空定量。一年十二月，一日十二时辰，人体十二经络及相应脏腑与十二地支相配相属，告诉我们如何起居、养生、用药治疗及针刺</p>
+<p>案例：</p>
+<p>李X X，女，28 岁。2007 年11 月7 日就诊。患者咳嗽5 天，呈剧烈呛咳，痰少，伴咽痛咽痒，头痛以两侧为甚，咳嗽以丑、寅时加剧，往往梦中咳醒，4 天前在其它医院就诊用止嗽散加减治疗无效，遂来我院就诊，并提出想用西药配合治疗，我劝其先用中药治疗，如无效再用配合西药治疗。考虑患者丑、寅时加重咳醒，丑为肝经当令，寅时为肺经当令，此为肝胆之热冲塞肺经，用四逆散及小柴胡汤加减。方如下：</p>
+<p>柴胡24 克炒枳实24 克白芍24 克炙甘草10 克防风10 克法半夏15 克红参10 克木蝴蝶10 克生姜10 克黄芩6 克三剂。嘱患者子时前服药</p>
+<p>11 月9 日患者来述服药一剂咳嗽明显减轻，己服完两剂，己无明显不适症状，还余一剂，问是否继续服完。中病即止，嘱患者余药弃之不用</p>
+<p>二、象数运用</p>
+<p>《黄帝内经》《素问·五运行大论》云“夫阴阳者数之可十，推之可百，数之可千，推之可万，天地阴阳者，不可数推。”，《周易》、《内经》、河图等用象数的理论告诉我们，人与自然、人体的生理病理都可用象数来表达。如告诉我们：肝，在季为春，在五行为木，在自然方位为东方，六气为风，在色为青，五味为聚酸，五音为角，五臭为臊，五畜为鸡，五谷为麦，五志为怒，五数为三八，在卦为震巽，为青龙，五毒为贪，五志为仁，在脉为弦，性疏泄，阴阳不同状态时为阳气生</p>
+<p>我们学习时用象和数的概念去认识，就会理解其深刻的涵义</p>
+<p>《伤寒论》更是一部以象数为基础、高度概括临床辨证施治的经典。以六经理论为主，把握其主证、主脉、经脉循行部位、用法、用方、用药、用量等均以象数来表述</p>
+<p>《伤寒论》就是一部系统的象数医学专著。如小柴胡汤，其象：1、证往来寒热，胸胁苦满，默默不欲食，心烦喜呕，口苦咽干，目眩；2、脉弦；3 经脉循行部位（略）</p>
+<p>临床诊治时应见其证，用其药，往往效显。不能只见西医诊断的急性热性病、感冒、慢性胃肠疾病、慢性肝炎、肝硬化患者，无论有无小柴胡汤证、脉等，一谓就用小柴胡汤，这样只会让中医越来越走向没落</p>
+<p>再如厥阴经证，以消渴、气上撞心、心中疼热、饥而不如食、食则吐蛔、下之利不止，脉微及其经脉循行部位（略），用乌梅丸，并不单只治虫证、蛔厥。本人以此方治疗多种疾病案例：</p>
+<p>1、胃脘痛</p>
+<p>患者龚XX，女，32 岁。2004 年3 月11 日就诊，诉上腹部隐痛、喜按、饥不欲食、纳差、心烦热不欲饮、神疲乏力、舌淡暗、苔薄白、脉微，胃镜提示：慢性浅表性糜烂性胃炎。见其证有饥不欲食、心烦热、脉微，用乌梅丸改汤剂治之，方如下：</p>
+<p>乌梅10 克红参10 克当归10 克黑附片8 克干姜4 克细辛4 克花椒4 克黄连2 克黄柏4 克肉桂6 克三剂</p>
+<p>二诊诉能进食、吃饭香、胃脘痛减轻。后用附子理中汤加砂仁、川木香治疗一周痊愈</p>
+<p>2、咳嗽</p>
+<p>石XX，男，48 岁。2005 年9 月16 日来诊。咳嗽半月，曾用西药抗炎、止咳治疗无效。就诊时患者咳嗽、自觉有一股气上冲随即咳嗽、胸闷、胸腹部觉灼热、夜寐欠安、咯白粘痰、色质淡暗呈紫兰色、舌前部无苔、后部黄厚、脉微。胸片提示：支气管炎。当时考虑良久，患者无三阳表证，舌质淡暗呈紫兰色为素体阳虚、沉寒久结，舌前部无苔后部黄厚为寒热错杂伤阴，根据其有腹部有一股气上冲随即咳嗽、并胸腹部灼热，遂用乌梅丸改汤剂加减，方如下：</p>
+<p>乌梅10 克红参10 克细辛5 克黑附片8 克桂枝6 克花椒4 克干姜4 克黄柏6 克黄连2 克当归15 克麻黄10 克苦杏仁10 克三剂</p>
+<p>诉服药1 剂效显，只有一两声咳嗽，服药3 剂后无不适，遂用桂附理中丸调养身体</p>
+<p>3、慢性前列腺炎</p>
+<p>许XX，男，42 岁。2005 年10 月21 日就诊，诉小腹坠胀不适、尿频、尿短少、无尿痛、睾丸部隐痛、夜尿频劳累后加重、乏力。西医诊断：前列腺炎。经西药及微波治疗疗效不显，遂来就诊，一诊用药黄芪、荔枝核、肉桂、小茴香、乌药、益智仁、泽兰、泽泻、补骨脂、黄柏等加减治疗一月余。小腹坠胀不适、尿频、尿短少、夜尿频明显好转，精神渐佳，但仍诉睾丸部隐痛。因肝脉循少腹绕阴器，谓睾丸为木之余气所生，及肝主玉茎配以震卦、震木，遂用乌梅丸改汤剂一周，疼痛消失</p>
+<p>在临床过程中，只须把握疾病的象（征候群及脉象），不管西医如何诊断，只要是其证，便用其药，往往药到病除。象数思维初看起来，很是茫然，但实则都是中华文化最基本、最有特色的文化元素。中医与中华古老文化一脉相承，博大精深。中华古老文化滋养了五千年的炎黄子孙，希望中华医道为中华民族的繁衍昌盛作出更大贡献！</p>
+<p>（完）</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-咳嗽">咳嗽<span class="tag" style="margin-left:.3rem">9</span></a></li><li><a href="../../../../联动对照.html#term-乌梅">乌梅<span class="tag" style="margin-left:.3rem">6</span></a></li><li><a href="../../../../联动对照.html#term-阴阳">阴阳<span class="tag" style="margin-left:.3rem">6</span></a></li><li><a href="../../../../联动对照.html#term-辨证">辨证<span class="tag" style="margin-left:.3rem">6</span></a></li><li><a href="../../../../联动对照.html#term-柴胡">柴胡<span class="tag" style="margin-left:.3rem">5</span></a></li><li><a href="../../../../联动对照.html#term-小柴胡汤">小柴胡汤<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-乌梅丸">乌梅丸<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-五行">五行<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-干姜">干姜<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-细辛">细辛<span class="tag" style="margin-left:.3rem">2</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="中医象数思维是提高悟性的关键档.html">中医象数思维是提高悟性的关键</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li></ul></section>
+  <nav class="pager"><a href="谈祝味菊先生医案中附子制川乌的应用.html">← 谈祝味菊先生医案中附子制川乌的应用</a><a href="金匮要略学习记忆手册.html">金匮要略学习记忆手册 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 5 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

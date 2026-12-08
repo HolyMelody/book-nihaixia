@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>巧用附子治顽证</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>巧用附子治顽证</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>巧用附子治顽证</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">1 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>第15 卷第2 期湖南中医杂志                 Vo l. 15 No. 2 1999 年3 月 HUNAN JOU RNAL O F TRAD IT IONAL CH IN ESE M ED IC IN E M ar  1999   · 4 1 ·唐某, 男, 62 岁。因咳嗽咳痰反复发作20 余年, 伴气促,双下肢浮肿且逐渐加重2 年余, 于1995 年10 月5 日以“肺心巧用附子治顽证病心衰”收住院。患者近两年来, 曾在多家医院治疗, 坚持服邵阳市卫生学校附属医院(422000)  赵平用地高辛、双氢克尿塞、氨苯喋啶、青霉素类及各种抗生素抗感染治疗, 病情反复, 难以控制。诊见张口呼吸, 面色口唇严重发绀, 肝肋下约3cm , 肝颈回流征阳性, 双肺底有湿罗音,   附子味辛甘, 大热, 有毒, 归心、肾、脾经, 有回阳救逆, 散舌质暗红, 苔微黄腻, 脉细数无力。西药同前, 中药治疗以温寒止痛, 温肾助阳作用, 其性走而不守, 能内达, 能外彻, 能升阳益气, 活血通脉, 利水消肿为法。投制附子(先煎) 20g 红能降。现代研究表明, 该药具有强心、扩张血管、抗炎等作用</p>
+<p>参(另煎) 10g 葶苈子30g 益母草15g 丹参15g 车前子笔者在临证中运用该药配伍治疗一些顽证获得满意效果, 现举例介绍如下。                            20g 红花10g 炙甘草6g。10 剂后小便量由600m l 逐渐增加至1300～1800m l, 浮肿明显消退, 发绀有所改善, 呼吸稍平1 风湿热痹稳。效不更方, 1 个月后停用西药, 观察水肿未再起, 肝回至胡某, 男, 64 岁。1990 年1 月5 日诊。因左踝关节红肿热肋下1cm , 肝颈回流征阴性, 发绀明显改善, 微活动气促, 病痛, 伴活动不利, 反复发作2 年, 加重月余。患者曾先后在多情缓解出院</p>
+<p>家医院住院及门诊治疗, 疗效欠佳。诊时左踝前外侧红肿, 触按: 治疗慢性充血性心力衰竭, 单用上述西药治疗, 心衰之灼热, 口微干, 饮不多, 纳可, 舌质微红, 苔黄而厚腻, 脉弦难以纠正, 而中西药结合使用, 症状往往很快消除。探究其水滑有力。查: 抗“O ”&gt; 830, 血沉41mm ö h。观前医之方, 多为清肿病理变化, 中医辨证以气阳虚为本, 水湿、瘀血为标, 故本热利湿, 祛风通络之类。疼痛遇寒加剧, 遇热为适, 且常于寒病重用附子为主药, 目的温阳益气, 配合它药则水湿得化, 瘀冷季节发作为多。于是考虑前医单用寒凉之品, 阴寒凝结, 难血得行, 病证得除。       (收稿日期: 1998-  10-  22)以取效。治以清热利湿, 通络止痛, 温肾助阳为法。投黄柏20g苍术20g 苡仁30g 牛膝15g 制附子(先煎) 10g 制川乌(先煎) 8g 秦艽10g 徐长卿25g 地龙15g 忍冬藤血府逐瘀汤治验30g 甘草6g, 5 剂。药后自觉舒适, 关节热痛明显减轻, 活动云南中医学院附属医院(650021)  张宏明显好转, 舌质淡红, 苔薄腻, 脉滑。原方加当归15g 以养血活血, 8 剂。药后局部已无红肿热痛, 能活动, 打门球, 复查抗“O ”&lt; 500, 血沉17mm ö h。追访年余未复发。           血府逐瘀汤出自清·王清任的《医林改错》, 是活血化瘀按: 患者年事已高, 阳气不足, 运用附子鼓舞阳气, 引邪代表方, 临床上广泛用于冠心病、心绞痛、急性心肌梗塞、脑外出。前医多用寒凉之药, 不能流通气血, 开其痹闭, 用附子梗塞、外伤、闭经等证的治疗。笔者用于治疗背部麻辣感1能起温通气血之功。痹证多由风寒湿三邪杂合而成, 单纯者例, 取得较好疗效, 现摘要如下:</p>
+<p>少, 复杂者多, 本例虽有热证为主, 但不恶热, 反恶寒, 且常寒吴某, 男性, 40 岁, 干部。1998 年4 月9 日初诊, 自诉背冷季节发作, 考虑为寒热错杂, 故可运用黄柏与附子寒热并部麻辣感半年余。半年前无明显诱因出现两肩胛骨中间5、6用。                               胸椎旁, 约4×4cm 范围感觉麻辣, 如辣椒刺激样感觉, 夜间2 脱疸尤甚。曾在外院经多次检查, 均未见异常。曾经用青霉素、先兰某, 男, 43 岁。1993 年3 月17 日诊。患者4 月前左下锋6 号、泰胃美、芬必得、消炎痛及中药治疗, 外擦扶它林软肢发凉, 足第四趾微痛, 不影响功能, 未重视治疗, 以后疼痛膏、云南白药酊、正红花油及局部理疗, 均无效果。现仍感背逐日加重, 伴有间隙性跛行, 于某西医院诊为“血栓闭塞性脉部麻辣, 饮食正常, 二便自调。询问病史, 2 年前因交通事故管炎”。现诊见下肢怕冷, 足背皮肤暗红, 趾冷掣痛, 足背趺阳被摩托车撞伤胸部, 当时无骨折, 无出血。查背部无皮疹, 无脉消失。舌质暗有瘀点, 苔薄白, 脉沉细。证属寒凝气滞, 血瘀出血点, 无压痛, 局部皮温正常。舌质红、苔薄黄, 脉弦。查血脉络, 治以温阳祛瘀, 通络定痛为法。投制附子(先煎) 20g    常规(-  ) , 血沉6mm ö h, 抗“O ”正常, 类风湿因子阴性, 结核干姜10g 归尾15g 地龙10g 鹿角胶(烊化) 10g 细辛菌素试验阴性, 结核抗体阴性。笔者考虑2 年前有外伤史, 与5g 白芥子10g 红花10g 桃仁10g 甘草6g。10 剂后病瘀血阻络有关。治宜活血化瘀, 通络凉血清热。方选血府逐瘀情变化不大, 于是前方附子加至25g。又进5 剂后, 疼痛减轻,    汤: 桃仁20g 红花20g 川芎15g 牛膝30g 生地20g皮肤稍有转温, 但颜色未变, 治疗已显效果, 守前方附子加至柴胡15g 枳壳10g 赤芍20g 当归15g 桔梗10g 生甘30g, 并嘱久煎3h 方能入它药服用。5 剂后疼痛大减, 皮肤转草10g, 5 剂, 水煎内服, 每日1 剂。自诉药后背辣有所减轻,温, 趺阳脉已有细微搏动。于前方加生芪30g 增强益气养血,   舌质红、苔薄白, 脉弦, 效不更方, 继服上方5 剂。背麻辣大以该方续服25 剂后, 皮肤色好转, 疼痛不明显, 趺阳脉搏动减, 感气短, 乏力, 便溏, 舌质淡红、苔薄白, 脉弦细。有耗气伤已显, 能行走1 公里无明显影响, 后用附桂八味丸加减调理2  阴之征, 在上方基础上加减, 药用桃仁10g 红花10g 当归月余, 病情告愈。并告之注意保暖防寒, 防止创伤。        10g 川芎10g 牛膝15g 熟地10g 枳壳10g 白芍10g按: 附子大辛、大热, 有毒, 药力雄厚, 阴寒凝滞, 血瘀脉桔梗10g 生黄芪30g 党参20g 白术10g 炙甘草络非此不能除。但临床上用量30g 一般不敢用, 教材用量仅   10g。再服4 剂, 症状完全消失, 随访半年未再发作</p>
+<p>为3～15g, 所以运用附子一定掌握剂量要逐渐加大, 并要久按: 背辣一证, 文献未见报道。本例乃是外伤后气滞血煎2～3h。但有人研究乌头类药物耐受性个体差异很大, 中毒瘀, 瘀血阻络, 络脉不通, 瘀久生热, 热伤脉络而导致背部麻剂量很难确定, 故用量仅供参考使用。            辣。故治宜重用活血化瘀治其本, 清热凉血治其标, 标本兼3 水肿治, 方可获效。         (收稿日期: 1999-  01-  04)© 1995-2005 Tsinghua Tongfang Optical Disc Co., Ltd.  All rights reserved</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-附子">附子<span class="tag" style="margin-left:.3rem">14</span></a></li><li><a href="../../../../联动对照.html#term-当归">当归<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-气血">气血<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-阳气">阳气<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-咳嗽">咳嗽<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-类风湿">类风湿<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-柴胡">柴胡<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-干姜">干姜<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-细辛">细辛<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-黄芪">黄芪<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="中医象数思维是提高悟性的关键档.html">中医象数思维是提高悟性的关键</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li></ul></section>
+  <nav class="pager"><a href="寒热真假最紧要处下——火神派案例赏析之五.html">← 寒热真假最紧要处下——火神派案例赏析之五</a><a href="../【06】国学堂.中国文化太美.刘力红感悟“身、心、xing”/思考中医.电子书.html">思考中医 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 1 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

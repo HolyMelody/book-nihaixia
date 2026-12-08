@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>董氏奇穴及單穴治療學</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>董氏奇穴及單穴治療學</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>董氏奇穴及单穴治疗学</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">14 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>董氏奇穴及单穴治疗学</p>
+<p>头痛:木火加肺心穴; 妇科; 富顶; 后枝; 火主(心脏病引起); 天皇; 火散; 针灵骨立可缓解; 五岭点刺眉棱骨痛:二角明; 花骨一; 肾关; 公孙; 昆仑前额痛:二角明加中白; 火菊加火连; 水相加中白; 五虎四; 公孙、内庭、陷谷后头痛:指三重; 火菊加火连; 水相加正筋、正宗; 束骨; 冲宵点刺偏头痛:指三重; 妇科; 六完; 三重(特效); 四花外点刺; 侧三里加侧下三里加肾关4 至5 次即愈; 九里; 三泉; 次白加木斗; 足解穴加耳背点刺头顶痛:火主; 门金; 冲宵点刺鼻骨痛:二角明; 花骨一太阳穴痛:门金头痛在耳上及耳后:足临泣颅内痛:束骨、涌泉全头痛:列缺透太渊; 肾关; 侧三里、侧下三里头上怕风:灵骨、大白头晕眼花:中间; 指四马; 火腑海穴; 四花上; 三通(针对脑贫血)头晕脑胀:灵骨; 富顶; 后枝; 支通; 落通; 火菊; 火散头晕耳鸣因心经引起者:前谷、后谿脑神经不清:正会、镇静、三重点刺失眠:指针按压双风池穴; 大陵透外关(100%有效); 百劳(大椎上二寸旁开一寸)目眩头疼:灸脑空血压高；富顶; 后枝; 上曲; 下曲; 支通; 落通; 五岭点刺加火硬血压高引起之头晕眼昏、心跳、心衰:火连血压高肝阳亢进、中风后神志不清:火连血管硬化:后枝; 肩中; 地宗; 支通; 落通; 火菊; 四花中副睑面神经麻痹:指三重; 灵骨; 富顶加后枝; 四花外点刺; 侧三里、侧下三里再加风市然后三重点刺; 四马(面部神经紧张); 上中下三泉; 地机、漏谷、三阴交面痒:迎香风水头面肿:水沟下颔痛、口不能张:合谷、解谿; 火硬颧骨痛:三重(点刺); 侧下三里唇痛、白口症:上下唇颈骨正中央胀痛:冲宵点刺颈部胸索乳突肌痛:心门颈脖痛:肺心穴; 上白; 富顶加后枝; 火菊; 三皇; 四肢穴; 九里脖子硬:中七里; 天皇(斜方肌颈项强)脖子不能左右:后谿脖子不能前后:束骨脖子扭转不灵:火菊; 正筋、正宗; 重子、重仙; 内关; 绝骨脖子扭伤:液门深针发音无力:背面穴喉咙生疮、喉炎、扁桃腺炎:足千金、足五金; 外三关咽喉炎:曲陵点刺; 分金加镇金咽喉肿痛:火主加曲池; 通肾、通胃、通背; 三重点刺; 足千金点刺喉瘤:通肾、通胃、通背鱼刺鲠喉:手五金; 手千金; 三重(特效); 足千金足五金(特效)慢性喉炎觉喉中痒而欲咳者:灵骨大白加手心喘咳点食道癌:三重甲状腺肿大:三重加三通(往外或内外长者); 三反(往内长); 四马(眼突出); 三重点刺再针侧三里、侧下三里瘰疠:三重、六完(均取患侧); 翳风; 间使; 外关眼角痛:大间、小间; 海豹; 火散; 花骨一眼角发红:上白; 花骨一; 四马眼暴痒:上白加上三黄; 花骨一眼痒:上白; 火硬点刺眼花:火腑海; 火散眼昏:火菊眼散光:肾关; 中白眼球歪斜:肾关加下三皇眼发干:木穴; 明黄; 光明眼跳:侧三里、侧下三里; 肾关; 风市、光明眼皮不能开:太谿、水泉</p>
+<p>眼生云翳:临泣</p>
+<p>流泪:木穴</p>
+<p>火眼痛:腕顺一二</p>
+<p>青光眼:肾关加光明加行间</p>
+<p>白内障:水相加肾关加人皇; 四花中; 光明视神经萎缩:上下巨虚、条口针眼:灵骨左右交剌一二次即愈角膜炎:耳尖点刺; 肝俞点刺,加针上白穴效果更佳; 五岭点刺; 四马近视、色盲:可试用眼黄耳鸣:指四马;灵骨(肺经虚者); 火硬; 火完; 花骨一耳聋:灵骨; 花骨一; 四马; 三泉; 三重点刺再四马; 总枢耳中神经痛:木斗、木留(特效)耳痛:三重;四花外点刺出血中耳炎:指四马; 外三关; 外踝四周散刺出血美尼尔:六完; 上三黄加正会(留针二小时特效)鼻炎:指四马; 火腑海穴; 分金; 四花上加四马; 马金水鼻衄:腕顺二穴; 肩中; 搏球; 左尺泽由上往下扎(特效)鼻塞:火硬; 肩中(特效); 门金; 侧三里(一针即通); 上星、通天、临泣鼻骨痛:火菊、阴陵泉牙痛:浮、外间; 四花外点刺; 侧三里加侧下三里加灵骨牙疳:承浆胃火牙痛:土兴二穴口干:指肾胸痛:妇科胸下心侧痛:上白胸部打伤(打伤中气呼吸困难):灵骨、大白; 四马胸部发闷:小间、中间; 火陵、火山; 手五金、手千金; 曲陵点刺胸骨痛及肿胀:七虎胸腹侧痛:(压痛)四马胸腹部任脉线上痛:水相(太谿)胸连背痛:四马然后承山; 肾关; 上白胸膜炎:先用四花中点刺再针四马肋膜炎(肋间神经痛):四马; 丘墟; 指四马; 四花中、副、外点刺; 七虎穴肋下疼痛:通关、通山(左肋); 火串</p>
+<p>肺机能不足之肋骨肿大:侧三里、侧下三里肺炎:重子(特效); 大白点刺肺积水:四花中(特效)肺结核:四花中外点刺再加四马肺肿瘤:四花中肺气肿:四花中外点刺肺癌、肺气肿:心常加灵骨、大白(特效); 双灵、双喘点刺支气管炎:小间咳嗽、气喘:重子(小孩最有效); 大白点刺; 火腑海穴; 天地人三士配灵骨(特效);</p>
+<p>人宗; 曲陵; 四花外强刺激; 土水穴(特效)哮喘:四花上、中; 四马痰咯不出:重子、重仙感冒后四肢酸痛:三通任取两穴加四肢穴感冒:木穴; 火腑海穴加分金人宗感冒流清涕:木穴心脏病:大间; 四花上; 四花里心脏衰弱:指肾; 天地人三士加灵骨心脏二尖瓣疾患:灵骨、大白心跳过速:天地人三士; 心门; 通关、通山; 四花中外点刺心肌炎:心门; 四花中上心绞痛:火包; 火膝; 四花中、副点刺; 肾关; 中间、小间、大间心怔忡:中间; 心常; 火串; 心门; 肩中; 火菊; 四花上、里; 伏兔心惊:胆穴血管硬化:四花中、副点刺强心:(昏迷时使用)火硬风湿性心脏病:火膝; 心常; 三通; 中渚、液门肝火旺:木穴; 木炎肝炎:木炎; 肝门; 上曲点刺; 火包; 火主肝肿大硬化:木炎; 上曲点刺再针肝门、明黄; 肝俞点刺再针上三黄肝炎之肠炎:肠门; 木斗; 木留; 三重肝弱:富顶口苦睡不著:木炎慢性黄疸:眼黄加三黄; 火枝加火全加其黄急性黄疸:眼黄加肝门面黄四肢浮肿:人宗胆病:木斗、木留</p>
+<p>胆结石:木枝</p>
+<p>胆囊炎:火枝、火全</p>
+<p>肠风下血:中白; 四花中、外点刺再针姐妹穴肠胃慢性出血:姐妹一二三肠痛:灵骨; 四花里肠炎:指五金、千金; 肠门; 门金; 四花下; 腑肠加门金; 四花外点刺; 足千金; 足五金; 通肾加通胃反胃倒食、胃酸过多:天皇; 肾关; 灸日月胃痛:浮、外间; 肠门; 火主; 门金; 花骨四; 四花上、中、下、里胃下垂:脾肿、足三里、内关、中脘,并灸神阙、气海、关元胃炎、久年胃病:土水; 门金腹痛:指五金; 指千金; 手五金; 花骨四腹胀:灵骨加大白加土水; 背面穴; 水晶; 四花下; 腑快腹部肿瘤:外三关(特效)腹膜炎:肠门(特效)肚脐周围及腰痛:腕顺一二小腹胀:腕顺一、二小腹侧痛:四马; 通天、通胃; 四花中点刺上腹部肿大易罹中风:三重(可使上腹变小并预防中风)便秘:火串顽固性便秘:其门大便脱肛:其门痔疮出血:委中点刺加中白睪丸坠痛:大间; 承山、三阴交疝气:大、小、中、外、浮间; 海豹; 腑快脾肿大:脾肿; 上三黄; 三重; 木斗、木留; 人宗糖尿病:天宗; 下三皇; 四肢穴; 承浆血糖过低:上三黄加肾关脊椎骨胀痛:后椎脊柱痛:心膝; 中白脊椎脱臼:后椎加首英脊椎骨弯曲、痛、手脚痛:消泺背椎疼痛:肺心穴; 水相; 花骨三、四; 正筋、正宗; 火全; 四花外加肾关; 马快水背痛:火散背连下腿痛:马快水(特效)背脊畸形:上三黄下针即见效背痛、阔背肌痛、膏肓痛:指肾; 重子、重仙; 腕顺一、二或肾关(由肾亏引起者);</p>
+<p>天地人三士; 九里; 搏球</p>
+<p>腰椎强不能弯曲:灵骨加叉一</p>
+<p>腰脊痛:腕顺一、二; 下三皇</p>
+<p>腰痛:灵骨; 后椎、首英(若他法全无效时此法可收奇功); 水愈; 水曲; 花骨三、四腰酸:火腑海穴; 支通、落通; 火散; 搏球; 肾关肾脏病之腰痛、腰酸:中白; 腕顺一、二; 水相肾脏病之背痛:中白肾亏:地士; 搏球加四花中肾募穴京门穴处痛:二角明肾结石:水愈; 马金水肾脏炎:后椎加首英; 水愈点刺(特效); 水相; 下三皇; 通肾、通胃、通背; 马金水加马快水; 腕顺一、二膀胱结石、膀胱炎:马快水蛋白尿:下三皇; 通肾、通胃、通背闪腰岔气:二角明; 马金水髂骨后上脊两侧痛:肺心穴; 腕顺一、二膀胱经外髂骨痛:中白第一、二胸椎两侧筋紧:天皇尾底骨尖端痛:心门; 后会肩不举:三叉配火膝; 中渚45肩臂不举(属心者):火膝肩臂痛:天地人三士; 外三关; 重子、重仙; 通肾、通胃、通背(特效)肩关节痛:灵骨、大白、上白; 三重肩关节扭伤:阳陵、肾关; 阳明经加合谷; 少阳经加中渚; 太阳经加后谿肩痛:肾关; 七虎; 肩中肩峰痛(发胀):通肾、通胃、通背; 九里侧、下三里肩冷:四花外强刺激肩胛骨痛:心膝; 外三关; 重子、重仙肩胛骨下端痛:腕顺一、二肩胛冈以上痛(不分经):人宗特效、肩后侧痛:六完加四马肩背外侧痛:中渎、风市肩背痛(膀胱经第二行外侧):足千金、足五金; 马金水、马快水锁骨及肩堣部肿瘤:木留(特效); 外三关锁骨炎:七虎缺盆上下痛:木留两手拘挛:泻尺泽; 针肾关、大陵手麻:手三里; 肾关、光明; 双凤; 木斗、木留; 公孙手痛:人宗; 火主手三里附近麻痛:四肢穴加天皇手不能握物:重子、重仙手臂及手指痛:天地人三士; 花骨二手臂不举:内通关、内通山、内通天手上臂痛:四花副点刺; 外三关; 上曲手下臂痛:火串手战振:中渚; 通天、承光、五处; 百会、后顶手抽筋:火陵; 火山肘关节炎:曲陵点刺肘以下至腕之手臂外侧痛:上三黄(特效)肘关节痛:灵骨特效; 风市; 四花中点刺手腕手臂痛:水愈点刺; 三重; 九里中手腕挠侧扭伤:上白患侧; 四马手腕无力:水曲(特效)手腕痛:临泣、地五会、侠谿(倒马或点刺)腕关节痛:侧三里、侧下三里; 泻尺泽; 阳陵泉鞬鞘炎:五虎一特效指关节痛:五虎一; 人士手指拘挛不伸:重子、重仙再泻尺泽; 姐妹一、二、三手指无力:花骨二手指麻木:五虎一、二; 火菊; 九里; 对侧门金、束骨再针大间; 肾关、光明特效拇指及鱼际无力:肾关; 风市拇指痛:中白加下白; 海豹; 胆穴食指痛:四花中(同侧)中指痛:内关、外关中指麻:通关、通山中指无名指不能弯曲:木留坐骨神经痛:上白; 火腑海穴; 手五金; 手千金; 灵骨大白; 鼻翼坐骨神经痛(肝经机能不足):上三黄坐骨神经痛(心经机能不足):天府、侠白; 通里; 大陵、内关、间使坐骨神经痛(肺经机能不足):灵、大; 火陵; 上曲、下曲; 温溜、下廉; 肩贞、臑俞坐骨神经痛(肾经机能不足):中白; 腕顺一、二; 肾关坐骨神经痛(太阳经走向):花骨三、四坐骨神经痛(少阳经走向):上白; 中白; 火陵坐骨神经痛(椎间盘突出压迫):四花副下加腑肠穴; 上三黄四肢痛:四肢穴腿肌痉挛:搏球脚痛、麻:手五金、手千金; 人宗; 火主; 火菊; 九里脚碰伤或委中外侧筋紧不能屈伸:灵骨加尺泽脚酸:火腑海穴; 水愈; 背面穴点刺; 水金、水通; 七里、九里脚掌不能挛曲:腕顺一、二脚无力:上白; 肾关膝盖痛:大、小、中间; 心膝; 火膝; 胆穴; 五虎四、五加肩中; 重仙; 土水; 火硬点刺; 三金点刺; 三重点刺; 行间; 通关膝无力(初期一时性):心膝膝内侧痛:心门膝扭伤:肩中; 重子; 阳陵曲泉穴痛:心膝; 脾肿小腿肚胀痛及曲泉穴一带筋紧:木火小腿胀痛:肺心穴; 手五金、手千金; 云白加肩中; 李白; 次白; 上曲; 精枝点刺(特效)下肢无力:肩中加上曲、云白或加下曲、李白; 三通; 正会一切下肢痛:灵骨加大白加中白足三里至足外踝痛或麻: 中白加下白踝关节扭伤(胆经部份):上白(双侧); 四马特效外踝痛:胆穴;五虎四、五加小节; 上白加二间; 中白(肾经); 云白加上白内外踝痛:五虎四、五; 中白、下白足跟痛:肺心穴; 五虎四、五; 火全; 灵骨; 大陵前三分; 承山足跟腱痛:胆穴足趾麻痛:五虎二、三足背麻痛:五虎三、四足冷:四花外轻刺激足心热:涌泉; 然谷膝盖冷痛:针单侧通天、通山; 肩中腿冷痛:双凤点刺再针通天、通胃趾麻:下三皇腿麻:四马; 肩中腿弯痛:后谿; 泻尺泽</p>
+<p>腿软无力兼心跳:肩中; 通天(特效); 木枝脚抽筋:正筋; 次白大腿痛:叉三特效; 金林点刺(特效)大腿痛:心门(内侧腹股沟疼); 液门(前侧); 悬钟(外侧)大腿背肌拉伤:后谿; 腕骨; 阳陵; 风市子宫瘤:凤凰巢加妇科;重子加重仙; 火硬; 火主; 水晶; 姐妹一、二、三子宫炎:凤凰巢加妇科; 木妇; 火硬; 火主; 水晶子宫不正:凤凰巢加妇科卵巢炎:重子加重仙输卵管不通:木妇; 凤凰巢加妇科妇科产后风:水相妊娠呕吐: 通肾、通背、通胃(双足取穴特效)月经不调:凤凰巢加妇科; 灵骨; 其门; 木妇; 上三黄; 姐妹一、二、三经痛:灵骨; 木妇; 三泉赤白带下:凤凰巢加妇科; 其门; 天宗(特效); 云门; 木妇(特效); 姐妹一、二、三;</p>
+<p>通肾、通背、通胃</p>
+<p>安胎:凤凰巢加妇科</p>
+<p>不孕:凤凰巢加妇科</p>
+<p>难产:灵骨; 火包; 火主</p>
+<p>胎衣不下:火包; 火硬</p>
+<p>回乳:指四马</p>
+<p>乳癌:外三关</p>
+<p>乳肿大:指三重</p>
+<p>乳房硬块:指三重(二十次左右可消)</p>
+<p>阴道痒:天宗; 云白</p>
+<p>阴道炎:云白; 海豹</p>
+<p>阴门发肿:凤凰巢</p>
+<p>女人性冷感:其门</p>
+<p>尿道痛(非细菌性):火主; 灵骨</p>
+<p>尿道炎:浮间、外间; 六快</p>
+<p>尿道结石:马快水加六快加七快</p>
+<p>小便不通:火硬点刺; 下三皇; 肩中、云白、下曲小便出血:下三皇; 涌泉; 复溜; 水分; 阴陵泉小便过多:凤凰巢阴茎痛:六快尿意频数:海豹; 木妇(特效); 马快水; 肾关; 阴陵泉淋浊:通肾、通胃、通背; 马快水; 列缺遗尿:少府; 阴陵泉灰指甲:水愈附近点刺皮肤病:指四马; 木穴; 后枝; 四马牛皮癣:四马颈项皮肤病:肩中鹅掌风:木穴颜面黑斑:指四马瘾疹、痂疥:阳谿外感风邪之皮肤骚痒:木穴小儿夜哭:胆穴小儿惊风:血海睡中咬牙:四花下(特效)脂肪瘤:明黄特效; 外三关失眠:下三皇,镇静; 液门; 按压风池; 大陵透外关; 百劳精神紧张引起之失眠:上三黄高血压:五岭点刺; 委中点刺; 四花中外点刺驱风:指三重暴瘖:失音舌根大而语言不清:失音舌强言语困难:三重加木留;肩中加商丘肌肉萎缩:指三重; 水曲生气而痰迷心窍:火膝发汗止汗:木穴难产:火包痞块:三重发寒热:木穴阳症起死回生:地宗脑部各种病变:上瘤脑瘤脑膜炎:火散加火菊加火连(单脚); 上瘤; 三重; 州仑脑骨胀大、脑积水:正筋、正宗、正士配上瘤脑震荡后遗症之头痛:三重; 十二井点刺(急性时); 委中及冲霄点刺;然谷点刺上瘤、正筋、正宗强刺激; 曲池、束骨、风池(头晕欲呕)各种肿瘤:外三关和三重交替使用帕金森:上三黄加百会加镇静加肾关; 肾关加复溜加明黄; 可试中渚舞蹈病:上三黄</p>
+<p>呕吐:心门</p>
+<p>神经性呕吐:三通</p>
+<p>全身关节痛神经痛:水曲</p>
+<p>全身麻木属气血不通者:木留(特效)</p>
+<p>全身疲劳:背面穴点刺; 落通</p>
+<p>全身痛无法制止:鼻翼</p>
+<p>全身之骨痛酸麻:列缺透太渊; 鱼际透劳宫半身不遂:木火; 灵骨加大白; 肩中; 上曲; 下曲; 六完加三重; 四马; 九里半身麻痹:肩中; 天宗; 云白; 上曲; 下曲; 上曲、云白、肩中; 下曲、李白、肩中;</p>
+<p>木斗、木留</p>
+<p>游走性疼痛:上三黄; 中九里</p>
+<p>消化不良:脾肿穴加通关、通山、通天(特效); 木斗、木留干霍乱:心门霍乱转筋:搏球加四花上、四花里; 阳陵泉; 太冲疲劳:富顶; 支通; 落通; 木留、木斗外伤流血不止:火包点刺; 六完止血:花骨四口内生瘤:四花上、四花中点刺性病:上、下唇阳痿性能力不够:下三皇遗精滑精:下三皇; 大赫; 曲泉美容要穴:下三皇骨头肿大:复原穴; 中白; 火硬; 消骨穴四肢骨肿:腕顺一、二; 水曲; 水相扎针数日后麻觉末除者:木留白血病:木留丹毒:心门(特效); 四缝点刺抽筋:曲陵狐臭:天宗; 李白减肥:水曲小儿睡中咬牙:三重; 四花下鼠谿骨上三四寸之小腹生疮:</p>
+<p>下颔痛张口不灵:火硬</p>
+<p>三叉神经痛:木留加足三重(特效); 太冲; 人迎; 曲池穴下一寸特大号青春痘:腑肠加外三关癫痫:通关、通山、通天取两穴加上三黄(久扎必好); 火枝加火全加土水(一个月断根); 肺俞、厥阴俞点刺牙龈出血:上三黄</p>
+<p>鸡胸:金前上、下穴</p>
+<p>关节刚扭伤:泻尺泽急出针再扎对侧承山(久留针); 解穴气虚气滞所致之各种疼痛:鼻翼西药中毒面呈黑色:解穴药物过敏:内关或大椎或命门灸痿症:正会加后会加三通; 正会加下三皇加肾关加足三里加阳陵泉加肩中一切气逆(肺气、腹胀、胸胀、肾不纳气):水金、水通呃逆:水金、水通; 涌泉; 中魁; 间使腰围大由于胀气者:水金、水通加灵骨、大白胆绞痛:太冲尿石所致绞痛:太谿; 精灵注射后臀部疼痛:阳陵泉耳鸣:下都过敏性鼻炎:印堂胃肠性感冒:胸背部反应点灯心草点治急性黄疸型肝炎:足三里、合谷、三阴交，或三阴交下一寸半; 中封急性细菌性痢疾:阴陵泉、外陵，高热者配内关支气管哮喘:四缝肺结核咯血:孔最; 尺泽胃痉挛:劳宫; 承山胃脘痛:跟腱胃炎胃溃疡急慢性胃炎:印堂急性泄泻:申脉(灸); 天枢、内关、三阴交(补)室上性阵发性心动过速:内关透间使; 下都; 攒竹; 鱼腰心动过缓:通里心律失常:中渚高血压:先灸足三里再灸绝骨腓肠肌痉挛:承山; 合阳手足抽搐:曲泽或大陵脑血栓形成:尺泽忆病性失语:人中针后令病人发啊音; 内关; 涌泉咽感异常:劳宫下一寸(梅核点)多汗症:合谷、后谿、复溜一氧化碳中毒:涌泉、人中原发性痛经:合阳、承山宫寒经痛:至阴、承山回乳:光明、足临泣急性乳腺炎:肩井; 内关、太冲、梁丘</p>
+<p>夜游症:四缝</p>
+<p>百日咳:少商、商阳; 四缝</p>
+<p>小儿遗尿:箕门; 尿控(手掌面小指第一节横纹中点)胸胁痛:下都颈部软组织扭伤:下都; 液门透中渚肩周炎:中平穴急性腰扭伤:上都红斑性肢痛(肢端血管舒缩调节障碍):三阴交、昆仑咳引尻痛:鱼际肾阳虚足底痛:百会足跟骨刺足跟痛:大陵; 风池; 灵骨; 下照海(照海穴下一寸半)瘰疠:手三里加足三里; 中府急性睪丸炎:灸阳池痔疮:二白小儿厌食:承浆胆道蛔虫症:迎香或至阳眉棱骨痛:昆仑血脂过高:丰隆; 足三里; 内关尿失禁:双侧足运感区; 秩边; 水沟遗尿:针刺双太谿再针双太谿上三寸处，得气后朝三阴交方向刺胆道疾病:指压天宗穴并可作为诊断上睑下垂:血海、鱼腰神经性皮炎:通里蛇咬伤:灸中泉穴(阳谿穴与阳池穴之间凹陷处)少腹疼痛肠痉挛:三阴交头面浮肿:解谿流行性腮腺炎:照海点刺特效嗜睡:神门; 申脉; 照海; 通里加大钟横行症:后谿笑症:少冲乳廱:内关沿皮刺留针一至三小时活血明目:灸大小骨空金针梅花诗钞(上下交征法)腕骨三里:腰连腿痛后谿环跳:腰连腿痛神门太冲:痴呆</p>
+<p>少海阴市:心痛手颤</p>
+<p>支正飞扬:头目眩晕</p>
+<p>内关太冲:舌裂出血</p>
+<p>内关照海:胎衣不下,腹中积块</p>
+<p>通里大钟:倦言嗜卧</p>
+<p>劳宫涌泉:癫痫</p>
+<p>阳谷侠谿:颔肿口噤</p>
+<p>经渠大都:发热汗不出</p>
+<p>通里解谿:头风发作,心烦面赤</p>
+<p>鱼际太谿:气乱于肺,俯仰喘喝</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-足三里">足三里<span class="tag" style="margin-left:.3rem">7</span></a></li><li><a href="../../../../联动对照.html#term-感冒">感冒<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-合谷">合谷<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-失眠">失眠<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-曲池">曲池<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-列缺">列缺<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-鼻炎">鼻炎<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-便秘">便秘<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-人中">人中<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-乳癌">乳癌<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="中医象数思维是提高悟性的关键档.html">中医象数思维是提高悟性的关键</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li></ul></section>
+  <nav class="pager"><a href="脏腑图点穴法.html">← 脏腑图点穴法</a><a href="董氏奇穴处方学.html">董氏奇穴处方学 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 14 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

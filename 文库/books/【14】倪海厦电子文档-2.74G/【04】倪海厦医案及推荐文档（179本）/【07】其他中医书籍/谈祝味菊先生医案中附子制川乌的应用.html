@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>谈祝味菊先生医案中附子制川乌的应用</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>谈祝味菊先生医案中附子制川乌的应用</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>谈祝味菊先生医案中附子制川乌的应用</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">3 页</span></div>
+  </header>
+  <div class="banner">本册为 OCR 文本，可能存在错字与断行；关键剂量、数字、专有名词请对照原 PDF。</div>
+  <div class="prose">
+  <p>1 1 1 0                                  陕西中医2003 年第24 卷第12 期方面起整体调节作用。对于湿热病在表和在上焦经用清香散每次2 包, 1d3 次煎服(即4h 服1者, 尤为适宜。实验研究表明 [3- 4 ]: 清香散在体外次) , 每次煎400m l, 服药24h 后体温降至38℃以有抗金黄色葡萄球菌、痢疾杆菌、伤寒杆菌、大肠下, 服药48h 后降至正常。痊愈出院</p>
+<p>杆菌、乙型溶血性链球菌作用, 且药物浓度越高,           参考文献抑菌作用越强。对湿热模型动物的研究表明: 该方     1 吴仕九, 杨运高, 佟丽, 等. 中医湿热证证候模型有良好的清热祛湿作用, 可延长动物的生存期。其的应用研究. 中医杂志, 2001; 42(9) ∶553～555作用与提高机体红细胞免疫功能, 调节微量元素      2 佟丽, 吴仕九, 陈江华, 等. 湿热证患者免疫功能及自由基水平变化的研究. 中国实验临床免疫学杂志,的含量、抑制脂质过氧化、促进H SP70 表达有关</p>
+<p>1999; 11∶(4 ) 48～50该方广泛应用于临床, 治疗温病湿热证患者, 疗效3 吴仕九主编. 现代湿热病证理论与临床. 军事医卓著, 现举病案如下:                               学科学出版社. 北京: 军事医学科学出版社, 1999: 146徐某, 女, 36 岁, 1995 年5 月入院。因子宫肌                                                            4 吴仕九, 杨运高, 杨钦河, 等. 温病湿热证动物模型瘤术后合并肺炎, 发热1 个月不退, 初起高热, 体的研制及清热祛湿法机理的探讨. 中国中医药科技,温39～40℃, 后用多种抗生素退热治疗, 体温     1999; 6(2) ∶65～67 39℃左右持续不减, 伴咳嗽痰不多, 纳呆, 恶心, 大                  (收稿2003205212; 修回2003206219)便不爽, 1d3～4 次, 脉滑数, 苔白厚腻, 中心微黄</p>
+<p>谈祝味菊先生医案中附子制川乌的应用</p>
+<p>石富娟绍兴文理学院医学院附属医院( 312000)祝味菊为四川名医, 论治擅长内科调理。对附的病证, 一般没有明显的畏寒、肢冷倦怠等症状,子的应用, 可谓出神入化, 得心应手, 足堪师法。   但舌脉合参, 符合虚寒证的特征。这就是说畏寒肢祝味菊用附子, 每与活磁石或生龙齿、生牡蛎冷并非虚寒证成立的必备症状。《祝味菊先生医并投 (一般用附子15g, 磁石50g, 生龙齿和生牡案》记载的虚寒证的舌脉比较丰富。舌象可见苔蛎各用50g) , 如此温阳与潜阳配伍, 可以监制附白、苔腻、苔白腻、苔滑、苔黑腻、苔黑而润。有时还子辛燥升浮之弊。这种温潜结合的配伍方法, 补充可见到苔黄腻或舌润无苔, 如陈案, 腹痛带下, 苔发展了《伤寒论》中附子的用法, 使附子的应用更黄腻, 似乎湿热为患, 但是病人脉结, 说明为寒湿为广泛。祝味菊还常以附子与酸枣仁、朱茯神配合滞中, 故宜温通。又如王案, 自汗气促, 鼻煽, 舌润使用, 取其温阳和营, 使温而不燥。这与仲景以白无苔, 仿佛肾阴亏虚, 肾不纳气, 然而病人脉虚缓,芍监制附子辛燥伤阴有异曲同工之妙。《祝味菊先舌脉合参, 知为心肾水虚, 真阳泄越, 实为阴阳两生医案》中, 用附子或制川乌治疗的病症有: 外感虚之证, 故宜温润潜养。脉象有脉虚数、脉虚缓、脉发热(包括发热咳呛、发热头痛、发热神昏、间日缓、脉浮缓、脉细缓、脉沉缓、脉弦缓、脉细迟、脉沉寒热)、滞下、会阴胀痛、滞下、失眠、浮肿、中满呕迟、脉迟而微弦、脉濡迟、脉濡细、脉细、脉虚细、脉恶、下肢痹痛、鼻衄、咯血、咳嗽、喘促、头昏便闭、  细紧、脉沉微、脉弦虚、脉虚紧、脉沉滑等。夹痰湿病后纳少、病后体虚等, 均收到良好效果。其中会者常兼濡、滑、缓脉。从《祝味菊先生医案》中可以阴胀痛用制川乌治疗; 带下腹痛初期, 用制川乌看出, 虚寒证出现脉虚数的不少, 这些脉虚数的配干姜、酒制大黄温中导滞(制川乌用15g, 干姜病人, 舌象多是白苔, 或腻苔或黑润苔。故其脉虚9g, 酒制大黄6g; 儿童减量, 用制川乌6g, 干姜数者, 苔薄舌红, 或光红少苔的虚热证治疗迥异</p>
+<p>3g, 酒制大黄3g)。腹痛带下瘥后, 将制川乌易为虚寒证出现脉虚数的机理, 张锡纯在《医学衷中参附子, 去酒制大黄, 以温中理脾为主。其他病症, 均西录》中有较多的阐释, 对临床有较大的指导价用附子治疗。祝味菊用附子侧重于温阳, 用制川乌值, 可对照参阅。可以认为, 祝味菊诊治虚寒证时,则取其温经散寒止痛。祝味菊用附子、制川乌治疗十分重视舌脉合参, 其辨证分析的细腻与其察舌© 1995-2005 Tsinghua Tongfang Optical Disc Co., Ltd.  All rights reserved陕西中医2003 年第24 卷第12 期                                                       1 1 1 1切脉的细致是分不开的。             的腹痛、下痢病症初期, 祝味菊用制川乌温中散《祝味菊先生医案》中附子、制川乌主要应用寒, 燥湿止痛, 配以酒军攻积导滞, 两者配合, 成为于以下几方面: 温中达表卫气源于中焦, 中焦虚温中导滞的主药, 酌加淡干姜、木香、法半夏、桂寒, 卫气不达, 则表邪留恋, 症见发热、苔白、脉虚枝、大腹皮、苍术、槟榔、吴茱萸、羌活、葛根等以助数或浮缓、浮弦、虚浮等。祝味菊用附子、磁石、生温中、燥湿、行气、升阳、导滞之力, 有时还佐以炮龙齿温中潜阳, 配合麻黄、桂枝、生姜等, 共凑温阳姜炭涩肠止泻。随着滞下的好转, 渐减去酒制大达表之功。兼咳嗽或咳嗽气逆, 加法半夏、细辛、白黄。待滞下瘥后, 转从温补肾而收功, 药用附子、肉芥子、杏仁、陈皮等降气化痰饮; 头痛, 加羌活、蔓苁蓉、巴戟天、破故纸、干姜、炒白术等温补脾肾,荆子祛风清头目; 苔腻作呕, 或苔黑腻泛恶, 为痰佐以半夏、生谷芽、大腹皮调气疏中</p>
+<p>湿中阻, 加姜半夏、炒六曲、炒枳壳、藿梗等化湿消温中化湿中寒脾弱, 水湿内生, 下注为带下;</p>
+<p>食, 顺气和中; 湿浊蒙窍, 神识渐昏, 舌黑而润, 汗溢为浮肿、溲短; 中阻为胃痞; 浊不降清不升, 则为出齐颈, 酌加杏仁、大豆卷、炒竹茹、法半夏、带皮头昏、便秘。对于这些病症的治疗, 祝味菊认为当茯苓、藿梗、陈皮、生姜等宣畅气机, 芳化淡渗。    从温化。他以附子温脾, 佐以大腹皮、带皮茯苓、姜温解少阳《伤寒论》少阳证之病邪偏于热, 因半夏、生姜、炒白术、川桂枝、藿梗、西砂壳等通阳热郁少阳, 少阳枢机不利, 故有往来寒热、头痛、口顺气, 健脾燥湿, 芳化淡渗之品, 用药颇为灵动。带苦、咽干、脉弦等症状。故仲景制小柴胡汤以柴胡、  下症, 加大黄炭、炮姜炭、白鸡冠炭、葫芦巴、桑寄黄芩为主药和解少阳郁热。温病邪入膜原, 以湿浊生温肾固涩</p>
+<p>之邪为主, 故达原饮用柴胡、川朴、草果、槟榔之类温肾化气淋病后, 肾虚气化失司, 会阴胀开达膜原。对于脾肾阳虚, 寒湿郁滞少阳, 以致少痛, 脉细紧。祝味菊认为当用温肾化气之法治疗</p>
+<p>阳枢机不利之中满呕恶、间日寒热、苔白脉细等制川乌既能温经散寒, 又善通利止痛, 故祝味菊便症, 祝味菊用附子温补脾肾, 炒莪术、桂枝、姜半以之作为主药。肾主二阴, 厥阴肝经绕阴器, 故配夏、陈皮、大腹皮、生姜、柴胡燥湿散寒, 共凑温阳以淫羊草藿、葫芦巴、金铃子、小茴香、橘核温肾暖化浊, 和解少阳, 透达膜原之功。可谓师古而不泥肝, 以助下焦气化, 再佐以黑大豆、车前子、藿梗升古, 善于通常达变。                  清降浊, 通利水道。用药全面而严勤</p>
+<p>温调营卫营卫不和, 其实是营卫两虚所致,     温养筋骨肝主筋, 肾主骨。肝为罢极之本,所以《伤寒论》中桂枝汤用桂枝、甘草辛甘化阳以肾为作强之官。肝肾亏虚, 则筋骨失养。临床上由实卫, 芍药、甘草酸甘化阴以养营, 生姜、大枣健脾肝肾精血亏虚而致筋骨失养较为人重视, 而肝肾胃以助营卫之化源。桂枝汤即是通过平补营卫而阳虚, 筋骨失养, 常为人忽视。《素问·生气通天起到调和营卫的作用。但对于体质虚寒而营卫不论》曰:“阳气者, 精则养神, 柔则养筋。”读《祝味菊和的病证, 桂枝汤就显得药力单薄了。对此, 祝味先生医案》后, 对此经文的理解就更加感性和深切菊以温补营卫而达到调和营卫的目的, 即所谓温了。对于肝肾虚寒、筋骨失养的下肢痹痛症, 祝味调营卫法。方选黄芪健中汤加减。肺主气, 宣卫气,  菊采用温阳法治疗。用药以附子、巴戟、淫羊藿、桑卫气属阳, 故用附子、黄芪、桂枝温阳益气, 升阳实寄生、当归、黄芪温肾暖肝助阳为主, 佐以桂枝、川卫; 心主营, 营气属阴, 故以炒白芍、酸枣仁、朱茯牛膝、独活通利下肢经脉, 祝味菊温养筋骨法的组神养心营; 营卫源出于中焦, 故以炒白术、姜半夏、  方用药特色, 有点象地黄饮子, 但祝味菊此法偏于陈皮健运中州, 以资气血生化之源, 并使补药灵动温补肝肾阳气, 兼能通利经络, 而地黄饮子则肝肾不滞。祝味菊的温调营卫法较桂枝汤的力量大大阴阳并补, 以补肾填精为主, 兼以化痰开窍</p>
+<p>加强了, 并偏于温补, 常用于体质虚寒患者外感温阳潜阳 “阴虚则阳亢”, 但阳亢并不均由病后期的调理。若病后纳少, 脉细缓, 加生谷芽、炒阴虚所致。阴虚致阳亢, 是阳亢常见的病机, 治疗六曲、炙鸡内金等和中开胃之品, 既能温调营卫,   当育阴潜阳, 滋水涵木。若脏阳亏虚而上浮, 则亟又可温阳建中; 汗多, 加重白芍用量; 夹痰湿, 加宜温阳潜阳。唐代王冰在注“阳气者, 精则养神, 柔白芥子、半夏。温中导滞寒湿伤中, 积滞内停所致   [下转1122 页]© 1995-2005 Tsinghua Tongfang Optical Disc Co., Ltd.  All rights reserved1 1 2 2                                  陕西中医2003 年第24 卷第12 期俞(双)、脾俞(双) , 命门火衰配关元、气海、中脘端为直径1. 2cm 的圆球形。临床应用时, 用球形穴, 以灸施之, 每穴30 壮。选好穴位, 用自拟方所头一端点按穴位, 以代替针灸针, 可以预防小儿针配药酒涂擦局部, 涂后用棒针头点按, 每穴5m in,  刺留针过程的断针现象, 可以代替手指点穴, 小儿10 次为1 疗程。                   乐于接受, 可预防针刺过程中患儿的精神紧张, 提疗效标准临床治愈: 患儿智力、言语、行走高疗效</p>
+<p>均正常。如CT 扫描显示大脑发育欠佳, 经治疗后     2、督有总督之义, 督脉与诸阳脉相联系。督脉做CT 扫描复查, CT 数值显示正常为临床治愈;   行于身后, 沿脊柱而上, 督脉与手足六条阳经均通如CT 扫描显示正常, 应以体征改变为要点。好过大椎相交通。督脉与阳维脉交会于风府、哑门;</p>
+<p>转: 临床症状、体征、智力均改善, 扶物可行走而步督脉与阳跷脉交会于风府。故督脉又称“诸阳经之态较前明显改善, CT 扫描显示病灶区范围缩小。  海”。督脉作为一身阳脉的总会, 既可督率周身之无效: 经治疗5 个疗程后临床改善不明显, 智力、  阳气, 又可以统摄真阳。明代医家张介宾云:“人之言语、行走、步态无明显改变, 甚至加重。      所以能通体温, 由于阳气; 人之所以有活力, 由于治疗结果 435 例中, 临床治愈287 例; 好转阳气; 五官五脏之所以变化无穷, 亦无不由于阳110 例; 无效38 例。总有效率91. 2%。治疗时间气。”督脉既为阳气之海, 又为一身阳气的统帅, 人最短者15 次, 最长者1 年。            身各部位阳气的通达与充盈, 是人类生命延续的典型病例翁柱仓, 男, 4 岁, 1995 年7 月15  根本保证。头为诸阳之首, 儿童脑瘫的病位在脑,日来我科就诊。患儿母亲代述: 患儿足月顺产, 为而病因多因胎气怯弱, 先天禀赋不足, 或后天脾胃第三胎, 出生后(口唇) 青紫约5m in 左右, 经拍打失养, 故我们治疗脑瘫取以督脉穴为主, 以通督臀部后才有哭声。其父母非近亲结婚, 患儿1 岁8   脉, 补益先天肾气, 填精益髓; 兼培补后天脾胃之个月才会坐, 2 岁3 个月才会发单词叫“爸、妈”。   气, 该方案有补益肝肾, 健脾益肾, 益气养血, 温阳至今不会站立、行走。查: 面色萎黄, 精神萎靡, 少活血, 补肝柔筋, 补血熄风等功效。另外在治疗中,气懒言, 智力差, 反应迟钝, 言语蹇涩, 腰膝无力,  患儿忌口亦相当重要, 脾胃虚寒, 中阳不振对患儿双手拇指内收, 巴彬森氏征阳性。中医诊断: 五迟的影响极大, 不利于胃气恢复。所列病案中患儿的证。辨证为脾肾虚弱, 命门火衰。取上述穴位, 用病情, 就说明先天禀赋不足, 后天脾胃失养, 应用棒针治疗10 次, 语言、智力有明显改善, 可站立扶棒针疏通督脉, 温肾健脾, 既安全又没有痛苦, 而物走路。继续治疗20 次, 语言、智力、行走和同龄且有很好疗效</p>
+<p>儿童相同, 临床痊愈。随访7 年, 已和同龄孩子一参考文献起上学。                             1 张珍玉主编. 灵枢经语释[M  ]. 山东: 山东科学技讨论 1、棒针是一种在《灵枢》九针中的圆术出版社出版, 1983: 6针基础上改制而成, 不刺入皮内的医用工具。其形   2 张介宾编著. 类经[M  ]. 人民卫生出版社, 1957: 5(收稿2003205226; 修回2003205226)  状: 是一条直径1cm、长10cm 的金属棒, 其中一[上接1111 页]                      虚阳; 三七、炮姜炭止血; 法半夏、苏子、百部、玉蝴则养筋”时说:“然阳气者, 内化精微, 养于神气。” 蝶肃肺降逆</p>
+<p>心阳亏虚, 阳失潜养, 而致失眠, 脉细迟, 祝味菊便虚阳上浮, 也可见于阴阳两虚, 阴不敛阳, 阳仿归脾汤之意加上温阳之药, 采用补养心脾, 温阳虚不潜。如王君伤寒已达二候, 自汗气促, 鼻煽, 脉潜阳的方法治疗。药用附子、炒白术、炮姜温阳健息虚缓, 舌润无苔。祝味菊诊为心肾水虚, 真阳泄脾, 茯神、枣仁、龙齿养心潜阳宁神, 并佐以生姜、  越。用附子、生牡蛎、黑锡丹、生龙齿、朱茯神、破故半夏、生谷芽和胃以安神, 健中州以资气血生化之纸、覆盆子、巴戟天等温肾纳气潜阳的同时, 以鸡源。对于肝肾阳虚虚阳上并, 以致络伤血溢, 咯血子黄育阴配阳</p>
+<p class="garble">身热等症, 祝味菊用附子、补骨脂、菟丝子温补肝肾, 扶助元阳; 黑锡丹、生龙齿、牡蛎、朱茯神潜敛                 (收稿2003206222; 修回2003207223)© 1995-2005 Tsinghua Tongfang Optical Disc Co., Ltd.  All rights reserved</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-附子">附子<span class="tag" style="margin-left:.3rem">23</span></a></li><li><a href="../../../../联动对照.html#term-桂枝">桂枝<span class="tag" style="margin-left:.3rem">10</span></a></li><li><a href="../../../../联动对照.html#term-半夏">半夏<span class="tag" style="margin-left:.3rem">10</span></a></li><li><a href="../../../../联动对照.html#term-阳气">阳气<span class="tag" style="margin-left:.3rem">10</span></a></li><li><a href="../../../../联动对照.html#term-生姜">生姜<span class="tag" style="margin-left:.3rem">6</span></a></li><li><a href="../../../../联动对照.html#term-大黄">大黄<span class="tag" style="margin-left:.3rem">5</span></a></li><li><a href="../../../../联动对照.html#term-干姜">干姜<span class="tag" style="margin-left:.3rem">5</span></a></li><li><a href="../../../../联动对照.html#term-桂枝汤">桂枝汤<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-咳嗽">咳嗽<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-柴胡">柴胡<span class="tag" style="margin-left:.3rem">4</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="中医象数思维是提高悟性的关键档.html">中医象数思维是提高悟性的关键</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li></ul></section>
+  <nav class="pager"><a href="董氏奇穴处方学.html">← 董氏奇穴处方学</a><a href="运用象数思维进行临床辨证施治档.html">运用象数思维进行临床辨证施治 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 3 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

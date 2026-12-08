@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">地纪游记<small>3</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>3</h1>
+    <div class="sub">地纪出发前后的自述、见闻与行路记录。</div>
+    <div class="badges"><span class="badge">地纪游记</span><span class="badge">2 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>12/15日我进入成都，这是我的第二站，成都是我国四大药市之一，第一天晚上抵达后，睡了一觉，第二天就直奔此地最有名的荷花池药市，由于药市已经搬迁到新址，花费了一番功夫，终于到达市郊的西南药市，非常大的中药药物集散地，我心中仍然惦记著那味治疗肺癌的专用药物XX，但是找了许久，也问了许多药商，他们连听都没有听过有这味药物的存在，我心中真是感慨，因为我要找的XX，居然是我第一次在安徽亳州时，问到第一位药商就问到了，此地居然没有，真是有如神助般的顺利，于是我放弃了继续寻找XX的企图，在逛药市时我看到有药商在卖虻虫与水蛭，询问之下，我可以确知这就是我要找的真正正品虻虫与吸血水蛭，到底这二味药，有何重要呢？我解释给读者听，经方里有一汤剂叫做抵挡汤，现今中医已经不知其真正用途于何处了？读者是否记得我治疗过的一个案例，就是药性的生与死案例中的那位李老师吗？这个案例已经证明了北派经方中医比西医与南方温病派中医强出许多，而这个案例并非是经方派中医能做的极限，如果当时台湾有这二味药物存在，我就可以让李老师在怀孕的同时间中，将子宫肿瘤化去而不伤害到婴儿，虽然当时并无这二味药物，但是仍幸不辱命，现在李老师已经于2007/12/09替她的夫家生下第一长孙，我替她感到十分高兴，抵挡汤的真正用途就是用在当遇到妇女在怀孕的同时又有子宫肿瘤的存在时，如果无法将肿瘤化去，胎儿与肿瘤就会一起成长，如果出现胎儿的吸收营养能力比肿瘤强时，胎儿就会正常的成长，肿瘤就会自然的萎缩，但是如果肿瘤吸收营养的力量强过胎儿，就会胎死腹中，肿瘤就会长大，此时就是经方家所谓的抵挡汤证了，这抵挡二字是北方口音，就是只此一方的意思，由于当时台湾并无此二味真正药物存在，于是我只能加强母体与胎儿的生命力来对抗肿瘤的成长，结果证明我是对的，西医学用来堕胎，就是杀死婴儿，绝对是百分之百的成功，因为它们本来就是毁灭性的医学，而这案例证明了真正正统的中医学是生的医学，比之西洋医学不知强上多少倍而有余了。世上能将与胎儿同时成长的肿瘤消除，非要靠这二味药物不行，于是抵挡汤就出现了</p>
+<p>12/16日我拜访了青城山，这是我国道教的圣地，武侠小说中的青城派就是源自此地，真是非常清幽的山区，让人心旷神怡，的确是修练的绝佳之地，步行其中，仔细的体会一下当时修练的真人是到了何种境界了，读者将在地纪中可以看到我如何来形容这个源自我国本土的第一宗教</p>
+<p>12/18日我再次的进入峨眉山，这次的造访地点跟上次不同，这次我直上金顶，当日正逢阳光普照，因此可以看到云海与金顶的全貌，金殿与银殿的壮丽，还有普贤菩萨的四面金身像，这位普贤菩萨是掌管世间健康寿命的神祉，前此拜访的九华山是地藏菩萨的道场，当时我也直上天台山顶，那时正遇到雾淞奇景，这次在峨眉山也看到了少见的云海，在下山归途的缆车中，从览车的窗户外向下看时，于云雾缭绕中我看到了一个金色光圈把我乘坐的缆车黑影包围著，这可能就是传说中的峨眉山佛光乍现吧，我在造访这二位菩萨时，心中默默的祈祷，但愿我能将这佛门经方绝学传诸于世，解救世人于不受疾病的威胁，普贤菩萨殿中供奉著一位得道高僧叫做茂真上人，这位上人除了精研佛学外，还同时精于医学，就是这位上人使用人痘种苗法来帮助世人，脱离天花的威胁，远比西方医学使用种牛痘法，早了七百多年，佛教历史上认为此上人就是普贤菩萨的转世，真是实至名归，功德无量</p>
+<p>我在九华山寺庙中看到十方地狱，其中第七方地狱就是专门对付误人子弟的老师而设立的，举凡在世时，专门在误人子弟的人，死后都将进入此处，受到油炸之刑，看到此处时，我希望我不会误人子弟，也希望世上所有的老师们都扪心自问一下，你们是否有误人子弟呢？如果你心虚了，请回头是岸，不要再继续做下去了，否则死后将入阿鼻地狱第七层，万世受到油炸之刑了</p>
+<p>喜好搬弄是非论人长短的人也要注意，你们死后将受到割舌之刑，然后再喂食给虎豹吃，万世不得解脱。过去所有喜爱搬弄是非的学生，都已经被我开除了，现在在我身边帮忙的学生，其品行都非常之好，花费时间说人长短的人是无法专心读书研究医学的，不可能成为良医，这不是我所要训练的学员</p>
+  </div>
+  <section class="related"><h2>同册篇目</h2><ul><li><span class="tag">地纪游记</span><a href="1.html">1</a></li><li><span class="tag">地纪游记</span><a href="2.html">2</a></li><li><span class="tag">地纪游记</span><a href="4.html">4</a></li><li><span class="tag">地纪游记</span><a href="5.html">5</a></li><li><span class="tag">地纪游记</span><a href="6.html">6</a></li><li><span class="tag">地纪游记</span><a href="7.html">7</a></li><li><span class="tag">地纪游记</span><a href="8.html">8</a></li></ul></section>
+  <nav class="pager"><a href="2.html">← 2</a><a href="4.html">4 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 2 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

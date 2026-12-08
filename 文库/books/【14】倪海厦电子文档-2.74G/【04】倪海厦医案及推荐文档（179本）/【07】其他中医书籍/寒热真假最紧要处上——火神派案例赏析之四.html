@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寒热真假最紧要处上——火神派案例赏析之四</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>寒热真假最紧要处上——火神派案例赏析之四</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>寒热真假最紧要处上——火神派案例赏析之四</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">1 页</span></div>
+  </header>
+  <div class="banner">本册为 OCR 文本，可能存在错字与断行；关键剂量、数字、专有名词请对照原 PDF。</div>
+  <div class="prose">
+  <p>第31 卷第7 期辽宁中医杂志                                 31  No. 7                                                                                  Vol</p>
+<p>2004 年7 月                L IAONINGJOURNAL OF TRADITIONAL CHINESE MEDICINE                         Jul. ,2004·壶天漫笔·30·寒热真假最紧要处(上)———火神派案例赏析之四张存悌(沈阳市抗癌止痛研究所,辽宁沈阳110011)关键词:火神派;寒热;医话中图分类号:R249176  文献标识码:A  文章编号:1000 - 1719(2004) 07 - 0608 - 01上3 期医话介绍了火神派善用附子治病的案例,那确实药风格。在一派热象之中,以“渴喜滚烫水饮,脉浮虚欲散”</p>
+<p>是“功夫全在阴阳上打算”,让我们领略了火神派的风格。其为辨识阴证眼目,实在令人钦佩。其实,从其服苦寒凉下之实,最能体现其水平的地方并不在此,而在于对寒热真假证药而病“愈进愈剧”,亦可推知绝非阳证,这同样是一辨证依候的辨识上。这主要指假热真寒和假寒真热两种错综复杂、  据。最可奇者,病人吃一梨后,竟然“忽发狂打人,身热大作,疑似难辨的局面,那才是关键时刻,所谓识见不明,“误用即有如前状”,此系阴证食凉必然加重之理,吃梨尚且如此,若死”的最紧要处。陈修园言之凿凿:“良医之救人,不过能辨进苦寒凉药呢? 后果不堪想象。吴佩衡以多年经验总结了认此阴阳而已;庸医之杀人,不过错认此阴阳而已。”      阴阳辨证十六字诀,可谓青囊之秘:阴证:身重恶寒,目瞑嗜火神派各家在这方面都有一套辨识寒热真假的功夫,常卧,声低息短,少气懒言。兼见口润不渴或喜热饮,口气不蒸能在一派热象中辨出真寒,在一派寒象中辨出真热,力排众手。阳证:身轻恶热,张目不眠,声音洪亮,口臭气粗。兼见议,扶危救逆,力挽狂澜,演绎出许多令人惊叹的精彩案例,  烦渴喜冷饮,口气蒸手</p>
+<p>下面圈点一些这方面的案例以供赏析。                       2  假热真寒1  阴极似阳车某,男,74 岁,四川成都人。1975 年4 月初感受风寒,杨某,男,32 岁,云南姚安人。1923 年3 月,病发已20  全身不适。自拟温补汤剂服之,病未减轻,勉强外出散步,受日,始因风寒,身热头痛,某医连进苦寒凉下方药10 余剂,且风而病情加重。头昏体痛,面赤高热,神志恍惚。查体温重加犀角、羚羊角、黄连等,愈进愈剧,危在旦夕,始延吴氏诊     39 ℃。诊为感冒高热,注射庆大霉素,高烧仍不退,病势危治。患者“目赤,唇肿而焦,赤足露身,烦躁不眠,神昏谵语,  重,邀范氏至家中急诊:阵阵昏迷不醒,脉微欲绝。已高烧三身热似火,渴喜滚烫水饮。小便短赤,大便已数日不解,食物日,虽身热异常,但重被覆盖,仍觉心中寒冷。饮食未进,二不进,脉浮虚欲散。”吴氏认为证系风寒误治之变证,误服苦便闭塞。双颧潮红,舌淡润滑,苔厚腻而黑。辨证:患者高寒太过,真阳逼越于外而成阴极似阳之症。“外虽现一派热热,神昏,面赤,苔黑,二便不通,似阳热之象。但虽高热,反象,是为假热;而内则寒凉已极,是为真寒。如确系阳证,内欲重被覆身;身热面赤,而四肢厥冷;二便不通,却腹无所苦;</p>
+<p>热薰蒸,应见大渴饮冷,岂有尚喜滚饮乎? 况脉来虚浮欲散,  苔黑厚腻,但舌润有津;高烧神昏,无谵妄狂乱之象,而脉现是为阳气将脱之兆。”治之急宜回阳收纳,拟白通汤加上肉桂沉微。参之年已古稀,体弱气衰,实一派少阴孤阳飞越之候,为方:附片60g ,干姜26g ,上肉桂(研末,泡水兑入) 10g ,葱白生气欲离,亡在倾刻。虽兼太阳表证,应先救其里,急投通脉4 茎。方子开好,病家称家中无人主持,未敢服药,实则犹疑四逆加葱白,直追散失欲绝之阳。处方:制附片(久煎) 60g ,不定。次日又延吴氏诊视,“仍执前方不变”。并告以先用肉生甘草30g ,干姜、葱白各60g。服上方2 剂,热退,黑苔显著桂泡水试服,若能耐受,则照方煎服。病家如法试之。服后减少。阳回而阴霾初消,阴阳格拒之象已解。但头痛、身痛,即吐出涎痰碗许,人事稍清,内心爽快,遂进上方。病情即表证仍在;肾阳虚衰,不能化气,故仍二便不利。以麻黄附子减,身热约退一二,出现恶寒肢冷之象。已无烦躁谵语之状,  甘草汤驱其寒而固其阳,加葱白生少阳之气,处方: 麻黄且得熟睡片刻。乃以四逆汤加上肉桂续服:附片100g ,干姜     10g ,制附片(久煎) 60g ,生甘草20g ,葱白120g。上方服4 36g ,甘草12g ,上肉桂(研末,泡水兑入) 10g。服药1 剂,身热剂,头不觉昏,二便通利,黑苔退尽,唯身痛未除。虽阳回表退去四五,脉稍有神。尿赤而长,略进稀饭。再剂则热退七解,仍舌淡,肢冷,阴寒内盛,呈阳虚身痛之象。宜温升元阳八,大便已通。唯咳嗽痰多夹血,病家另请数医诊视,皆云热而祛寒邪,以四逆加辽细辛主之。处方:制附片(久煎) 60g ,证,出方不离苦寒凉下之法。鉴于前医之误,未敢轻试。其炙甘草20g ,干姜30g ,辽细辛6g。服2 剂,余证悉除,以理中时病人吃梨一个,“当晚忽发狂打人,身热大作,有如前状。”  汤加味调理之。(《范中林六经辨证医案选》)</p>
+<p>又急邀吴氏诊视,见舌白而滑,“仍喜滚饮”,判为“阳神尚虚,    按本例证似阳热,而脉微欲绝,脉证不符。范氏遇此阴寒未净。”仍主以大剂回阳祛寒之法,照第2 方剂量加倍,  寒热真假难分之际,全面审度,尤重舌诊,凡舌质淡或淡红、另加茯苓30g ,半夏16g ,北细辛4g ,早晚各1 剂。连服6 剂,   暗淡,舌体胖或有齿痕,舌苔白腻、灰腻、白滑者,均为附子或3 天后再诊,身热已退,咳嗽渐愈,饮食增加,小便淡黄而长,  四逆汤的使用指征,此为范氏独到经验。本例其舌质淡,为大便转黄而溏。前方去半夏、细辛,加砂仁、白术、黄芪,连进阴寒内盛;苔黑而润滑有津,乃肾水上泛,断不可误认为阳10 余剂,诸症俱愈。(《吴佩衡医案》) 。            热,实为阴寒内盛已极,虚寒外露之象</p>
+<p>按此案既显吴氏辨证准确,独具慧眼,又示其火神用编辑:李立收稿日期:2004 - 04 - 05作者简介:张存悌(1947 - ) ,男,辽宁沈阳人,主任医师,学士,研究方向为中医药防治肿瘤和疑难病症</p>
+<p class="garble">1995-2005 Tsinghua Tongfang Optical Disc Co., Ltd.  All rights reserved</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-阴阳">阴阳<span class="tag" style="margin-left:.3rem">5</span></a></li><li><a href="../../../../联动对照.html#term-辨证">辨证<span class="tag" style="margin-left:.3rem">5</span></a></li><li><a href="../../../../联动对照.html#term-干姜">干姜<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-细辛">细辛<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-附子">附子<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-四逆汤">四逆汤<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-咳嗽">咳嗽<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-头痛">头痛<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-麻黄">麻黄<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-半夏">半夏<span class="tag" style="margin-left:.3rem">2</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="中医象数思维是提高悟性的关键档.html">中医象数思维是提高悟性的关键</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li></ul></section>
+  <nav class="pager"><a href="寒热真假最紧要处(上)——火神派案例赏析之....html">← 寒热真假最紧要处(上)——火神派案例赏析之</a><a href="寒热真假最紧要处下——火神派案例赏析之五.html">寒热真假最紧要处下——火神派案例赏析之五 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 1 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倪海厦针灸课笔记02任督二脉</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">文集与评论<small>倪海厦针灸课笔记02任督二脉</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>倪海厦针灸课笔记02任督二脉</h1>
+    <div class="sub">专题文章、事实评论、疾病专题、讲稿随笔与真言。</div>
+    <div class="badges"><span class="badge">文集与评论</span><span class="badge">5 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>针灸02(任脉经穴篇)听课笔记</p>
+<p>(2010-01-27 10:31:16)转载标签：  分类：国学学习杂谈任脉经穴篇  任脉：24 个穴道——起于会阴穴、曲骨穴（腹下部耻骨联合上缘上方凹陷处）、中极穴、关元穴、石门穴、气海穴、阴交穴、神阙穴（肚脐）、水分穴、下脘穴、建里穴、中脘穴、上脘穴、巨阙穴、鸠尾穴、中庭穴、膻中穴、玉堂穴、紫宫穴、华盖穴、璇玑穴、天突穴、廉泉穴、承浆穴</p>
+<p> 神阙穴:位置在肚脐,禁针(传说下针不能大便),常用隔盐灸,中风,肠道问题</p>
+<p> 中脘穴（胸骨下端和肚脐连接线中点即为此穴）：胃的募穴，胃的病、恶心呕吐都针灸中脘穴，下针一寸即可</p>
+<p> 下脘穴(中脘穴与神阙穴的中点):太阴任脉之会，治疗溃疡</p>
+<p> 建里穴（中脘穴与下脘穴的中点）</p>
+<p> 水分穴（下脘穴与神阙穴的中点）：治疗水肿的穴道，针灸均可， 喝的水到胃里（水分穴）被汽化，变成汗或小便，吃得食物的水才有办法进入小肠</p>
+<p> 糖尿病(中医称消渴)——上消：喝饮百杯不解渴;中消:吃百碗饭不能解饥；</p>
+<p>下消：阳不举  小儿14 岁以下，流鼻血是正常（会流鼻血的小孩不会高烧,流鼻血是释放压力的现象），大人流鼻血需要治疗</p>
+<p> 痛的观念：根本来自压力不是发炎</p>
+<p> 会郗治疗法：八会穴：是指脏、腑、气、血、筋、脉、骨、髓等精气所会聚的腧穴。——腑（消化系统：胆、胃，小肠、大肠、膀胱、三焦）会中脘、藏（心、肝，脾、肺、肾）会章门、筋会阳陵泉、髓会绝骨、骨会大杼、血会膈俞、脉会太渊、气会膻中</p>
+<p> 上脘穴(巨阙穴与中脘的中点)</p>
+<p> 巨阙穴(胸骨下端与中脘的中点):心之募穴，治疗心病，下针一寸即可</p>
+<p> 梅花灸:以中脘穴为中心,上下左右各一寸的位置加中脘穴用生姜进行灸称为梅花灸——治疗一切胃病，有出血现象不灸</p>
+<p> 补泄手法：扎针留豆许，气到往下推一点为补，往上提一点为泄</p>
+<p> 鸠尾穴：不能灸但是能针</p>
+<p> 气管：中医称重楼</p>
+<p> 玉堂穴：鸠尾穴与天突穴中点</p>
+<p> 膻中穴（玉堂穴下一寸半）：气会膻中，呼吸等疾病、乳汁变少、咳嗽等治疗，强肺气</p>
+<p> 华盖穴:玉堂穴与天突穴的中点</p>
+<p> 紫宫穴:华盖穴与玉堂穴的中点</p>
+<p> 璇玑穴:华盖穴与天突穴的中点</p>
+<p> 心脏三针:下针天突穴、巨阙穴、关元穴——治疗心痛 廉泉穴和承浆穴常用于中风或面部中风，声音讲不出来等</p>
+<p>针灸02(诸阳之海——督脉经穴篇)听课笔记(2010-01-28 17:33:08)转载标签：  分类：国学学习杂谈  督脉穴道（28 个穴道）：长强穴、腰俞穴、阳关穴、命门穴、悬枢穴、脊中中枢穴、筋缩穴、至阳穴、灵台穴、神道穴、身柱穴、陶道穴、大椎穴、哑门穴、风府穴、脑户穴、强间穴、后顶穴、 囟会穴、 上星穴、神庭穴、素髎穴、水沟穴、兑端穴、龈交穴</p>
+<p>  长强穴: 在尾骨端下，当尾骨端与肛门连线的中点处，主治痔疮的根本，常用穴</p>
+<p> 痔疮：内痔——先血后便，不痛；外痔先便后血，很痛</p>
+<p> 腰俞穴：第二十一椎，治疗月经不来，不常用</p>
+<p> 命门穴(生命之门)：肚脐正对面的位置,第十四椎下,针灸均可,治疗剧烈的头疼  阳关穴: 第十六椎下,治疗腰痛, 针灸均可,不常用</p>
+<p> 悬枢穴:第十三椎下, 治疗腰痛，三焦经过的地方</p>
+<p> 脊中穴:第十一椎下,在脾的正后方,下针不灸，治疗黄胆，便血</p>
+<p> 第七椎位于：两个肩胛骨下方线与脊椎的交点</p>
+<p> 筋缩穴：第九椎下，位于肝(肝主筋)的正后方，治疗抽筋、癫痫，针灸均可 癫痫狂（均有便秘）眼诊断法：眼睛上方的眼白有三条犹如鸡爪般血丝连接瞳孔（易治），瞳孔上下均有三条血丝(难治),眼睛下方的眼白有三条犹如鸡爪般血丝连接瞳孔（不治）</p>
+<p> 消渴穴:第九椎和第七椎的中间,诊断治疗糖尿病，压有痛可能有糖尿病,针灸均可</p>
+<p> 至阳穴：第七椎下</p>
+<p> 十四椎一下的病属于滞,十四椎到第七椎横着痛属于阳维脉的病——治疗近取穴</p>
+<p> 灵台穴：第六椎下, 血会的位置，诊断压有痛,与血癌有关</p>
+<p> 神道穴：第五椎下，有心脏病在神道穴压有痛</p>
+<p> 身柱穴：第三椎下，灸身柱穴能长高并强壮</p>
+<p> 陶道穴：第一椎下，辅助大椎穴</p>
+<p> 大椎穴：第一椎上，治疗解热退烧</p>
+<p> 后脑勺发际越低的是忠臣</p>
+<p> 哑门穴：风府穴下半寸位置，对着舌根位置下针，不灸</p>
+<p> 风府穴：后脑勺下方，不灸,治疗中风</p>
+<p> 脑户穴：下针不灸</p>
+<p> 强间穴：下针不灸</p>
+<p> 后顶穴：百会一寸半位置，辅助百会，治疗头痛</p>
+<p> 孩子的头上发旋是顺时针，下一胎是他的同性，孩子的头上发旋是逆时针，下一胎是异性 百会穴：头顶正中心，百脉之会，百病所主，故百会穴的治症颇多，为临床常用穴之一</p>
+<p> 额头比较短比较笨，眉毛长在发际和眼睛中间容易做官，眉毛短容易做师爷</p>
+<p>  上星穴：米粒灸(7、9、11 壮),治疗鼻窦炎 头上没有阴经，阴经只到脖子</p>
+<p> 神庭穴：不针常灸</p>
+<p> 头部穴道常治疗精神类疾病——近取穴</p>
+<p> 素髎穴：鼻子正中央，不针不灸，一般放血</p>
+<p> 水沟穴：人中，治疗面部疾病。水沟穴平无子，水沟穴深有子之相</p>
+<p> 兑端穴：上唇的中间</p>
+<p> 龈交穴：两门牙之间，治疗牙痛</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-中风">中风<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-百会">百会<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-糖尿病">糖尿病<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-关元">关元<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-咳嗽">咳嗽<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-便秘">便秘<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-月经">月经<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-心脏病">心脏病<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-头痛">头痛<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-生姜">生姜<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">文集与评论</span><a href="../【03】倪海厦事实评论/01事实评论一.html">01事实评论一</a></li><li><span class="tag">文集与评论</span><a href="../【03】倪海厦事实评论/02事实评论二.html">02事实评论二</a></li><li><span class="tag">文集与评论</span><a href="../【03】倪海厦事实评论/03事实评论三.html">03事实评论三</a></li><li><span class="tag">文集与评论</span><a href="《梁冬对话倪海厦七讲合集》.html">《梁冬对话倪海厦七讲合集》</a></li><li><span class="tag">文集与评论</span><a href="../【02】倪海厦专题/乳癌篇.html">乳癌篇</a></li><li><span class="tag">文集与评论</span><a href="倪師講解針灸（橫版-至dvd2孔最）.html">倪师讲解针灸（横版-至dvd2孔最）</a></li><li><span class="tag">文集与评论</span><a href="倪海厦36条真言.html">倪海厦36条真言</a></li><li><span class="tag">文集与评论</span><a href="【文】倪海厦文集(2006年06月06日).html">倪海厦文集(2006年06月06日)</a></li></ul></section>
+  <nav class="pager"><a href="倪海厦针灸课笔记01开篇.html">← 倪海厦针灸课笔记01开篇</a><a href="六个倪海厦治感冒的经方(校正版).html">六个倪海厦治感冒的经方(校正版) →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 5 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

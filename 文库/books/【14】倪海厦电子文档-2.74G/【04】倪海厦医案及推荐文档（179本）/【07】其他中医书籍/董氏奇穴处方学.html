@@ -1,0 +1,3725 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>董氏奇穴处方学</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>董氏奇穴处方学</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li><a class="lv1" href="#sec-1">第一章脑神经内外科、颜面神经疾病</a></li>
+<li><a class="lv2" href="#sec-2">（一）头痛</a></li>
+<li><a class="lv2" href="#sec-3">（2）针土顶穴、水顶穴，有卓效</a></li>
+<li><a class="lv2" href="#sec-4">（3）针正筋穴，正宗穴，有奇效</a></li>
+<li><a class="lv2" href="#sec-5">（4）针正脑一穴、正脑二穴，，效果卓著</a></li>
+<li><a class="lv2" href="#sec-6">（2）背部五岭穴点刺，可立止头痛</a></li>
+<li><a class="lv2" href="#sec-7">神耳下穴</a></li>
+<li><a class="lv2" href="#sec-8">（二）偏头痛</a></li>
+<li><a class="lv2" href="#sec-9">（五）头顶痛</a></li>
+<li><a class="lv2" href="#sec-10">（六）眉棱骨酸胀痛</a></li>
+<li><a class="lv2" href="#sec-11">（七）眼眶胀痛</a></li>
+<li><a class="lv2" href="#sec-12">（八）头风痛</a></li>
+<li><a class="lv2" href="#sec-13">（九）头晕</a></li>
+<li><a class="lv2" href="#sec-14">（2）针太阳一穴、太阳二穴、失枕穴，特效</a></li>
+<li><a class="lv2" href="#sec-15">（3）针三叉一穴、三叉三穴，有卓效</a></li>
+<li><a class="lv2" href="#sec-16">（2）针三圣穴，立止头晕</a></li>
+<li><a class="lv2" href="#sec-17">（3）正会穴、州圆穴、州昆穴放血</a></li>
+<li><a class="lv2" href="#sec-18">（4）针火菊穴、火散穴</a></li>
+<li><a class="lv2" href="#sec-19">（5）完骨穴透向耳垂下，特效</a></li>
+<li><a class="lv2" href="#sec-20">（十）晕车、晕船</a></li>
+<li><a class="lv2" href="#sec-21">（十一）脑瘤、脑癌</a></li>
+<li><a class="lv2" href="#sec-22">（十二）脑骨肿大</a></li>
+<li><a class="lv2" href="#sec-23">（十三）脑膜炎</a></li>
+<li><a class="lv2" href="#sec-24">（十四）脑神经衰弱</a></li>
+<li><a class="lv2" href="#sec-25">（十五）脑神经不清</a></li>
+<li><a class="lv2" href="#sec-26">（十六）失眠</a></li>
+<li><a class="lv2" href="#sec-27">（十七）睡中咬牙</a></li>
+<li><a class="lv2" href="#sec-28">（十八）心惊悸</a></li>
+<li><a class="lv2" href="#sec-29">(十九) 小脑痛及小脑发胀</a></li>
+<li><a class="lv2" href="#sec-30">（二十）癫痫</a></li>
+<li><a class="lv2" href="#sec-31">（二十一）四肢抖动（舞蹈症）</a></li>
+<li><a class="lv2" href="#sec-32">（二十二）帕金森氏症、四肢发抖</a></li>
+<li><a class="lv2" href="#sec-33">（二十三）脑积水</a></li>
+<li><a class="lv2" href="#sec-34">（二十四）脑震荡</a></li>
+<li><a class="lv2" href="#sec-35">（二十五）头及颈部颤抖</a></li>
+<li><a class="lv2" href="#sec-36">（二十六）耳后头部疮瘤</a></li>
+<li><a class="lv2" href="#sec-37">（二十七）脑呜</a></li>
+<li><a class="lv2" href="#sec-38">（二十八）三叉神经痛</a></li>
+<li><a class="lv2" href="#sec-39">（二十九）颜面神经麻痺、口眼歪斜</a></li>
+<li><a class="lv2" href="#sec-40">（三十）面麻</a></li>
+<li><a class="lv2" href="#sec-41">（三十一）颧骨疼痛</a></li>
+<li><a class="lv2" href="#sec-42">（三十二）头昏眼花、脸部发烧</a></li>
+<li><a class="lv2" href="#sec-43">（三十三）提神醒脑</a></li>
+<li><a class="lv2" href="#sec-44">（三十四）解疲劳、精神疲劳</a></li>
+<li><a class="lv2" href="#sec-45">（三十五）增加记忆</a></li>
+<li><a class="lv2" href="#sec-46">（三十六）舌强难言</a></li>
+<li><a class="lv1" href="#sec-47">第二章脑中风、中风后遗症</a></li>
+<li><a class="lv2" href="#sec-48">（一）中风急性发作</a></li>
+<li><a class="lv2" href="#sec-49">（二）半身不遂（偏枯、偏瘫）</a></li>
+<li><a class="lv2" href="#sec-50">（2）针八关穴，配灵骨穴、大白穴，特效</a></li>
+<li><a class="lv2" href="#sec-51">（三）中风昏迷不醒</a></li>
+<li><a class="lv2" href="#sec-52">(四) 口眼㖞斜、口眼歪斜</a></li>
+<li><a class="lv2" href="#sec-53">（五）中风舌强不语、舌强难言：</a></li>
+<li><a class="lv2" href="#sec-54">（六）舌僵硬不适</a></li>
+<li><a class="lv2" href="#sec-55">（七）中风手足拘挛</a></li>
+<li><a class="lv2" href="#sec-56">（九）脑溢血</a></li>
+<li><a class="lv2" href="#sec-57">（十）四肢抖动（舞蹈症）</a></li>
+<li><a class="lv1" href="#sec-58">第三章眼睛疾病</a></li>
+<li><a class="lv2" href="#sec-59">（一）治疗眼睛常用穴道</a></li>
+<li><a class="lv2" href="#sec-60">（二）眼睛疲劳</a></li>
+<li><a class="lv2" href="#sec-61">（三）用眼过度导致头晕恶心</a></li>
+<li><a class="lv2" href="#sec-62">（四）眼睛干涩</a></li>
+<li><a class="lv2" href="#sec-63">（五）两眼睁不开</a></li>
+<li><a class="lv2" href="#sec-65">（八）眼角红赤</a></li>
+<li><a class="lv2" href="#sec-66">（九）眼红肿痛</a></li>
+<li><a class="lv2" href="#sec-67">（十一）眼珠痛</a></li>
+<li><a class="lv2" href="#sec-68">（十二）眼睛痒</a></li>
+<li><a class="lv2" href="#sec-69">（十三）眼皮上长疮</a></li>
+<li><a class="lv2" href="#sec-70">（十四）近视眼</a></li>
+<li><a class="lv2" href="#sec-71">（十五）假性近视</a></li>
+<li><a class="lv2" href="#sec-72">（十六）老花眼</a></li>
+<li><a class="lv2" href="#sec-73">（十七）弱视</a></li>
+<li><a class="lv2" href="#sec-74">（十八）增强视力</a></li>
+<li><a class="lv2" href="#sec-75">（十九）眼散光</a></li>
+<li><a class="lv2" href="#sec-76">（二十）眼球歪斜</a></li>
+<li><a class="lv2" href="#sec-77">(二十一) 青光眼（绿内障）</a></li>
+<li><a class="lv2" href="#sec-78">（二十二）白内障</a></li>
+<li><a class="lv2" href="#sec-79">（二十三）视神经萎缩</a></li>
+<li><a class="lv2" href="#sec-80">（二十四）飞蚊症</a></li>
+<li><a class="lv2" href="#sec-81">（二十五）夜盲</a></li>
+<li><a class="lv2" href="#sec-82">（二十六）麦粒肿、针眼</a></li>
+<li><a class="lv2" href="#sec-83">（二十七）沙眼</a></li>
+<li><a class="lv2" href="#sec-84">（二十八）中心性网膜炎（视一物如二物）</a></li>
+<li><a class="lv2" href="#sec-85">（二十九）目赤、角膜炎、结膜炎</a></li>
+<li><a class="lv2" href="#sec-86">(3) 耳后静脉点刺点刺放血</a></li>
+<li><a class="lv2" href="#sec-87">(2) 攒竹穴点刺放血</a></li>
+<li><a class="lv2" href="#sec-88">(3) 少商穴点刺放血</a></li>
+<li><a class="lv2" href="#sec-89">（三十一）视力模糊（视物不清）</a></li>
+<li><a class="lv2" href="#sec-90">（三十二）眼皮炎</a></li>
+<li><a class="lv2" href="#sec-91">（三十三）眼压高之胀痛</a></li>
+<li><a class="lv2" href="#sec-92">（三十四）翼状脔肉</a></li>
+<li><a class="lv2" href="#sec-93">（三十五）目眩（眼花）</a></li>
+<li><a class="lv2" href="#sec-94">（三十六）眉棱骨酸胀痛</a></li>
+<li><a class="lv2" href="#sec-95">（三十七）迎风流泪、见光流泪</a></li>
+<li><a class="lv2" href="#sec-96">（三十八）怕光</a></li>
+<li><a class="lv2" href="#sec-97">（三十九）眼跳</a></li>
+<li><a class="lv2" href="#sec-98">（四十）甲状腺眼突</a></li>
+<li><a class="lv1" href="#sec-99">第四章耳朵疾病</a></li>
+<li><a class="lv2" href="#sec-100">（一）治疗耳朵常用穴道</a></li>
+<li><a class="lv2" href="#sec-101">（二）中耳炎、聤耳</a></li>
+<li><a class="lv2" href="#sec-102">（三）腮腺炎、痄腮、耳下腺炎</a></li>
+<li><a class="lv2" href="#sec-103">（四）梅尼尔氏症之耳聋眩晕</a></li>
+<li><a class="lv2" href="#sec-104">（五）耳鸣</a></li>
+<li><a class="lv2" href="#sec-105">(六) 听力减退、听力差</a></li>
+<li><a class="lv2" href="#sec-106">（七）耳聋</a></li>
+<li><a class="lv2" href="#sec-107">（八）聋哑</a></li>
+<li><a class="lv2" href="#sec-108">（九）耳痛</a></li>
+<li><a class="lv2" href="#sec-109">（十）耳中神经痛</a></li>
+<li><a class="lv2" href="#sec-110">（十一）耳内胀</a></li>
+<li><a class="lv1" href="#sec-111">第五章鼻腔疾</a></li>
+<li><a class="lv2" href="#sec-112">（一）治疗鼻子常用穴道</a></li>
+<li><a class="lv2" href="#sec-113">（二）鼻炎、过敏性鼻炎、慢性鼻炎</a></li>
+<li><a class="lv2" href="#sec-114">（三）鼻塞</a></li>
+<li><a class="lv2" href="#sec-115">（2）针肩中穴，有卓效</a></li>
+<li><a class="lv2" href="#sec-116">（四）鼻蓄脓症</a></li>
+<li><a class="lv2" href="#sec-117">（五）感冒流鼻涕</a></li>
+<li><a class="lv2" href="#sec-118">（七）鼻干</a></li>
+<li><a class="lv2" href="#sec-119">（八）酒皶鼻（红鼻子）</a></li>
+<li><a class="lv2" href="#sec-120">（九）鼻衂、流鼻血</a></li>
+<li><a class="lv1" href="#sec-121">第六章咽喉疾病</a></li>
+<li><a class="lv2" href="#sec-122">（一）治疗咽喉常用穴道</a></li>
+<li><a class="lv2" href="#sec-123">（二）鱼骨刺喉</a></li>
+<li><a class="lv2" href="#sec-124">（三）喉癌、喉瘤</a></li>
+<li><a class="lv2" href="#sec-125">（四）痰塞喉管不出</a></li>
+<li><a class="lv2" href="#sec-126">（五）咽喉痛、喉炎</a></li>
+<li><a class="lv2" href="#sec-127">（六）扁桃腺炎</a></li>
+<li><a class="lv2" href="#sec-128">（七）喉蛾</a></li>
+<li><a class="lv2" href="#sec-129">（八）咽肿水药米粒不下</a></li>
+<li><a class="lv2" href="#sec-130">（九）发音无声、失音</a></li>
+<li><a class="lv2" href="#sec-131">（十）喉痒</a></li>
+<li><a class="lv2" href="#sec-132">（十一）喉痧</a></li>
+<li><a class="lv1" href="#sec-133">第七章感冒、上呼吸道感染</a></li>
+<li><a class="lv2" href="#sec-134">（一）治疗退烧常用穴道</a></li>
+<li><a class="lv2" href="#sec-135">（二）感冒发烧</a></li>
+<li><a class="lv2" href="#sec-136">（2）背部五岭穴点刺出血，效佳</a></li>
+<li><a class="lv2" href="#sec-137">（三）感冒</a></li>
+<li><a class="lv2" href="#sec-138">（2）鼻塞取侧三里穴，一针即通</a></li>
+<li><a class="lv2" href="#sec-139">（四）感冒流鼻涕</a></li>
+<li><a class="lv2" href="#sec-140">（五）咳嗽</a></li>
+<li><a class="lv2" href="#sec-141">（六）感冒引起肠胃不适</a></li>
+<li><a class="lv1" href="#sec-142">第八章口腔、牙齿疾病</a></li>
+<li><a class="lv2" href="#sec-143">（一）牙痛</a></li>
+<li><a class="lv2" href="#sec-144">（二）口舌生疮、口内生瘤</a></li>
+<li><a class="lv2" href="#sec-145">（2）玉液穴点刺放血</a></li>
+<li><a class="lv2" href="#sec-146">（四）舌下腺发炎</a></li>
+<li><a class="lv2" href="#sec-147">（五）舌下肿</a></li>
+<li><a class="lv2" href="#sec-148">（七）唇生疮</a></li>
+<li><a class="lv2" href="#sec-149">（八）唇痛</a></li>
+<li><a class="lv2" href="#sec-150">（九）白口症</a></li>
+<li><a class="lv2" href="#sec-151">（十）口干</a></li>
+<li><a class="lv2" href="#sec-152">（十一）口臭、口苦</a></li>
+<li><a class="lv2" href="#sec-153">（十二）舌强不语、舌强难言</a></li>
+<li><a class="lv2" href="#sec-154">（十三）舌阇不能言</a></li>
+<li><a class="lv2" href="#sec-155">（十四）高烧不能言</a></li>
+<li><a class="lv2" href="#sec-156">（十五）凡打伤、摔伤被点穴不能言语</a></li>
+<li><a class="lv2" href="#sec-157">（十六）自高处下坠不语</a></li>
+<li><a class="lv2" href="#sec-158">（十七）拔牙麻醉</a></li>
+<li><a class="lv2" href="#sec-159">（十八）齿龈炎</a></li>
+<li><a class="lv2" href="#sec-160">（二十一）下颌骨痛（口不能张）</a></li>
+<li><a class="lv2" href="#sec-161">（二十二）颚关节炎</a></li>
+<li><a class="lv1" href="#sec-162">第九章颈部疾病</a></li>
+<li><a class="lv2" href="#sec-163">（一）治疗颈项疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-164">（三）落枕</a></li>
+<li><a class="lv2" href="#sec-165">（四）肩颈痛</a></li>
+<li><a class="lv2" href="#sec-166">(五) 颈椎骨刺</a></li>
+<li><a class="lv2" href="#sec-167">（六）颈项扭伤</a></li>
+<li><a class="lv2" href="#sec-168">（七）项骨正中线痛</a></li>
+<li><a class="lv2" href="#sec-169">（八）瘰疬（颈部淋巴结核）</a></li>
+<li><a class="lv2" href="#sec-170">（九）颈项部皮肤病</a></li>
+<li><a class="lv2" href="#sec-171">（十）大颈泡</a></li>
+<li><a class="lv2" href="#sec-172">（十一）腮腺炎、痄腮、耳下腺炎</a></li>
+<li><a class="lv1" href="#sec-173">第十章肩部疾病</a></li>
+<li><a class="lv2" href="#sec-174">（一）治疗肩关节常用穴道</a></li>
+<li><a class="lv2" href="#sec-175">阳陵泉穴</a></li>
+<li><a class="lv2" href="#sec-176">（八）肩胛骨痛</a></li>
+<li><a class="lv2" href="#sec-177">（九）锁骨附近痛</a></li>
+<li><a class="lv2" href="#sec-178">(十) 膏肓痛</a></li>
+<li><a class="lv2" href="#sec-179">（十一）肩背痛</a></li>
+<li><a class="lv1" href="#sec-180">第十一章上肢疾病</a></li>
+<li><a class="lv2" href="#sec-181">（一）上肢疾病总治</a></li>
+<li><a class="lv2" href="#sec-182">（二）手指麻痺</a></li>
+<li><a class="lv2" href="#sec-183">（三）高血压导致手脚麻痺</a></li>
+<li><a class="lv2" href="#sec-184">（四）五指不能伸屈</a></li>
+<li><a class="lv2" href="#sec-185">（五）手指疼痛</a></li>
+<li><a class="lv2" href="#sec-186">(六) 鞬鞘炎</a></li>
+<li><a class="lv2" href="#sec-187">（七）指关节痛、指关节炎</a></li>
+<li><a class="lv2" href="#sec-188">（八）手指手背红肿</a></li>
+<li><a class="lv2" href="#sec-189">（九）手痛不能握物</a></li>
+<li><a class="lv2" href="#sec-190">（十）食指痛</a></li>
+<li><a class="lv2" href="#sec-191">（十一）中指、中趾麻</a></li>
+<li><a class="lv2" href="#sec-192">（十二）手掌痛</a></li>
+<li><a class="lv2" href="#sec-193">（十三）掌背红肿</a></li>
+<li><a class="lv2" href="#sec-194">（十四）腕关节痛、腕关节炎</a></li>
+<li><a class="lv2" href="#sec-195">（十六）手抽筋</a></li>
+<li><a class="lv2" href="#sec-196">（十七）两手拘挛</a></li>
+<li><a class="lv2" href="#sec-197">（十八）肘关节痛</a></li>
+<li><a class="lv2" href="#sec-198">（十九）上臂痛</a></li>
+<li><a class="lv2" href="#sec-199">（3）针上营、下营穴，特效</a></li>
+<li><a class="lv2" href="#sec-200">（4）针后椎穴、首英穴、育英穴</a></li>
+<li><a class="lv2" href="#sec-201">（5）针对侧侧三里穴，六完穴，有效</a></li>
+<li><a class="lv2" href="#sec-202">（6）再在对侧上曲穴，用三棱针放血</a></li>
+<li><a class="lv2" href="#sec-203">（二十）手下臂痛</a></li>
+<li><a class="lv2" href="#sec-204">（二十一）手麻</a></li>
+<li><a class="lv2" href="#sec-205">（二十三）肩关节扭伤</a></li>
+<li><a class="lv2" href="#sec-206">（二十四）肩凝症、肩痛</a></li>
+<li><a class="lv2" href="#sec-207">（二十五）五十肩（肩不能举）</a></li>
+<li><a class="lv2" href="#sec-208">（二十六）肩峰痛（红肿痛）</a></li>
+<li><a class="lv2" href="#sec-209">（二十七）肩背痛</a></li>
+<li><a class="lv2" href="#sec-210">（二十八）肩臂痛</a></li>
+<li><a class="lv2" href="#sec-211">（二十九）四肢骨肿</a></li>
+<li><a class="lv2" href="#sec-212">（三十一）骨节酸痛</a></li>
+<li><a class="lv1" href="#sec-213">第十二章下肢疾病</a></li>
+<li><a class="lv2" href="#sec-214">（一）下肢疾病总治</a></li>
+<li><a class="lv2" href="#sec-215">（二）治疗膝盖常用穴道</a></li>
+<li><a class="lv2" href="#sec-216">（三）治疗坐骨神经常用穴道</a></li>
+<li><a class="lv2" href="#sec-217">（四）治疗脚踝常用穴道</a></li>
+<li><a class="lv2" href="#sec-218">（五）治疗小腿常用穴道</a></li>
+<li><a class="lv2" href="#sec-219">（八）膝关节炎、风湿性关节炎</a></li>
+<li><a class="lv2" href="#sec-220">（九）退化性关节炎</a></li>
+<li><a class="lv2" href="#sec-221">（十）尿酸关节炎</a></li>
+<li><a class="lv2" href="#sec-222">（十一）关节炎</a></li>
+<li><a class="lv2" href="#sec-223">（十二）膝内侧发炎</a></li>
+<li><a class="lv2" href="#sec-224">（十三）膝盖冷痛：</a></li>
+<li><a class="lv2" href="#sec-225">（十四）腿冷痛</a></li>
+<li><a class="lv2" href="#sec-226">（十五）膝腘窝筋紧伸屈困难，疼痛难行</a></li>
+<li><a class="lv2" href="#sec-227">（十六）脚麻</a></li>
+<li><a class="lv2" href="#sec-228">（十七）高血压导致手脚麻痺</a></li>
+<li><a class="lv2" href="#sec-229">（十八）脚痛</a></li>
+<li><a class="lv2" href="#sec-230">（十九）两腿酸</a></li>
+<li><a class="lv2" href="#sec-231">（二十）大腿痛</a></li>
+<li><a class="lv2" href="#sec-232">（二十一）小腿胀痛、酸痛</a></li>
+<li><a class="lv2" href="#sec-233">（2）针肩中穴、云白穴</a></li>
+<li><a class="lv2" href="#sec-234">（3）针心灵穴、腰灵穴、火圣穴</a></li>
+<li><a class="lv2" href="#sec-235">（二十二）脚抽筯</a></li>
+<li><a class="lv2" href="#sec-236">（二十三）霍乱抽筋</a></li>
+<li><a class="lv2" href="#sec-237">（二十四）腿痛不能履地</a></li>
+<li><a class="lv2" href="#sec-238">（二十五）下腿风湿痛</a></li>
+<li><a class="lv2" href="#sec-239">（二十六）腹股沟痛(鼠蹊痛)</a></li>
+<li><a class="lv2" href="#sec-240">（二十七）股痛</a></li>
+<li><a class="lv2" href="#sec-241">（二十八）腿部游走性风湿痛</a></li>
+<li><a class="lv2" href="#sec-242">（二十九）下肢浮肿</a></li>
+<li><a class="lv2" href="#sec-243">（三十）足酸难行</a></li>
+<li><a class="lv2" href="#sec-244">（三十一）腿软无力兼心悸</a></li>
+<li><a class="lv2" href="#sec-245">（三十二）痿症</a></li>
+<li><a class="lv2" href="#sec-246">(三十三) 腿无力抬起</a></li>
+<li><a class="lv2" href="#sec-247">（三十四）小儿麻痺</a></li>
+<li><a class="lv2" href="#sec-248">（三十五）背连下腿痛</a></li>
+<li><a class="lv2" href="#sec-249">（三十六） 坐骨神经痛</a></li>
+<li><a class="lv2" href="#sec-250">（三十八）脚跟痛</a></li>
+<li><a class="lv2" href="#sec-251">（三十九）足踝扭伤</a></li>
+<li><a class="lv2" href="#sec-252">（四十）脚扭伤</a></li>
+<li><a class="lv2" href="#sec-253">（四十一）脚背面红肿(草鞋风)</a></li>
+<li><a class="lv2" href="#sec-254">（四十二）脚背痛、脚掌痛</a></li>
+<li><a class="lv2" href="#sec-255">（四十三）趾关节痛</a></li>
+<li><a class="lv2" href="#sec-256">（四十四）脚趾痛</a></li>
+<li><a class="lv2" href="#sec-257">（四十五）脚趾痉挛</a></li>
+<li><a class="lv2" href="#sec-258">（四十六）中趾、中指麻</a></li>
+<li><a class="lv2" href="#sec-259">（四十七）趾麻</a></li>
+<li><a class="lv2" href="#sec-260">（四十八）大趾生瘤</a></li>
+<li><a class="lv2" href="#sec-261">（四十九）香港脚流黄水</a></li>
+<li><a class="lv2" href="#sec-262">（五十）四肢麻痛</a></li>
+<li><a class="lv2" href="#sec-263">（五十一）四肢骨肿</a></li>
+<li><a class="lv2" href="#sec-264">（五十二）全身骨肿</a></li>
+<li><a class="lv1" href="#sec-265">第十三章胸肋部疾病</a></li>
+<li><a class="lv2" href="#sec-266">（一）治疗脇肋常用穴道</a></li>
+<li><a class="lv2" href="#sec-267">（二）胸痛、胸闷</a></li>
+<li><a class="lv2" href="#sec-268">（1）火山穴、火陵同穴时下针（禁用双手）</a></li>
+<li><a class="lv2" href="#sec-269">（2）四花中穴点刺出血，效佳</a></li>
+<li><a class="lv2" href="#sec-270">（2）四花中穴点刺放血</a></li>
+<li><a class="lv2" href="#sec-271">（三）胸膜炎</a></li>
+<li><a class="lv2" href="#sec-272">（四）肋膜炎、肋间神经痛</a></li>
+<li><a class="lv2" href="#sec-273">（五）两脇肋痛</a></li>
+<li><a class="lv2" href="#sec-274">（六）胸部挫伤</a></li>
+<li><a class="lv2" href="#sec-275">（2）四花中穴、四花外穴点刺出血，效佳</a></li>
+<li><a class="lv2" href="#sec-276">（七）胸背痛、胸连背痛</a></li>
+<li><a class="lv2" href="#sec-277">（八）鸡胸</a></li>
+<li><a class="lv2" href="#sec-278">（九）胸腹侧痛、压痛</a></li>
+<li><a class="lv2" href="#sec-279">（十）胸腹区域任脉线上痛</a></li>
+<li><a class="lv1" href="#sec-280">第十四章腹部疾病</a></li>
+<li><a class="lv2" href="#sec-281">（一）腹膜炎</a></li>
+<li><a class="lv2" href="#sec-282">（二）腹胀</a></li>
+<li><a class="lv2" href="#sec-283">（三）腹痛</a></li>
+<li><a class="lv2" href="#sec-284">（四）绞肠痧、腹中绞痛</a></li>
+<li><a class="lv2" href="#sec-285">（五）肚脐周围痛</a></li>
+<li><a class="lv2" href="#sec-286">（六）脐痛</a></li>
+<li><a class="lv2" href="#sec-287">（七）少腹痛</a></li>
+<li><a class="lv2" href="#sec-288">（八）下腹胀痛</a></li>
+<li><a class="lv2" href="#sec-289">（九）小腹侧痛</a></li>
+<li><a class="lv2" href="#sec-290">（十）胸腹侧痛、压痛</a></li>
+<li><a class="lv2" href="#sec-291">（十一）胸腹区域任脉线上痛</a></li>
+<li><a class="lv2" href="#sec-292">（十二）大肠区域胀痛</a></li>
+<li><a class="lv2" href="#sec-293">（十三）腹膜炎</a></li>
+<li><a class="lv2" href="#sec-294">（十四）下腹部炎症</a></li>
+<li><a class="lv2" href="#sec-295">（十五）鼠蹊痛</a></li>
+<li><a class="lv1" href="#sec-296">第十五章腰背部疾病</a></li>
+<li><a class="lv2" href="#sec-297">（一）腰背疾病总治</a></li>
+<li><a class="lv2" href="#sec-298">（二）治疗腰部常用穴道</a></li>
+<li><a class="lv2" href="#sec-299">（四）治疗脊椎常用穴道</a></li>
+<li><a class="lv2" href="#sec-300">（五）背痛</a></li>
+<li><a class="lv2" href="#sec-301">（六）背痛属膏肓线痛</a></li>
+<li><a class="lv2" href="#sec-302">（八）肩背痛</a></li>
+<li><a class="lv2" href="#sec-303">（九）骨刺（脊椎骨长芽骨压迫神经痛）</a></li>
+<li><a class="lv2" href="#sec-304">（十）脊椎骨痛</a></li>
+<li><a class="lv2" href="#sec-305">（2）水沟穴点刺放血</a></li>
+<li><a class="lv2" href="#sec-306">（十一）脊背畸形、脊椎畸型</a></li>
+<li><a class="lv2" href="#sec-307">（十二）脊椎闪痛、扭伤</a></li>
+<li><a class="lv2" href="#sec-308">（十三）脊椎压痛</a></li>
+<li><a class="lv2" href="#sec-309">（十四）脊椎骨膜炎</a></li>
+<li><a class="lv2" href="#sec-310">（十五）僵直性脊椎不能弯曲症</a></li>
+<li><a class="lv2" href="#sec-311">（十六）闪腰岔氧、腰扭伤</a></li>
+<li><a class="lv2" href="#sec-312">（十八）腰背转筋强直</a></li>
+<li><a class="lv2" href="#sec-313">（十九）肾虚腰痛</a></li>
+<li><a class="lv2" href="#sec-314">（二十）腰椎骨疾</a></li>
+<li><a class="lv2" href="#sec-315">（二十一）脊椎正中线痛</a></li>
+<li><a class="lv2" href="#sec-316">（二十二）尾骶骨痛、尾椎痛</a></li>
+<li><a class="lv2" href="#sec-317">（二十三）同上</a></li>
+<li><a class="lv1" href="#sec-318">第十六章肺部疾病</a></li>
+<li><a class="lv2" href="#sec-319">（一）肺经杂症总治</a></li>
+<li><a class="lv2" href="#sec-320">（四）治疗支气管咳嗽疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-321">（五）治疗痰饮疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-322">（七）肺炎</a></li>
+<li><a class="lv2" href="#sec-323">（2）肺俞穴、风门穴点刺放血</a></li>
+<li><a class="lv2" href="#sec-324">（八）肺癌</a></li>
+<li><a class="lv2" href="#sec-325">（九）肺气肿</a></li>
+<li><a class="lv2" href="#sec-326">（十）肺结核</a></li>
+<li><a class="lv2" href="#sec-327">（十一）气喘、哮喘</a></li>
+<li><a class="lv2" href="#sec-328">（十二）咳嗽、支气管炎</a></li>
+<li><a class="lv2" href="#sec-329">（十三）支气管喘息</a></li>
+<li><a class="lv2" href="#sec-330">（2）太阳穴、尺泽穴点刺放血</a></li>
+<li><a class="lv2" href="#sec-331">(3) 四花外穴点刺放血</a></li>
+<li><a class="lv2" href="#sec-332">(4) 后谿穴至腕骨穴线上之青筋点刺放血</a></li>
+<li><a class="lv2" href="#sec-333">(十四) 肺水肿</a></li>
+<li><a class="lv2" href="#sec-334">（十五）支气管扩张</a></li>
+<li><a class="lv2" href="#sec-335">（十六）气管不顺</a></li>
+<li><a class="lv2" href="#sec-336">（十七）肺部胀闷</a></li>
+<li><a class="lv1" href="#sec-337">第十七章心脏血液、循环系统疾病</a></li>
+<li><a class="lv2" href="#sec-338">（一）治疗心脏疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-340">（3）五岭穴点刺放血</a></li>
+<li><a class="lv2" href="#sec-341">（二）心绞痛</a></li>
+<li><a class="lv2" href="#sec-342">（三）狭心症（心肌梗塞）</a></li>
+<li><a class="lv2" href="#sec-343">（四）血管硬化</a></li>
+<li><a class="lv2" href="#sec-344">（五）胆固醇过多</a></li>
+<li><a class="lv2" href="#sec-345">（六）冠心症</a></li>
+<li><a class="lv2" href="#sec-346">（八）心悸</a></li>
+<li><a class="lv2" href="#sec-347">（九）心跳过速</a></li>
+<li><a class="lv2" href="#sec-348">（十）心律不整</a></li>
+<li><a class="lv2" href="#sec-349">（十一）心脏麻痺</a></li>
+<li><a class="lv2" href="#sec-350">（十二）心口痛</a></li>
+<li><a class="lv2" href="#sec-351">（十三）心脏病</a></li>
+<li><a class="lv2" href="#sec-354">（十四）心脏衰弱、心脏无力</a></li>
+<li><a class="lv2" href="#sec-355">（十五）强心</a></li>
+<li><a class="lv2" href="#sec-356">（十六）心下胀</a></li>
+<li><a class="lv2" href="#sec-357">（十七）心脏瓣膜病</a></li>
+<li><a class="lv2" href="#sec-358">（十八）心脏内膜炎</a></li>
+<li><a class="lv2" href="#sec-359">（十九）心肌炎、病毒性心肌炎</a></li>
+<li><a class="lv2" href="#sec-360">（二十）风湿性心脏病</a></li>
+<li><a class="lv2" href="#sec-361">（二十一）高血压</a></li>
+<li><a class="lv2" href="#sec-362">（二十二）舒张压过高</a></li>
+<li><a class="lv2" href="#sec-363">（二十三）心脏扩大、心脏肥大</a></li>
+<li><a class="lv2" href="#sec-364">（二十五）静脉瘤</a></li>
+<li><a class="lv2" href="#sec-365">（二十六）白血球过多（血癌）</a></li>
+<li><a class="lv2" href="#sec-366">（二十七）白血球过少</a></li>
+<li><a class="lv2" href="#sec-367">（二十八）红血球过少、再生障碍性贫血</a></li>
+<li><a class="lv2" href="#sec-368">（二十九）止血</a></li>
+<li><a class="lv1" href="#sec-369">第十八章肝胆疾病</a></li>
+<li><a class="lv2" href="#sec-370">（一）治疗肝脏疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-371">（二）治疗胆疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-372">（三）肝炎</a></li>
+<li><a class="lv2" href="#sec-373">（四）肝硬化</a></li>
+<li><a class="lv2" href="#sec-374">（五）肝癌</a></li>
+<li><a class="lv2" href="#sec-375">（六）肝昏迷急救</a></li>
+<li><a class="lv2" href="#sec-376">（七）黄疸病</a></li>
+<li><a class="lv2" href="#sec-377">（八）肝火旺</a></li>
+<li><a class="lv2" href="#sec-378">（九）胆囊炎</a></li>
+<li><a class="lv2" href="#sec-379">（十）胆结石</a></li>
+<li><a class="lv2" href="#sec-380">（十一）胆结石痛止痛</a></li>
+<li><a class="lv1" href="#sec-381">第十九章上消化道疾病（脾胃）</a></li>
+<li><a class="lv2" href="#sec-382">（一）治疗脾胃疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-383">（二）治疗胃疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-384">（三）胃病</a></li>
+<li><a class="lv2" href="#sec-385">（四）胃溃疡</a></li>
+<li><a class="lv2" href="#sec-386">（五）胃酸过多</a></li>
+<li><a class="lv2" href="#sec-387">（六）胃穿孔（胃溃疡）</a></li>
+<li><a class="lv2" href="#sec-388">（七）胃出血</a></li>
+<li><a class="lv2" href="#sec-389">（八）急性胃炎、急性胃痛</a></li>
+<li><a class="lv2" href="#sec-390">(九) 反胃、呕吐</a></li>
+<li><a class="lv2" href="#sec-391">(2) 总枢穴点刺出血，特效</a></li>
+<li><a class="lv2" href="#sec-392">(3) 四花中穴点刺出血，有效</a></li>
+<li><a class="lv2" href="#sec-393">(4) 针水金穴、水通穴，有效</a></li>
+<li><a class="lv2" href="#sec-394">(2) 总枢穴点刺出血</a></li>
+<li><a class="lv2" href="#sec-395">(2) 五岭穴点刺放血</a></li>
+<li><a class="lv2" href="#sec-396">(十) 急性肠胃炎、上吐下泻</a></li>
+<li><a class="lv2" href="#sec-397">（十一）肠胃不适剧吐（神经性妊振呕吐）</a></li>
+<li><a class="lv2" href="#sec-398">（十二）中毒（含食物、药物中毒）</a></li>
+<li><a class="lv2" href="#sec-399">（十三）胃胀气</a></li>
+<li><a class="lv2" href="#sec-400">（十四）腹胀</a></li>
+<li><a class="lv2" href="#sec-401">（十五）消化不良</a></li>
+<li><a class="lv2" href="#sec-402">（十六）食欲不振</a></li>
+<li><a class="lv2" href="#sec-403">（十七）调胃肠机能、促进消化能力</a></li>
+<li><a class="lv2" href="#sec-404">（十八）胃下垂</a></li>
+<li><a class="lv2" href="#sec-405">（十九）胃癌（含胃腺癌）</a></li>
+<li><a class="lv2" href="#sec-406">（二十）十二指肠溃疡</a></li>
+<li><a class="lv2" href="#sec-407">（二十一）脾肿大（痞瑰）</a></li>
+<li><a class="lv2" href="#sec-408">（二十二）脾脏发炎</a></li>
+<li><a class="lv2" href="#sec-409">（二十三）胰脏炎</a></li>
+<li><a class="lv2" href="#sec-410">（二十四）打嗝、呃逆</a></li>
+<li><a class="lv1" href="#sec-411">第二十章下消化道疾病（大肠、直肠）</a></li>
+<li><a class="lv2" href="#sec-412">（一）治疗肠道疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-413">（二）急性胃肠炎</a></li>
+<li><a class="lv2" href="#sec-414">（三）急性肠炎</a></li>
+<li><a class="lv2" href="#sec-415">（四）慢性肠炎</a></li>
+<li><a class="lv2" href="#sec-416">（五）肠癌</a></li>
+<li><a class="lv2" href="#sec-417">（六）肠出血</a></li>
+<li><a class="lv2" href="#sec-418">（七）小肠胀气</a></li>
+<li><a class="lv2" href="#sec-419">（八）小腹胀</a></li>
+<li><a class="lv2" href="#sec-420">（九）盲肠炎、阑尾炎</a></li>
+<li><a class="lv2" href="#sec-421">（十）十二指肠溃疡</a></li>
+<li><a class="lv2" href="#sec-422">（十一）腹痛</a></li>
+<li><a class="lv2" href="#sec-423">（十二）便秘</a></li>
+<li><a class="lv2" href="#sec-424">（十三）痔疮</a></li>
+<li><a class="lv2" href="#sec-425">（十四）大便脱肛</a></li>
+<li><a class="lv2" href="#sec-426">（十五）直肠炎</a></li>
+<li><a class="lv2" href="#sec-427">（十六）五更泄</a></li>
+<li><a class="lv2" href="#sec-428">（十七）绞肠痧</a></li>
+<li><a class="lv2" href="#sec-429">（十八）疝气、小肠疝气</a></li>
+<li><a class="lv1" href="#sec-430">第二十一章泌尿系统疾病（肾、膀胱、尿道）</a></li>
+<li><a class="lv2" href="#sec-431">（一）治疗肾脏疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-432">（二）治疗泌尿道疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-433">(三) 急慢性肾脏炎</a></li>
+<li><a class="lv2" href="#sec-434">（2）水俞穴，三棱针刺出黄水</a></li>
+<li><a class="lv2" href="#sec-435">（四）尿蛋白过高</a></li>
+<li><a class="lv2" href="#sec-436">（五）肾孟炎</a></li>
+<li><a class="lv2" href="#sec-437">（六）水肿（肾炎引起）</a></li>
+<li><a class="lv2" href="#sec-438">（七）四肢浮肿</a></li>
+<li><a class="lv2" href="#sec-439">（八）肾结石痛</a></li>
+<li><a class="lv2" href="#sec-440">（九）小便癃闭</a></li>
+<li><a class="lv2" href="#sec-441">（十）膀胱炎</a></li>
+<li><a class="lv2" href="#sec-442">（十一）膀胱结石</a></li>
+<li><a class="lv2" href="#sec-443">（十二）尿道结石</a></li>
+<li><a class="lv2" href="#sec-444">（十三）尿道炎</a></li>
+<li><a class="lv2" href="#sec-445">（十四）淋浊</a></li>
+<li><a class="lv2" href="#sec-446">（十五）小便痛</a></li>
+<li><a class="lv2" href="#sec-447">（十六）小便出血、血淋</a></li>
+<li><a class="lv2" href="#sec-448">（十七）频尿、尿意频数</a></li>
+<li><a class="lv1" href="#sec-449">第二十二章生殖系统疾病</a></li>
+<li><a class="lv2" href="#sec-450">（一）补肾气常用穴道</a></li>
+<li><a class="lv2" href="#sec-451">（三）遗精</a></li>
+<li><a class="lv2" href="#sec-452">（四）阳萎早泄</a></li>
+<li><a class="lv2" href="#sec-453">（五）前列腺肿大</a></li>
+<li><a class="lv2" href="#sec-454">（八）阴囊水肿</a></li>
+<li><a class="lv2" href="#sec-455">（九）阴茎痛</a></li>
+<li><a class="lv2" href="#sec-456">（十）龟头炎</a></li>
+<li><a class="lv2" href="#sec-457">（十一）隐睪症</a></li>
+<li><a class="lv2" href="#sec-458">（十二）疝气、小肠疝气</a></li>
+<li><a class="lv2" href="#sec-459">（十四）梅毒、淋病</a></li>
+<li><a class="lv2" href="#sec-460">（十五）纵欲寒痺</a></li>
+<li><a class="lv1" href="#sec-461">第二十三章妇科疾病</a></li>
+<li><a class="lv2" href="#sec-462">（一）治疗妇科疾病常用穴道</a></li>
+<li><a class="lv2" href="#sec-463">（二）赤白带</a></li>
+<li><a class="lv2" href="#sec-464">（三）阴道炎</a></li>
+<li><a class="lv2" href="#sec-465">（四）阴道痒痛</a></li>
+<li><a class="lv2" href="#sec-466">（五）阴门肿、阴肿</a></li>
+<li><a class="lv2" href="#sec-467">（六）子宫瘤（子宫癌、子宫炎）</a></li>
+<li><a class="lv2" href="#sec-468">（2）重子穴至重仙穴直线上点刺出血，再针还巢穴</a></li>
+<li><a class="lv2" href="#sec-469">（3）妇科穴特效</a></li>
+<li><a class="lv2" href="#sec-470">（七）子宫痛</a></li>
+<li><a class="lv2" href="#sec-471">（八）子宫病</a></li>
+<li><a class="lv2" href="#sec-472">（九）卵巢炎</a></li>
+<li><a class="lv2" href="#sec-473">（十）月经不调</a></li>
+<li><a class="lv2" href="#sec-474">（十一）崩漏</a></li>
+<li><a class="lv2" href="#sec-475">（十二）经闭</a></li>
+<li><a class="lv2" href="#sec-476">（十三）经痛、痛经</a></li>
+<li><a class="lv2" href="#sec-477">（十五）乳腺炎</a></li>
+<li><a class="lv2" href="#sec-478">（十六）乳癌、乳腺瘤</a></li>
+<li><a class="lv2" href="#sec-479">（十八）女子肾亏</a></li>
+<li><a class="lv2" href="#sec-480">（十九）不孕</a></li>
+<li><a class="lv2" href="#sec-481">（二十）输卵管阻塞</a></li>
+<li><a class="lv2" href="#sec-482">（二十一）流产（含预防流产）</a></li>
+<li><a class="lv2" href="#sec-483">（二十二）安胎</a></li>
+<li><a class="lv2" href="#sec-484">（二十三）难产</a></li>
+<li><a class="lv2" href="#sec-485">（二十四）胎衣不下</a></li>
+<li><a class="lv2" href="#sec-486">（二十五）产后风、月内风</a></li>
+<li><a class="lv2" href="#sec-487">（二十六）回乳</a></li>
+<li><a class="lv2" href="#sec-488">（二十七）更年期妇女烦躁易怒</a></li>
+<li><a class="lv1" href="#sec-489">第二十四章小儿疾病</a></li>
+<li><a class="lv2" href="#sec-490">（一）小儿夜哭（胆虚所引起）</a></li>
+<li><a class="lv2" href="#sec-491">（二）小儿惊风</a></li>
+<li><a class="lv2" href="#sec-492">（三）小儿流口水</a></li>
+<li><a class="lv2" href="#sec-493">（四）小儿肺炎</a></li>
+<li><a class="lv2" href="#sec-494">（五）小儿气喘</a></li>
+<li><a class="lv2" href="#sec-495">（六）小儿疳积、食多而瘦</a></li>
+<li><a class="lv2" href="#sec-496">（七）小儿麻痺</a></li>
+<li><a class="lv2" href="#sec-497">（八）小儿高烧</a></li>
+<li><a class="lv2" href="#sec-498">（九）小儿高烧导致角弓反张、热痉挛</a></li>
+<li><a class="lv2" href="#sec-499">（十一）小儿重舌</a></li>
+<li><a class="lv2" href="#sec-500">（十二）小儿痄腮（腮腺炎、耳下腺炎）</a></li>
+<li><a class="lv2" href="#sec-501">（十三）小儿痘疮</a></li>
+<li><a class="lv1" href="#sec-502">第二十五章内分泌疾病</a></li>
+<li><a class="lv2" href="#sec-503">(一) 糖尿病</a></li>
+<li><a class="lv2" href="#sec-504">（二）血糖过低</a></li>
+<li><a class="lv2" href="#sec-505">（三）甲状腺肿</a></li>
+<li><a class="lv2" href="#sec-506">（四）甲状腺机进亢进</a></li>
+<li><a class="lv2" href="#sec-507">（五）甲状腺眼突</a></li>
+<li><a class="lv1" href="#sec-508">第二十六章皮肤疾病</a></li>
+<li><a class="lv2" href="#sec-509">（一）各种皮肤病</a></li>
+<li><a class="lv2" href="#sec-510">（二）过敏性皮肤炎</a></li>
+<li><a class="lv2" href="#sec-511">（九）手掌干裂脱皮</a></li>
+<li><a class="lv2" href="#sec-512">（十一）手部皮肤病</a></li>
+<li><a class="lv2" href="#sec-513">（十二）颈项部皮肤病</a></li>
+<li><a class="lv2" href="#sec-514">（十三）瘰疬</a></li>
+<li><a class="lv2" href="#sec-515">（十四）疔疮（手背疔、脚背疔、人口疔）</a></li>
+<li><a class="lv2" href="#sec-516">（十五）脚上长疔疮</a></li>
+<li><a class="lv2" href="#sec-517">（十六）痈疳</a></li>
+<li><a class="lv2" href="#sec-518">（十七）带状疱疹（皮蛇缠腰）</a></li>
+<li><a class="lv2" href="#sec-519">（十八）丹毒</a></li>
+<li><a class="lv2" href="#sec-520">（十九）久年恶疮</a></li>
+<li><a class="lv2" href="#sec-521">（二十）恶瘤开刀、久不收口（伤口不收）</a></li>
+<li><a class="lv2" href="#sec-522">（二十三）多汗症</a></li>
+<li><a class="lv2" href="#sec-523">（二十四）汗异症（盗汗、自汗）</a></li>
+<li><a class="lv2" href="#sec-524">（二十五）脸部肿痒症</a></li>
+<li><a class="lv2" href="#sec-525">（二十六）酒皶鼻（红鼻子）</a></li>
+<li><a class="lv2" href="#sec-526">（二十七）青春痘</a></li>
+<li><a class="lv2" href="#sec-527">（二十八）牛皮癣</a></li>
+<li><a class="lv2" href="#sec-528">（二十九）美容针灸</a></li>
+<li><a class="lv2" href="#sec-529">（三十）黑斑</a></li>
+<li><a class="lv2" href="#sec-530">（三十一）脂溢性掉发</a></li>
+<li><a class="lv2" href="#sec-531">（三十二）银屑病</a></li>
+<li><a class="lv2" href="#sec-532">（三十三）静脉瘤</a></li>
+<li><a class="lv2" href="#sec-533">（三十四）脂肪瘤</a></li>
+<li><a class="lv2" href="#sec-534">（三十五）耳后之头部疮瘤</a></li>
+<li><a class="lv1" href="#sec-535">第二十七章痧症</a></li>
+<li><a class="lv2" href="#sec-536">（一）各种痧症</a></li>
+<li><a class="lv2" href="#sec-537">（二）羊毛痧</a></li>
+<li><a class="lv2" href="#sec-538">（三）猴痧</a></li>
+<li><a class="lv2" href="#sec-539">（四）绞肠痧</a></li>
+<li><a class="lv1" href="#sec-540">第二十八章其他杂病</a></li>
+<li><a class="lv2" href="#sec-541">（一）干霍乱</a></li>
+<li><a class="lv2" href="#sec-542">（二）霍乱</a></li>
+<li><a class="lv2" href="#sec-543">（三）霍乱转筋、霍乱抽筋</a></li>
+<li><a class="lv2" href="#sec-544">（四）调元气、提神</a></li>
+<li><a class="lv2" href="#sec-545">（五）解酒醉</a></li>
+<li><a class="lv2" href="#sec-546">（六）解晕针、或针灸后感到不适</a></li>
+<li><a class="lv2" href="#sec-547">（七）解经血错乱</a></li>
+<li><a class="lv2" href="#sec-548">（八）解食物中毒、解药物中毒</a></li>
+<li><a class="lv2" href="#sec-549">（九）解毒虫中毒、解性病中毒</a></li>
+<li><a class="lv2" href="#sec-550">（十）解尿酸</a></li>
+<li><a class="lv2" href="#sec-551">（十一）解晕车、解晕船</a></li>
+<li><a class="lv2" href="#sec-552">（十二）解邪祟、妖邪鬼迷</a></li>
+<li><a class="lv2" href="#sec-553">（十三）解救穴、急救用穴</a></li>
+<li><a class="lv2" href="#sec-554">（十四）解汗流不止</a></li>
+<li><a class="lv2" href="#sec-555">（十五）中暑急救</a></li>
+<li><a class="lv2" href="#sec-556">（十六）呕吐不止急救、止吐</a></li>
+<li><a class="lv2" href="#sec-562">（十七）解急性肠胃炎上吐下泻</a></li>
+<li><a class="lv2" href="#sec-563">（十八）解疼痛、止痛</a></li>
+<li><a class="lv2" href="#sec-564">（二十）解流血不止、止血</a></li>
+<li><a class="lv2" href="#sec-565">（二十一）解疲劳、精神疲劳</a></li>
+<li><a class="lv2" href="#sec-566">（二十二）解睡中咬牙</a></li>
+<li><a class="lv2" href="#sec-567">（二十三）解红肿、肿大</a></li>
+<li><a class="lv2" href="#sec-568">（二十四）降火气</a></li>
+<li><a class="lv2" href="#sec-569">（二十五）降肝火</a></li>
+<li><a class="lv2" href="#sec-570">（二十六）减肥</a></li>
+<li><a class="lv2" href="#sec-571">（二十七）增高</a></li>
+<li><a class="lv2" href="#sec-572">（二十八）麻醉止痛</a></li>
+<li><a class="lv2" href="#sec-573">（二十九）补肾气常用穴道</a></li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>董氏奇穴处方学</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">123 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>目录</p>
+<h2 id="sec-1">第一章脑神经内外科、颜面神经疾病</h2>
+<h3 id="sec-2">（一）头痛</h3>
+<p>1 血虚头痛：针心灵一穴、心灵二穴、心灵三穴，配通关穴、通天穴效果甚佳</p>
+<p>2 气血两虚、身体赢弱之头痛：针神耳上穴、外耳穴，特效</p>
+<p>3 神经衰弱之头痛：针正会穴、前会穴、镇静穴，效果佳</p>
+<p>4 脑部疾病所引起之头痛：（1）针火菊穴、火散穴，有效</p>
+<h3 id="sec-3">（2）针土顶穴、水顶穴，有卓效</h3>
+<h3 id="sec-4">（3）针正筋穴，正宗穴，有奇效</h3>
+<h3 id="sec-5">（4）针正脑一穴、正脑二穴，，效果卓著</h3>
+<p>5 高血压之头痛：针三圣穴特效</p>
+<p>6 发高烧头痛：在五岭穴点刺出血，再针重魁穴，有卓效</p>
+<p>7 肾亏头痛：针通肾穴配水通穴、水金穴，有卓效</p>
+<p>8 头顶痛：针正筋穴、正脑一穴、正脑二穴，有奇效</p>
+<p>9 舒张压过高头痛：在十八星穴点刺出血，效果甚佳</p>
+<p>10 心脏病头痛：先点刺镇静穴、再针心灵一穴、心灵二穴，特效11 久年头痛、习惯性头痛、脑神经衰弱头痛：在三重穴、四花穴、火羚穴、火通穴、金羚穴、金通穴、木通穴、木羚穴、上谿穴、下谿穴、内谿穴、水谿穴、外谿穴、水谿穴、解谿穴点刺出血，特效</p>
+<p>12 久年头痛、高血压头痛：在上俞、下俞穴、双奇穴、委中穴、三灵穴、三权穴、三弼穴、正阳一、正阳</p>
+<p>二、正阳三穴、火山穴、木棱穴、木陵穴、水生穴、火灵穴、火陵穴点刺出血，有奇效</p>
+<p>13 重感冒头痛：在金口穴、金北穴、金曲穴、金斗穴、火球穴、金吉穴点刺出血，效果甚佳</p>
+<p>14 脏腑引起之头痛：可针火主穴、火硬穴配灵骨穴、大白穴。或针水曲穴、门金穴、火主穴</p>
+<p>15 外感引起之头痛：在总枢穴、耳上穴、耳中穴、耳下穴放血、针神耳穴配灵骨穴</p>
+<p>16 临时性头痛：针四腑一穴、四腑二穴，配合上星穴放血或五岭穴放血</p>
+<p>17 感冒头痛：先于十八星穴放血，再针灵骨穴、大白穴</p>
+<p>18 头痛：针侧三里、侧下三里，并针肾关，留针四十五分钟，轻症二～三次，重症四～五次，即可不发</p>
+<p>19 头痛：（！）针灵骨穴，立可缓和疼痛</p>
+<h3 id="sec-6">（2）背部五岭穴点刺，可立止头痛</h3>
+<p>20 感冒头痛：三商穴点刺放血、十八星穴点刺放血21 头痛常用通用穴：灵骨穴配大白穴、神庭穴透上星穴、灵骨穴配火主穴、外耳穴、神耳上穴、神耳中穴、董景昌胡文智                                                                           14</p>
+<h3 id="sec-7">神耳下穴</h3>
+<p>22 感冒头痛性头痛：风池穴＋灵骨穴，特效23 过度疲劳性头痛：上营穴，特效24 紧张性、压力性头痛：丘墟穴＋关元穴＋太冲穴，特效25 气虚头痛：针灵骨穴、大白穴，有奇致（针刺深度要深，且需先针灵骨穴，再针大白穴）</p>
+<h3 id="sec-8">（二）偏头痛</h3>
+<p>1 针七华穴或以三棱针点刺出血有效，直刺效果相同</p>
+<p>2 四花外穴点刺放血</p>
+<p>3 三重穴、四花外穴，用三棱针点刺放血，可立止疼痛</p>
+<p>4 针中九里穴，效果佳</p>
+<p>5 针侧三里、侧下三里穴，效果甚佳</p>
+<p>6 在膝下偏头区呈怒张血络青筋点刺出血7 针上九里穴、中九里穴、下九里穴</p>
+<p>8 针肩中穴、建中穴，配下九里穴</p>
+<p>9 耳背穴上放血，再配针解穴，效佳</p>
+<p>10 针六完穴、门金穴、火硬穴</p>
+<p>11 先于州火穴、州灵穴(针刺或放血)，再针灵骨穴、心灵一穴</p>
+<p>12 先于病位放血（坐直并缩下巴，咬紧牙根，由前往后斜刺），并于耳背穴见青筋放血，针心灵一穴，七虎穴、外关穴透内关穴</p>
+<p>13 针太阳一穴、太阳二穴，配水腰穴、重魁穴</p>
+<p>14 先针侧三里穴、侧三里穴，再针灵骨穴，特效，临床使用上可当场完全缓解</p>
+<p>15 在四花穴、三重穴点刺出血，效果佳</p>
+<p>16 针上营、下营穴、上白穴、中白穴，下针立愈</p>
+<p>17 针灵骨穴、大白穴、中九里穴能，立即止痛</p>
+<p>18 针三重穴，有效</p>
+<p>19 针侧三里穴、侧下三里穴，有效</p>
+<p>20 在上俞、下俞穴、火集穴、金枝穴、金陵穴、金辅穴、双奇穴、三弼穴点刺出血，有卓效</p>
+<p>21 在太阳穴及其前后左右各五分处点刺出血，能立止疼痛</p>
+<p>22 用脑过度偏头痛：在十八星穴点刺出血，效果卓著</p>
+<p>23 太阳穴部位疼痛：针门金效果甚佳</p>
+<p>24 多年偏头痛，痛剧呕吐：在其太阳穴点刺出血，可当场头痛立刻轻减25 各种复杂偏头痛：外踝上4～5 公分的反应点，可以治疗各种复杂偏头痛（三）后头痛1 针正脑一穴、正脑二穴、正筋穴、正宗穴，立愈</p>
+<p>2 先在灵霄穴点刺出血，配合针腕顺一穴、腕顺二穴，立见卓效</p>
+<p>3 在醒脑穴点刺出血，有奇效</p>
+<p>4 同冲霄穴点刺出血，效佳</p>
+<p>5 通背穴针下立止痛，再配腕顺穴，效果更佳</p>
+<p>6 针火府穴、火昌穴、火梁穴，效佳</p>
+<p>7 针地皇穴，效果佳</p>
+<p>董景昌胡文智                                                                           158 在醒脑穴点刺出血，针通背穴，配腕顺穴</p>
+<p>9 冲霄穴点刺出血，配合尾骶骨放血，或膝后太阳区见青筋放血</p>
+<p>10 博球穴、正筋穴，配合腕顺穴、灵骨穴、并于膝后太阳区放血</p>
+<p>11 在膝后腘部区呈怒张血络青筋点刺出血12 冲霄穴放血，立止疼痛</p>
+<p>13 针正筋穴、正宗穴，效果佳</p>
+<p>14 尾骶骨放血，或委中见青筋放血，有效</p>
+<p>15 后头痛、后脑胀：（！）冲霄穴点刺放血（2）委中穴点刺放血16 血管神经性头痛：太阳穴点刺放血17 后头痛＋头顶痛：灵骨穴，配风池穴，特效（四）前头痛1 镇静穴点刺出血，再针心灵穴，可立止头痛</p>
+<p>2 四花穴、腑阳穴点刺出血，有卓效</p>
+<p>3 针通心穴、通灵穴、通关穴，有奇效</p>
+<p>4 针木顶穴，二分钟，立即止痛</p>
+<p>5 针鼻翼穴，有效</p>
+<p>6 针神耳上穴、神耳中穴、神耳下穴，配金耳穴，特效</p>
+<p>7 针心灵一穴、心灵二穴、心灵三穴，有卓效</p>
+<p>8 针三火穴，效果甚佳</p>
+<p>9 针中白穴、太阳一穴、太阳二穴、三火穴、重魁穴</p>
+<p>10 在膝下脚面前头区呈怒张血络青筋点刺出血11 针火菊穴，立止疼痛</p>
+<p>12 四花中穴点刺出血，效果佳</p>
+<p>13 针五虎四穴</p>
+<p>14 四腑一穴、四腑二穴及上里穴点刺放血15 治局部前额头痛：可针上里穴、四腑一穴、四腑二穴点刺放血</p>
+<h3 id="sec-9">（五）头顶痛</h3>
+<p>1 针土顶穴、木顶穴、上瘤穴</p>
+<p>2 针正筋穴、正宗穴</p>
+<p>3 针正脑一穴、正脑二穴，配三重穴</p>
+<p>4 针外三关穴，配上瘤穴</p>
+<p>5 针三重穴、外三关穴轮流扎针，配合不定穴针法</p>
+<p>6 在膝下心区呈怒张血络青筋点刺出血</p>
+<p>7 上星穴、百会穴点刺放血</p>
+<h3 id="sec-10">（六）眉棱骨酸胀痛</h3>
+<p>1 针上白穴、分白穴，配三叉三穴，特效</p>
+<p>董景昌胡文智                                                                           162 针二角明穴，可止酸痛</p>
+<p>3 针神耳上穴，配外耳穴，五分钟，止酸痛</p>
+<p>4 针侧三里穴、侧下三里穴，效果极为显著</p>
+<p>5 针花骨一穴</p>
+<p>6 针火菊穴，特效</p>
+<p>7 灵骨穴，配火主穴</p>
+<p>8 火硬穴，配火主穴</p>
+<p>9 丘墟穴、关元穴、太冲穴，特效</p>
+<p>10 针三叉一穴，特效</p>
+<h3 id="sec-11">（七）眼眶胀痛</h3>
+<p>1 少商穴、合谷穴、太阳穴点刺放血</p>
+<p>2 火硬穴，配火主穴</p>
+<h3 id="sec-12">（八）头风痛</h3>
+<p>1 针三风穴</p>
+<h3 id="sec-13">（九）头晕</h3>
+<p>1 身体虚弱之头昏、头晕：针神耳上穴、外耳穴，神效</p>
+<p>2 头晕：（！）针十八星穴，或十八星穴点刺出血，效果甚佳</p>
+<h3 id="sec-14">（2）针太阳一穴、太阳二穴、失枕穴，特效</h3>
+<h3 id="sec-15">（3）针三叉一穴、三叉三穴，有卓效</h3>
+<p>3 血压高头晕：（！）五岭穴放血，再针火硬穴</p>
+<h3 id="sec-16">（2）针三圣穴，立止头晕</h3>
+<h3 id="sec-17">（3）正会穴、州圆穴、州昆穴放血</h3>
+<h3 id="sec-18">（4）针火菊穴、火散穴</h3>
+<h3 id="sec-19">（5）完骨穴透向耳垂下，特效</h3>
+<p>4 舒张压过高之头晕：在火羚穴、火通穴、上谿穴、下谿穴、内谿穴、水谿穴、外谿穴、水谿穴点刺出血，特效</p>
+<p>5 心脏病之头晕：针通天穴、通关穴，效果甚佳</p>
+<p>6 肝弱引起之头晕：针上三黄穴，效果甚佳</p>
+<p>7 肺虚引起之头晕：针灵骨穴、大白穴、中白穴，神效</p>
+<p>8 脾虚胃弱引起之头晕：针三重穴、土昌穴、土胃穴，神效</p>
+<p>9 肾亏引起之头昏、头晕：针腕顺穴，配通肾穴，效果甚佳</p>
+<p>10 休克之头晕：针地宗穴，特效</p>
+<p>11 针重感冒所引起的头昏：针三叉三穴，特效</p>
+<p>12 突然发作的头晕：五岭穴放血</p>
+<p>13 胆固醇过高引起之头晕急救：针神耳上、神耳中、神耳下穴</p>
+<p>14 血压高的头晕：先在背部五岭穴点刺放血，再针火硬穴，可立降血压，并止晕眩</p>
+<p>15 脑贫血的头晕：针通关穴、通山穴、通天穴</p>
+<p>董景昌胡文智                                                                           17</p>
+<h3 id="sec-20">（十）晕车、晕船</h3>
+<p>1 针神耳穴、镇静穴、手解穴</p>
+<p>2 完骨穴透向耳垂下，特效</p>
+<h3 id="sec-21">（十一）脑瘤、脑癌</h3>
+<p>1 针土顶穴、木顶穴、上瘤穴，奇效</p>
+<p>2 针正筋穴、正宗穴，效果甚佳</p>
+<p>3 针正脑一穴、正脑二穴，配三重穴，特效</p>
+<p>4 针外三关穴，配上瘤穴，效果卓著</p>
+<p>5 针火连穴、火菊穴、火散穴，单脚取穴，特效6 先针州昆穴、州仑穴、火光穴，再于三重穴用倒马针法</p>
+<p>7 配上瘤穴，效果佳</p>
+<h3 id="sec-22">（十二）脑骨肿大</h3>
+<p>1 针正筋穴，配上瘤穴，效果佳</p>
+<h3 id="sec-23">（十三）脑膜炎</h3>
+<p>1 针三重穴，配火菊穴，效佳</p>
+<p>2 针正脑一穴、正脑二穴，配火散穴，奇效</p>
+<p>3 针正会穴、后会穴、州灵穴、正士穴，有卓效</p>
+<p>4 外三关穴点刺出血，效佳</p>
+<p>5 四花外穴点刺放血，针正脑一穴、正脑二穴</p>
+<p>6 针火连穴、火菊穴、火散穴，单脚取穴，特效7 三重穴，用倒马针法</p>
+<p>8 四花外穴点刺出血，再针正筋穴</p>
+<h3 id="sec-24">（十四）脑神经衰弱</h3>
+<p>1 在三重穴及四花穴点刺出血，效佳</p>
+<p>2 针五花穴、火主穴，效果甚佳</p>
+<p>3 针水分穴、水门穴、水香穴、腕顺穴，效果卓著</p>
+<p>4 针下三皇穴、通肾穴，效果显著</p>
+<p>5 针上瘤穴、火主穴、外三关穴</p>
+<p>6 针上瘤穴、五花穴</p>
+<p>7 针灵骨穴、心灵穴</p>
+<p>8 治神经衰弱失眠：针心灵穴、正会穴、前会穴、镇静穴，有卓效</p>
+<p>9 治心肾不交之神经衰弱：针通肾穴、通胃穴、通关穴、通天穴，特效</p>
+<p>董景昌胡文智                                                                           18</p>
+<h3 id="sec-25">（十五）脑神经不清</h3>
+<p>1 先针正会穴、镇静穴，再于三重穴点刺放血</p>
+<p>2 针下三皇穴，效果佳</p>
+<h3 id="sec-26">（十六）失眠</h3>
+<p>1 针五花穴，特效</p>
+<p>2 针通肾穴、下三皇穴、镇静穴，特效</p>
+<p>3 心灵穴、神肩穴、正会穴、镇静穴</p>
+<p>4 膝后太阳区放血，正会穴直接放血，耳尖上放血，再扎镇静穴</p>
+<p>5 针下三皇穴，配镇静穴，效果极佳</p>
+<p>6 正会穴，有效</p>
+<p>7 神门穴透阴郄穴、通里穴、灵道穴</p>
+<p>8 镇静穴，有效</p>
+<p>9 上星穴透针，有效</p>
+<p>10 安眠穴（经外奇穴，大概在翳风与风池中点，乳突下1 寸），特效11 额缝发际穴（神庭穴透上星穴），特效12 肝火引起失眠：可针上三黄穴，配镇静穴、灵骨穴、大白穴、心灵穴</p>
+<h3 id="sec-27">（十七）睡中咬牙</h3>
+<p>1 针四花下穴，有特效</p>
+<h3 id="sec-28">（十八）心惊悸</h3>
+<p>1 胆穴点刺放血</p>
+<h3 id="sec-29">(十九) 小脑痛及小脑发胀</h3>
+<p>1 冲霄穴放血</p>
+<p>2 针上瘤穴、七华穴</p>
+<h3 id="sec-30">（二十）癫痫</h3>
+<p>1 在背金字穴，及背后红筋点刺出血，有卓效</p>
+<p>2 针木枝穴、木全穴，有效</p>
+<p>3 下三皇穴、上三黄穴，配通关穴、通山穴、通天穴</p>
+<p>4 正会穴出血，配正筋穴、正宗穴及不定穴针法</p>
+<p>5 背部第三椎旁开一寸半之金吉穴、金陵穴（或于肺俞穴，厥阴俞穴）点刺出血，经过一个疗程即愈</p>
+<p>6 后背见红色血管放血</p>
+<p>7 针上三黄穴</p>
+<p>8 癫痫发作期：十二井穴点刺放血</p>
+<p>9 癫痫缓解期：五岭穴点刺放血</p>
+<p>董景昌胡文智                                                                           19</p>
+<h3 id="sec-31">（二十一）四肢抖动（舞蹈症）</h3>
+<p>1 针镇静穴、正会穴、前会穴，效果卓著</p>
+<p>2 针正脑一穴、正脑二穴，配合上三黄穴，效果甚佳</p>
+<h3 id="sec-32">（二十二）帕金森氏症、四肢发抖</h3>
+<p>1 先于正会穴点刺放血，再针上三黄穴、镇静穴、州水穴、州灵穴</p>
+<p>2 针肾关穴、复溜穴、明黄穴</p>
+<p>3 针明黄穴、其黄穴、肾关穴</p>
+<p>4 针正会穴、前会穴、木枝穴</p>
+<h3 id="sec-33">（二十三）脑积水</h3>
+<p>1 针正脑一穴、正脑二穴、正筋穴、正宗穴，特效</p>
+<p>2 针三重穴，配下三皇穴，效果极佳</p>
+<p>3 针上瘤穴，配火菊穴、正筋穴、正宗穴，有卓效</p>
+<p>4 针正筋穴，上瘤穴，有良好效果</p>
+<h3 id="sec-34">（二十四）脑震荡</h3>
+<p>1 针火菊穴、火散穴、后会穴，效果卓著</p>
+<p>2 针正筋穴配五花穴，效果甚佳</p>
+<p>3 针正脑一、二穴配耳针脑点、脑干，有奇效</p>
+<p>4 针上营穴、下营穴，有效</p>
+<p>5 针神耳上、中、下穴，有奇效</p>
+<p>6 水晶穴一带放血，针上瘤穴、正筋穴、正宗穴</p>
+<h3 id="sec-35">（二十五）头及颈部颤抖</h3>
+<p>1 十八星穴点刺出血，再针镇静穴、正会穴，特效</p>
+<p>2 针正脑一穴、正脑二穴，有效</p>
+<h3 id="sec-36">（二十六）耳后头部疮瘤</h3>
+<p>1 外踝至跟腱间见青筋则可放血</p>
+<h3 id="sec-37">（二十七）脑呜</h3>
+<p>1 针正脑一穴、正脑二穴，特效</p>
+<p>2 针正会穴、州昆穴、州仑穴，有效</p>
+<p>董景昌胡文智                                                                           203 针七华穴、中白穴、土顶穴</p>
+<h3 id="sec-38">（二十八）三叉神经痛</h3>
+<p>1 针三重穴，配下泉穴、中泉穴、上泉穴，效果卓著</p>
+<p>2 针中九里穴、上营穴、下营穴，效果甚佳</p>
+<p>3 针八关穴，特效</p>
+<p>4 针上三黄穴，配通肾穴、通胃穴、通关穴，效果卓著</p>
+<p>5 先于病位放血、耳后放血、小腿阳明区放血，再针三重穴配下泉穴、中泉穴、上泉穴</p>
+<h3 id="sec-39">（二十九）颜面神经麻痺、口眼歪斜</h3>
+<p>1 针三重穴、下泉穴、中泉穴、上泉穴，特效，可先放血，然后再针刺</p>
+<p>2 针侧三里穴、侧下三里穴，有卓效，可配合地仓穴透颊车穴（十四经）</p>
+<p>3 针八关穴，配合翳风穴，特效</p>
+<p>4 针正会穴，若穴位正确，可一次痊愈</p>
+<p>5 耳上一寸放血</p>
+<p>6 针七快穴、七快穴外一寸、眼针上焦区、三重穴7 一圈透穴（地仓穴透颊车穴、颊车穴透下关穴、下关穴透四白穴、四白穴透地仓穴）</p>
+<p>8 两点针法：针刺合谷穴、翳风穴（针尖向对侧耳尖扎）</p>
+<p>9 耳垂的面颊区点刺放血、耳背怒张的静脉点刺放血10 针远端足三里穴、上巨虚穴、下巨虚穴，均双侧取穴，并需针尖朝上，深针2.5 寸～3 寸，此可大补阳明气血11 足跗阳明区放血，及脸颊内侧青筋放血，再针三重穴、下泉穴、中泉穴、上泉穴</p>
+<p>12 三重穴、四花外穴、侧三里穴、侧下三里穴点刺放血，再针上三黄穴、地宗穴</p>
+<p>13 脸颊内侧放血，及耳背、耳上、耳垂异色点搓红放血，并针地宗穴、下泉穴、中泉穴、上泉穴</p>
+<p>14 总枢穴、三重穴、侧三里穴、侧下三里穴放血</p>
+<p>15 可在患部神经松弛或筋紧处，点刺放血，将经络中瘀积的黑血排出，即可见效，此法接近阿是穴法，却有速效</p>
+<p>16 四花外穴点刺出血，再针侧三里穴，侧下三里穴</p>
+<p>17 三重穴点刺出血，再针驷马穴、通肾穴</p>
+<p>18 针侧三里穴，侧下三里穴及中九里穴有效</p>
+<p>19 驷马穴</p>
+<p>20 腕顺一穴、腕顺二穴</p>
+<p>21 先针远端侧三里穴、侧下三里穴，然后配合患侧迎香穴、地仓穴轻浅刺以做局部牵引，再配合患侧翳风穴深刺不留针22 若伴有流泪者，可加木穴，有佳效</p>
+<p>23 可先针远端穴道，并配合局部穴道以做牵引并导引气机，并于留针期间，令患者不断做鼓腮闭眼动作</p>
+<p>24 口眼㖞斜：足跗上放血。此症若口内(脸颊之内侧)见青筋亦应放血</p>
+<p>25 久治不愈的面瘫：因为久病必瘀故要刺血为先，可先在患侧面颊内咬合线处见青黑色瘀络刺血，并在耳后完骨穴周围，找瘀络刺血，此可帮助面神经发炎症状的消退与消肿</p>
+<p>董景昌胡文智                                                                           21</p>
+<h3 id="sec-40">（三十）面麻</h3>
+<p>1 三重穴放血，针侧三里穴、侧下三里穴</p>
+<p>2 风市穴、侧三里穴</p>
+<h3 id="sec-41">（三十一）颧骨疼痛</h3>
+<p>1 三重穴点刺出血</p>
+<p>2 针侧三里穴，侧下三里穴</p>
+<h3 id="sec-42">（三十二）头昏眼花、脸部发烧</h3>
+<p>1 针外谿穴、水谿穴特效，或点刺出血，立愈</p>
+<p>2 针上俞穴、下俞穴、委中穴有卓效，或点刺出血更快</p>
+<p>3 血压高引起之头昏眼花：针火菊穴，火连穴、火散穴</p>
+<p>4 体虚引起头昏眼花：针火腑海穴、肠门穴，配神耳穴</p>
+<h3 id="sec-43">（三十三）提神醒脑</h3>
+<p>1 针神耳穴、三叉三穴、七华穴</p>
+<h3 id="sec-44">（三十四）解疲劳、精神疲劳</h3>
+<p>1 针神耳上穴，配外耳穴，特效</p>
+<p>2 针水通穴、水金穴，效果卓著</p>
+<p>3 针三叉一、三叉三穴，效果甚佳</p>
+<p>4 针火腑海穴、灵骨穴、大白穴</p>
+<p>5 消除疲劳：针三叉三穴可消除疲劳</p>
+<p>6 预防疲劳：针鼻翼穴可预防疲劳</p>
+<h3 id="sec-45">（三十五）增加记忆</h3>
+<p>1 常灸或针三重穴</p>
+<h3 id="sec-46">（三十六）舌强难言</h3>
+<p>1 针地宗穴，特效</p>
+<p>2 针上三黄穴，特效</p>
+<p>3 针下三皇穴，配肩中穴，有卓效</p>
+<p>董景昌胡文智                                                                           22（三十七）小儿高烧导致角弓反张、热痉挛1 十宣穴放血、十井穴放血，配合背部刮痧</p>
+<h2 id="sec-47">第二章脑中风、中风后遗症</h2>
+<h3 id="sec-48">（一）中风急性发作</h3>
+<p>1 十二井穴点刺放血</p>
+<h3 id="sec-49">（二）半身不遂（偏枯、偏瘫）</h3>
+<p>1 特效处方：（1）灵骨穴、大白穴特效（疗效优于十四经，健侧取穴，针刺深度要深，且需先针灵骨穴，再针大白穴）</p>
+<h3 id="sec-50">（2）针八关穴，配灵骨穴、大白穴，特效</h3>
+<p>2 针木火穴，特效</p>
+<p>3 针神肩穴，配中白穴、下白穴，效佳</p>
+<p>4 针肾关穴、通肾穴、通关穴、上三黄穴，特效</p>
+<p>5 针正会穴、前会穴、后会穴、驷马穴，特效</p>
+<p>6 针三重穴，上营穴、下营穴，效佳</p>
+<p>7 五岭穴、总枢穴、膝后太阳区放血</p>
+<p>8 针肩中穴、建中穴、地宗穴、骨关穴、木关穴</p>
+<p>9 正会穴、前会穴、后会穴(斜刺透穴)加州圆穴、州昆穴、州仑穴透穴可加电针10 州火穴、州金穴、州水穴，配镇静穴、肾关穴、天黄穴、其黄穴</p>
+<p>11 针肩中穴、建中穴、重子穴、重仙穴，配六完穴、木留穴</p>
+<p>12 针上九里穴、中九里穴、下九里穴配八关穴、三叉穴</p>
+<p>13 针肾关穴，特效（双侧取穴）</p>
+<p>14 灵骨穴、大白穴，特效</p>
+<p>15 九里穴，使用倒马针法，特效</p>
+<p>16 对侧重子穴、重仙穴，效佳</p>
+<p>17 肾关穴、正会穴、后会穴</p>
+<p>18 治疗中风手脚不灵活、不能握拳伸张：针火连穴、火菊穴、火散穴，单脚取穴19 治疗中风手脚不灵活：针三叉一穴、三叉二穴、三叉三穴20 高血压中风之半身不遂：五岭穴点刺放血</p>
+<h3 id="sec-51">（三）中风昏迷不醒</h3>
+<p>1 针其门穴、其角穴、其正穴，特效</p>
+<p>2 针李白穴，云白穴，有卓效</p>
+<p>3 针天宗穴、还巢穴，有效</p>
+<p>4 针妇灵一穴、妇灵二穴，特效</p>
+<p>董景昌胡文智                                                                           235 正会穴、前会穴、后会穴、灵骨穴</p>
+<h3 id="sec-52">(四) 口眼㖞斜、口眼歪斜</h3>
+<h3 id="sec-53">（五）中风舌强不语、舌强难言：</h3>
+<p>1 针地宗穴，特效</p>
+<p>2 针上三黄穴，疗效卓著</p>
+<p>3 针三风穴，配正会穴，有效</p>
+<p>4 针肩中穴，配商丘穴更佳</p>
+<p>5 商丘穴、正会穴</p>
+<h3 id="sec-54">（六）舌僵硬不适</h3>
+<p>1 金津穴、玉液穴放血</p>
+<h3 id="sec-55">（七）中风手足拘挛</h3>
+<p>1 针上三黄穴，配通关穴、肾关穴，有效</p>
+<p>2 针灵骨穴、大白穴深针有效（针刺深度要深，且需先针灵骨穴，再针大白穴）</p>
+<p>3 针八关穴，神效</p>
+<p>4 针对侧重子穴、重仙穴，有效</p>
+<p>5 治疗中风手脚不灵活、不能握拳伸张：针火连穴、火菊穴、火散穴，单脚取穴（八）脑溢血管阻塞1 针三圣穴</p>
+<p>2 十八星穴点刺放血，针地宗穴</p>
+<h3 id="sec-56">（九）脑溢血</h3>
+<p>1 先在十宣穴点刺出血，再针地宗穴（急性发作期间的急救处理）</p>
+<p>2 针三圣穴</p>
+<h3 id="sec-57">（十）四肢抖动（舞蹈症）</h3>
+<p>1 针镇静穴、正会穴、前会穴，效果卓著</p>
+<p>2 针正脑一穴、正脑二穴，配合上三黄穴，效果甚佳</p>
+<p>董景昌胡文智                                                                           24</p>
+<h2 id="sec-58">第三章眼睛疾病</h2>
+<h3 id="sec-59">（一）治疗眼睛常用穴道</h3>
+<p>1 针肾关穴，配合复溜穴，特效</p>
+<p>2 珠圆穴，配合七华穴，特效</p>
+<p>3 三叉一穴</p>
+<p>4 下三皇穴，特效</p>
+<p>5 五形穴</p>
+<p>6 上三黄穴</p>
+<p>7 花骨一穴</p>
+<p>8 水顶穴</p>
+<p>9 光明穴，复溜穴（十四经）</p>
+<p>10 臂臑穴（十四经）</p>
+<p>11 水泉穴</p>
+<p>12 止涎穴</p>
+<p>13 公孙穴、配合液门穴（十四经）</p>
+<h3 id="sec-60">（二）眼睛疲劳</h3>
+<p>1 针木穴、上三黄穴</p>
+<p>2 针光明穴，配人皇穴、三叉一穴</p>
+<p>3 针上白穴、分白穴、腕顺一穴，特效</p>
+<p>4 针上白穴、分白穴，有卓致</p>
+<p>5 针上三黄穴，配通肾穴，效果极佳</p>
+<p>6 针通背穴，五分钟见效</p>
+<p>7 针珠圆穴，配耳针目1、目2、肝点、眼点，奇效</p>
+<h3 id="sec-61">（三）用眼过度导致头晕恶心</h3>
+<p>1 针七华穴，或指压七华穴，特效</p>
+<p>2 下三皇穴，特效</p>
+<h3 id="sec-62">（四）眼睛干涩</h3>
+<p>1 针明黄穴，有效</p>
+<p>2 配复溜穴、光明穴，效更佳</p>
+<h3 id="sec-63">（五）两眼睁不开</h3>
+<p>1 针三叉三穴、火菊穴，即可睁开</p>
+<p>董景昌胡文智                                                                           252 针光明穴、人皇穴</p>
+<p>( 六) 眼酸胀</p>
+<p>1 针上白穴、分白穴</p>
+<p>2 针上白穴、分白穴、腕顺一穴，特效</p>
+<p>3 针水顶穴</p>
+<p>4 针上白穴、分白穴</p>
+<p>5 针中间穴、下间穴、三叉一穴</p>
+<h3 id="sec-64">（七）眼眶胀痛</h3>
+<p>1 少商穴、合谷穴、太阳穴点刺放血</p>
+<h3 id="sec-65">（八）眼角红赤</h3>
+<p>1 针上白穴、花骨四穴</p>
+<h3 id="sec-66">（九）眼红肿痛</h3>
+<p>1 针重魁穴</p>
+<p>2 先火硬穴青筋放血，再针珠圆穴</p>
+<p>3 结膜炎眼白充满红丝：在其耳背上紫色静脉点刺出血，一天可痊愈（十）眼黄1 针眼黄穴，木一穴、木二穴、木三穴，及背后肝俞，及肾水区放血</p>
+<h3 id="sec-67">（十一）眼珠痛</h3>
+<p>1 针火膝穴，配珠圆穴</p>
+<h3 id="sec-68">（十二）眼睛痒</h3>
+<p>1 针上白穴、珠圆穴</p>
+<h3 id="sec-69">（十三）眼皮上长疮</h3>
+<p>1 后背心肺区第四至六椎间，用三棱针点刺出血，再针三重穴</p>
+<p>2 后心五、六椎间放血</p>
+<p>董景昌胡文智                                                                           26</p>
+<h3 id="sec-70">（十四）近视眼</h3>
+<p>1 针五形穴，效果卓著</p>
+<p>2 针珠圆穴，配耳针眼点穴、新眼穴，特效</p>
+<p>3 针太阳一穴、太阳二穴，配失枕穴，效果甚佳</p>
+<p>4 五形穴点刺放血，配上白穴、分白穴、上三黄穴</p>
+<h3 id="sec-71">（十五）假性近视</h3>
+<p>1 针五形穴放血，配合耳针留针，有卓效</p>
+<p>2 针上三黄穴，有奇效</p>
+<h3 id="sec-72">（十六）老花眼</h3>
+<p>1 针五形，配太阳穴，特效</p>
+<p>2 长期针上三黄穴、下三皇穴</p>
+<p>3 预防老花眼：长期针上白穴、分白穴、珠圆穴，有预防老花眼之效果</p>
+<h3 id="sec-73">（十七）弱视</h3>
+<p>1 针珠圆穴、上白穴、分白穴</p>
+<p>2 针水相穴、水仙穴、三叉一穴</p>
+<p>3 光明穴配三叉一穴，人皇穴、再配三黄穴长期治疗</p>
+<h3 id="sec-74">（十八）增强视力</h3>
+<p>1 针下三皇穴，配三叉一穴，再于五形穴放血</p>
+<h3 id="sec-75">（十九）眼散光</h3>
+<p>1 针下三皇穴，效果卓著</p>
+<p>2 针珠圆穴，配眼针穴、中白穴，特效</p>
+<p>3 针中白穴、下白穴、腕顺二穴及五形穴放血</p>
+<p>4 针中白穴，有效</p>
+<h3 id="sec-76">（二十）眼球歪斜</h3>
+<p>1 针下三皇穴，特效</p>
+<p>2 针五形穴，特效</p>
+<p>3 针肾关穴，特效（对侧）</p>
+<p>4 针下三皇穴，极有效</p>
+<p>董景昌胡文智                                                                           275 针下三皇穴、光明穴，有卓效</p>
+<h3 id="sec-77">(二十一) 青光眼（绿内障）</h3>
+<p>1 针上三黄穴，配腕顺一穴，特效</p>
+<p>2 针水相穴、水仙穴、光明穴，效果卓著</p>
+<p>3 针下三皇穴，配光明穴，上白穴，效果甚佳</p>
+<p>4 针下三皇穴、光明穴、光明二穴、光明三穴，特效，马上缓解5 针珠圆穴，配水相穴、水仙穴、光明穴</p>
+<p>6 针下三皇穴、光明穴，有卓效</p>
+<p>7 灵骨穴，配火主穴</p>
+<p>8 火硬穴，配火主穴</p>
+<h3 id="sec-78">（二十二）白内障</h3>
+<p>1 针水顶穴、火菊穴、光明穴，效果甚佳</p>
+<p>2 长期针上白穴、分白穴、珠圆穴，有卓效</p>
+<p>3 针上三黄穴，配下三皇穴，约二个月痊愈</p>
+<p>4 针止涎五穴、珠圆穴、光明穴</p>
+<p>5 针下三皇穴，长期治疗，有卓效</p>
+<p>6 肾关穴、光明穴</p>
+<h3 id="sec-79">（二十三）视神经萎缩</h3>
+<p>1 针止涎五穴、三叉一穴</p>
+<h3 id="sec-80">（二十四）飞蚊症</h3>
+<p>1 针光明穴，配肾关、人皇穴、上白穴</p>
+<p>2 针水相穴、水仙穴、三叉一穴</p>
+<p>3 针肾关穴，特效</p>
+<h3 id="sec-81">（二十五）夜盲</h3>
+<p>1 针上三黄穴、木枝穴、肾关穴，有卓效</p>
+<p>2 针下三皇穴，配上白穴、分白穴，有效</p>
+<p>3 针珠圆穴，配妇科穴，有卓效</p>
+<p>4 针夜盲穴，特效</p>
+<h3 id="sec-82">（二十六）麦粒肿、针眼</h3>
+<p>1 针灵骨穴配大白穴，效果甚佳。（针刺深度要深，且需先针灵骨穴，再针大白穴）</p>
+<p>董景昌胡文智                                                                           282 针火菊穴，配光明穴，效果佳</p>
+<p>3 背部找出红点，用三棱针点刺出血，一次痊愈。(大椎穴、心肺区一带)4 针侧间穴、重魁穴、胆穴、水顶穴</p>
+<p>5 耳背后及耳尖找红筋放血，或胆穴放血</p>
+<p>6 针灵骨穴，左右交刺，一～二次即愈</p>
+<p>7 脾俞穴，胃俞穴点刺出血少许，效果佳</p>
+<p>8 耳背穴点刺放血</p>
+<p>9 曲池穴点刺放血</p>
+<p>10 足中趾尖点刺放血</p>
+<p>11 脾俞穴、胃俞穴点刺放血</p>
+<p>12 耳后静脉穴点刺放血、曲池穴点刺放血</p>
+<h3 id="sec-83">（二十七）沙眼</h3>
+<p>1 用三棱针直接点刺红点，效果神速</p>
+<p>2 针火菊穴、花骨一穴，效果甚佳</p>
+<p>3 将眼睑内皮上的红点，用针点刺出血，效果很好</p>
+<h3 id="sec-84">（二十八）中心性网膜炎（视一物如二物）</h3>
+<p>1 针上白穴，配中白穴、分白穴，效果卓著</p>
+<p>2 针下三皇穴，配腕顺一穴、腕顺二穴，有效</p>
+<p>3 针上三黄穴，配五形穴点刺放血，效佳</p>
+<p>4 腰背肾水区放血，再针光明穴，配三叉一穴、上三黄穴</p>
+<h3 id="sec-85">（二十九）目赤、角膜炎、结膜炎</h3>
+<p>1 针珠圆穴，配上白穴，效果卓著</p>
+<p>2 针妇科穴，有效</p>
+<p>3 针止涎穴，1～2 次痊愈</p>
+<p>4 针上白穴、分白穴，有效</p>
+<p>5 见耳后青筋点刺放血，再针花骨一穴</p>
+<p>6 针大间穴、小间穴，配止涎五穴</p>
+<p>7 针珠圆穴、水腰穴、三叉一穴</p>
+<p>8 耳尖放血，效果甚佳</p>
+<p>9 背后肝俞穴点刺出血少许，效果佳</p>
+<p>10 加针上白穴，效果更佳</p>
+<p>11 背部五岭穴点刺出血</p>
+<p>12 针驷马穴</p>
+<p>13 角膜炎、风眼肿痛(1) 太阳穴、肝俞穴点刺放血(2) 五岭穴点刺放血（肝俞、胆俞、心俞附近放血）</p>
+<h3 id="sec-86">(3) 耳后静脉点刺点刺放血</h3>
+<p>14 结膜炎(1) 太阳穴点刺放血</p>
+<p>董景昌胡文智                                                                           29</p>
+<h3 id="sec-87">(2) 攒竹穴点刺放血</h3>
+<h3 id="sec-88">(3) 少商穴点刺放血</h3>
+<p>15 结膜炎眼白充满红丝: 在其耳背上紫色静脉点刺出血，一天可痊愈（三十）视力障碍、眼花1 针上三黄均有卓效，加配通肾穴、珠圆穴、光明穴、五形穴及下三皇穴</p>
+<h3 id="sec-89">（三十一）视力模糊（视物不清）</h3>
+<h3 id="sec-90">（三十二）眼皮炎</h3>
+<p>1 针花骨一穴</p>
+<h3 id="sec-91">（三十三）眼压高之胀痛</h3>
+<p>1 针二角明穴，水腰穴</p>
+<p>2 针花骨一穴、火菊穴</p>
+<p>3 灵骨穴，配火主穴</p>
+<p>4 火硬穴，配火主穴</p>
+<h3 id="sec-92">（三十四）翼状脔肉</h3>
+<p>1 少泽穴、至阴穴点刺放血</p>
+<h3 id="sec-93">（三十五）目眩（眼花）</h3>
+<p>1 针神耳上穴、外耳穴，有奇效</p>
+<p>2 针正会穴，配上三黄穴，有效</p>
+<p>3 针通肾穴、通胃穴，配珠圆穴，特效</p>
+<p>4 针指三黄穴，中间穴</p>
+<p>5 针中间穴、下间穴、腕顺一穴</p>
+<p>6 五形穴放血，再针上三黄穴</p>
+<p>7 针火菊穴、火散穴</p>
+<h3 id="sec-94">（三十六）眉棱骨酸胀痛</h3>
+<h3 id="sec-95">（三十七）迎风流泪、见光流泪</h3>
+<p>1 针木穴，配珠圆穴，特效</p>
+<p>2 在三重穴、四花中穴、四花下穴、上谿穴、下谿穴点刺出血，二次可痊愈</p>
+<p>董景昌胡文智                                                                           303 针五形穴用交叉斜刺法，特效</p>
+<p>4 针花骨一穴、珠圆穴，特效</p>
+<p>5 针下三皇穴，配通肾穴、通胃穴，有卓效</p>
+<p>6 针止涎五穴、上白穴、分白穴</p>
+<p>7 针木穴，特效</p>
+<p>8 针下三皇穴，效果佳</p>
+<p>9 久年老病：可于三重穴先行点刺出血</p>
+<h3 id="sec-96">（三十八）怕光</h3>
+<p>1 针花骨一穴</p>
+<h3 id="sec-97">（三十九）眼跳</h3>
+<p>1 针三里穴，配侧下三里穴、侧下三里穴，效果卓著</p>
+<p>2 针镇静穴、玉火穴，效果佳</p>
+<p>3 针侧三里穴，侧下三里穴，肾关穴</p>
+<p>4 针风市穴、复溜穴</p>
+<h3 id="sec-98">（四十）甲状腺眼突</h3>
+<p>1 针驷马穴</p>
+<h2 id="sec-99">第四章耳朵疾病</h2>
+<h3 id="sec-100">（一）治疗耳朵常用穴道</h3>
+<p>1 三重穴放血后，再针三重穴，特效</p>
+<p>2 腕顺穴</p>
+<p>3 中白穴、下白穴</p>
+<p>4 听宫穴</p>
+<p>5 耳门穴、下关穴采用丁字刺法</p>
+<p>6 正筋穴、正宗穴、正士穴、正脑穴</p>
+<p>7 神耳上穴</p>
+<h3 id="sec-101">（二）中耳炎、聤耳</h3>
+<p>1 三重穴用三棱针点刺后，再针三重穴，特效</p>
+<p>2 在水明穴、水清穴点刺出血，再针神耳中穴，有奇效</p>
+<p>3 针侧三里穴、侧下三里穴，效果卓著</p>
+<p>4 针指驷马穴、灵骨穴</p>
+<p>董景昌胡文智                                                                           315 足外侧肺区及外踝四周有青筋放血，再针外三关穴</p>
+<p>6 外踝四周散刺出血</p>
+<p>7 三重穴与丘墟穴附近找青筋点刺放血</p>
+<p>8 足踝附近放血点刺放血</p>
+<h3 id="sec-102">（三）腮腺炎、痄腮、耳下腺炎</h3>
+<p>1 耳背、足背青筋或红筋点刺放血</p>
+<p>2 针侧三里穴，侧下三里穴，配三重穴，或在病位点刺放血</p>
+<p>3 耳背放血</p>
+<p>4 耳下腺肿（1）针肾关穴、地皇穴、火硬穴，治疗耳下腺肿，特效（2）少商穴点刺放血（3）临泣穴、侠谿穴、地五会穴点刺放血</p>
+<h3 id="sec-103">（四）梅尼尔氏症之耳聋眩晕</h3>
+<p>1 针六完穴，配三重穴、下泉穴、中泉穴、上泉穴</p>
+<h3 id="sec-104">（五）耳鸣</h3>
+<p>1 针腕顺一穴、腕顺二穴，效果卓著</p>
+<p>2 针驷马穴，配双灵穴，特效</p>
+<p>3 针三火穴，有效</p>
+<p>4 针三重穴，有效</p>
+<p>5 针腕顺一穴、腕顺二穴，配神耳中穴、花骨一穴</p>
+<p>6 针驷马穴、灵骨穴，配耳穴耳点、外耳穴</p>
+<p>7 针正筋穴、正宗穴、正士穴，配三重穴、灵骨穴</p>
+<p>8 上三黄穴，配正会穴、听宫穴，及对侧三重穴</p>
+<p>9 针腕顺一穴、腕顺二穴，治疗耳鸣重听，特效10 若由肝胆火、虚火上炎所以引起的耳鸣：可配合肾关穴、地皇穴、上三黄穴、火硬穴来降火气11 可在外踝处耳区，寻找血络呈现怒张状之血络，点刺出血12 泻驷马穴，补肾关穴，可立即停止耳鸣</p>
+<p>13 曲陵穴用泻法，再补明黄穴，可立即停止耳鸣</p>
+<p>14 针驷马穴，无名穴放血</p>
+<p>15 腕顺一穴、腕顺二穴</p>
+<p>16 驷马穴、肾关穴</p>
+<p>17 中九里穴</p>
+<h3 id="sec-105">(六) 听力减退、听力差</h3>
+<p>1 三重穴及四花穴点刺出血，再针三重穴</p>
+<p>2 针火串穴、火陵穴、火山穴</p>
+<p>3 针三重穴、驷马穴、腕顺穴、中白穴</p>
+<p>董景昌胡文智                                                                           324 针下泉穴、中泉穴、上泉穴，配三重穴、三叉三穴，再配耳上穴</p>
+<h3 id="sec-106">（七）耳聋</h3>
+<p>1 三重穴及四花穴点刺出血，再针三重穴，有奇效</p>
+<p>2 针驷马穴，配腕顺穴，有奇效</p>
+<p>3 针中白穴、水明穴、水清穴，效果卓著</p>
+<p>4 三叉穴，配足三重穴治暴聋，特效</p>
+<h3 id="sec-107">（八）聋哑</h3>
+<p>1 先于三重穴放血，再于驷马穴左右脚六针同下</p>
+<p>2 总枢穴点刺出血</p>
+<h3 id="sec-108">（九）耳痛</h3>
+<p>1 在委中穴、上俞穴、下俞穴、三灵穴、正阳一、正阳二、正阳三穴点刺出血，立止疼痛</p>
+<p>2 在侧三里穴、侧下三里穴点刺出血，再针三重穴立愈</p>
+<p>3 在四花外穴、委中穴、上兪穴、下俞穴、三灵穴，点刺放血</p>
+<p>4 在三重穴、四花外穴，同时点刺出血</p>
+<p>5 四花外穴点刺放血</p>
+<h3 id="sec-109">（十）耳中神经痛</h3>
+<p>1 针三重穴、木留穴、腑肠穴</p>
+<h3 id="sec-110">（十一）耳内胀</h3>
+<p>1 针曲陵穴、中白穴，留针半小时</p>
+<h2 id="sec-111">第五章鼻腔疾</h2>
+<h3 id="sec-112">（一）治疗鼻子常用穴道</h3>
+<p>1 三叉三穴，极有效</p>
+<p>2 镇静穴，特效</p>
+<p>3 玉火穴附近，特效</p>
+<p>4 灵骨穴、大白穴</p>
+<p>5 感冒一穴、感冒二穴、感冒三穴</p>
+<p>6 上三黄穴</p>
+<p>董景昌胡文智                                                                           337 曲陵穴、建力穴、中力穴</p>
+<p>8 手指木穴</p>
+<p>9 天士穴、地士穴、人士穴</p>
+<p>10 鼻部各病，驷马穴，皆有特效</p>
+<p>11 神庭穴透上星穴、合谷穴、迎香穴（十四经）</p>
+<p>12 二龙针透穴，特效</p>
+<p>13 治疗鼻病三线之『局部治疗法』：方法：『迎香穴＋印堂穴透刺＋头皮透刺』。机转：『局部消炎，局部镇静』。功用：『局部消炎镇静，反应速度快，马上见效，但是无法长效』</p>
+<p>14 治疗鼻病三线之『中枢治疗法』：方法：『左右风池穴各用0.7 寸』。机转：『兴奋脊椎中枢神经，以镇静末稍神经，马上止鼻水』。功用：『兴奋脊椎中枢神经，以镇静末稍神经』</p>
+<p>15 治疗鼻病三线之『整体治疗法』：方法：『驷马一穴、驷马二穴、驷马三穴』。机转：『稳定全身血液血球，去全身过敏反应』。功用：『调节全身血液、神经或贺尔蒙，故反应速度较慢，但为根本治疗，可以长效』</p>
+<h3 id="sec-113">（二）鼻炎、过敏性鼻炎、慢性鼻炎</h3>
+<p>1 驷马穴治过敏性鼻炎，特效</p>
+<p>2 驷马穴，配通肾穴、中力穴、分金穴，合金穴，效果卓著</p>
+<p>3 曲陵穴，配建力穴、中力穴、分金穴、合金穴，效果卓著</p>
+<p>4 灵骨穴，配大白穴、腑快穴，效果甚佳</p>
+<p>5 针天士穴、地士穴、人士穴、驷马穴，配镇静穴、鼻翼穴</p>
+<p>6 针驷马穴，配通肾穴、中力穴、分金穴、合金穴</p>
+<p>7 正本穴、四花穴、膏肓一带放血，配合针灵骨穴、驷马穴</p>
+<p>8 针灵骨穴透合谷穴，配合镇静穴、上里穴，长期留针</p>
+<p>9 驷马穴、通天穴、通关穴</p>
+<p>10 肥厚性鼻炎：膏肓附近放血</p>
+<p>11 过敏性鼻炎：正本穴点刺放血</p>
+<h3 id="sec-114">（三）鼻塞</h3>
+<p>1 针腑快穴斜刺鼻翼穴，并于镇静穴留针，立即见效</p>
+<p>2 针喉灵穴，配曲陵穴、建中穴、中力穴、灵骨穴</p>
+<p>3 侧三里穴留针半小时，有效</p>
+<p>4 针门金穴有效</p>
+<p>5 针分金穴、合金穴、内金穴，配三神穴，特效</p>
+<p>6 针灵骨穴、大白穴，配肩中穴，效果甚佳</p>
+<p>7 驷马穴，配肩中穴，效果卓著</p>
+<p>8 感冒鼻塞（1）鼻塞取侧三里穴，一针即通</p>
+<h3 id="sec-115">（2）针肩中穴，有卓效</h3>
+<h3 id="sec-116">（四）鼻蓄脓症</h3>
+<p>1 针分金穴、合金穴、内金穴，配镇静穴、腑快穴、上里穴留针</p>
+<p>董景昌胡文智                                                                           34</p>
+<h3 id="sec-117">（五）感冒流鼻涕</h3>
+<p>1 针木一穴、木二穴、木三穴，治疗鼻涕多，不论清涕浓涕皆有效，尤其感冒流涕可止于顷刻（针对侧）</p>
+<p>2 三叉三穴，极有效</p>
+<p>3 镇静穴，双上星穴，特效</p>
+<p>4 神庭透上星穴，配合灵骨穴、迎香穴，特效5 二龙针透穴，特效6 背部感冒三穴，特效7 背部五岭穴心肺区点刺放血，特效8 玉火穴附近不定穴，有效9 灵骨穴、大白穴10 感冒一穴、感冒二穴、感冒三穴11 肝经穴道，上三黄穴12 曲陵穴、建力穴、中力穴13 手指木穴14 天士穴、地士穴、人士穴15 驷马一穴、驷马二穴、驷马三穴( 六) 鼻不闻香臭1 针驷马穴，特效</p>
+<p>2 先于正本穴放血，再针迎香穴、腑快穴、六快穴，效果显著</p>
+<p>3 针灵骨穴、大白穴，再配镇静穴上里穴埋针</p>
+<h3 id="sec-118">（七）鼻干</h3>
+<p>1 针感冒一穴、感冒二穴配驷马穴，效果显著</p>
+<p>2 针指驷马穴，配肩中穴，效果甚佳</p>
+<p>3 针腑快穴斜刺鼻翼内部，立即见效</p>
+<p>4 先于膝后太阳区及委中一带放血，再针灵骨穴、大白穴</p>
+<p>5 针驷马穴，有效</p>
+<p>6 鼻热、鼻胀、鼻干：针灵骨穴、大白穴，配肩中穴，立即见效，可扎针后立解</p>
+<h3 id="sec-119">（八）酒皶鼻（红鼻子）</h3>
+<p>1 用三棱针局部点刺出血，再针外三关穴，三次痊愈</p>
+<p>2 背部红点用三棱针点刺出血，立愈</p>
+<p>3 正本穴用三棱针或七星针点刺出血，三四次即愈</p>
+<p>4 背部脾俞穴、胃俞穴点刺出血，有卓效</p>
+<p>5 脾俞穴点刺放血</p>
+<p>6 胃俞穴点刺放血</p>
+<p>7 正本穴点刺放血（七星针）</p>
+<p>董景昌胡文智                                                                           35</p>
+<h3 id="sec-120">（九）鼻衂、流鼻血</h3>
+<p>1 先在少商穴、正会穴点刺出血，再针搏球穴、腕顺二穴、灵骨穴</p>
+<p>2 针肩中穴，配建中穴，立止鼻血</p>
+<p>3 在正会穴用三棱针点刺出血，再针珠圆穴，立即见效</p>
+<p>4 针肩中穴立止</p>
+<p>5 少商穴点刺放血</p>
+<p>6 太冲穴点刺放血</p>
+<p>7 肝俞穴点刺放血</p>
+<h2 id="sec-121">第六章咽喉疾病</h2>
+<h3 id="sec-122">（一）治疗咽喉常用穴道</h3>
+<p>1 十八星穴放血，速效</p>
+<p>2 针三重穴或放血，速效</p>
+<p>3 足五金穴、足千金穴放血，有效</p>
+<p>4 侧三里穴、侧下三里穴</p>
+<p>5 外三关穴</p>
+<p>6 少商穴、商阳穴（三商穴）放血</p>
+<p>7 三神穴</p>
+<p>8 针手掌喉点，有效</p>
+<p>9 灵骨穴、大白穴、重魁穴，特效</p>
+<p>10 灵骨穴、大白穴、合谷穴</p>
+<p>11 耳尖放血</p>
+<p>12 耳背静脉放血</p>
+<p>13 喉灵穴</p>
+<p>14 喉中穴</p>
+<p>15 三叉一穴、上白穴、分白穴</p>
+<p>16 手掌扁桃腺点</p>
+<p>17 耳门穴、下关穴采用丁字刺法</p>
+<p>18 董氏针灸小腿肺经路线穴道</p>
+<p>19 灵骨穴久留针，特效</p>
+<p>20 治疗咽喉肿痛三线之『局部治疗法』：方法：『耳前一线沿皮刺＋天牖穴、天窗穴、天容穴、扁桃腺穴＋天柱穴、翳风穴』。机转：『局部消炎，局部镇静』。功用：『局部消炎镇静，反应速度快，马上见效，但是无法长效』</p>
+<p>21 治疗咽喉肿痛三线之『中枢治疗法』：方法：『颈后十八星穴点刺放血』。机转：『兴奋脊椎中枢神经，以镇静末稍神经，马上止咽喉肿痛』。功用：『兴奋脊椎中枢神经，以镇静末稍神经』</p>
+<p>22 治疗咽喉肿痛三线之『整体治疗法』：方法：『对侧灵骨穴＋合谷穴＋二间穴，三针倒马针』。机转：『提高全身免疫力，提高白血球淋巴球战活性』。功用：『调节全身血液、神经或贺尔蒙，故反应速度较慢，为根本治疗，可以长效』</p>
+<p>董景昌胡文智                                                                           36</p>
+<h3 id="sec-123">（二）鱼骨刺喉</h3>
+<p>1 针足五金穴、足千金穴，立解</p>
+<p>2 针阳陵泉穴，有效</p>
+<p>3 针足千金穴，有特效</p>
+<h3 id="sec-124">（三）喉癌、喉瘤</h3>
+<p>1 针三神穴，奇效</p>
+<p>2 针三重穴、耳背穴，效果甚佳</p>
+<p>3 在侧三里穴、侧下三里穴点刺出血，有卓效</p>
+<p>4 在喉蛾九穴点刺出血、再针喉中穴、喉灵穴，特效</p>
+<p>5 手肘横纹上有青筋、侧三里穴、侧下三里穴点刺放血，再针外三关穴并放血</p>
+<h3 id="sec-125">（四）痰塞喉管不出</h3>
+<p>1 喉蛾九穴点刺出血</p>
+<h3 id="sec-126">（五）咽喉痛、喉炎</h3>
+<p>1 针心灵穴，配喉灵穴</p>
+<p>2 曲陵穴、建力穴、中力穴点刺放血，再配针三神穴</p>
+<p>3 针分金穴、合金穴、内金穴、及商阳穴放血</p>
+<p>4 足五金穴、足千金穴点刺出血，立即止痛</p>
+<p>5 针足千金穴、足五金穴，配三重穴、驷马穴</p>
+<p>6 耳背三静脉及商阳穴放血，特效</p>
+<p>7 耳后背筋放血</p>
+<p>8 针三重穴或放血，速效</p>
+<p>9 足千金穴放血</p>
+<p>10 尺泽及小腿见青筋放血</p>
+<p>11 三重穴、少商穴点刺放血</p>
+<p>12 阴陵泉穴至血海穴直线上青筋点刺放血13 哑门穴点刺放血14 喉蛾九穴点刺放血</p>
+<p>15 少商穴、商阳穴、合谷穴点刺放血</p>
+<p>16 三重穴点刺放血</p>
+<p>17 可于耳背点刺放血，再对症治疗</p>
+<p>18 侧三里穴、侧下三里穴、阳陵泉穴、足五金穴、足千金穴、三重穴，特效19 少商穴、商阳穴、十八星穴点刺放血、针灵骨穴、大白穴，特效，可立即缓解20 小腿外侧肺区放血，特效，可立即缓解21 针三重穴，特效，可立即缓解22 耳尖、少商穴、商阳穴放血，针灵骨穴、大白穴，特效，可立即缓解23 灵骨穴久留针，特效董景昌胡文智                                                                           3724 治疗咽喉肿痛三线之『局部治疗法』</p>
+<p>治疗咽喉肿痛三线之『中枢治疗法』</p>
+<p>治疗咽喉肿痛三线之『整体治疗法』</p>
+<h3 id="sec-127">（六）扁桃腺炎</h3>
+<p>1 针喉灵穴</p>
+<p>2 商阳放血，针喉中穴</p>
+<p>3 针大间穴、侧间穴、小间穴，配五虎穴</p>
+<p>4 针土水穴、三毛穴、三齿穴</p>
+<p>5 耳上、中、下穴及商阳穴放血，针灵骨穴</p>
+<p>6 针足五金、足千金穴，配三重穴、驷马穴</p>
+<p>7 针外三关穴，配合膝下外侧肺区寻找怒张的血络或皮肤暗紫处，点刺放血8 三重穴、少商穴点刺放血</p>
+<p>9 少商穴、商阳穴、合谷穴点刺放血</p>
+<p>10 三重穴点刺放血</p>
+<p>11 喉痛（1）阴陵泉穴至血海穴直线上青筋点刺放血（2）哑门穴点刺放血（3）喉蛾九穴点刺放血</p>
+<p>12 喉头炎（1）少商穴、商阳穴、合谷穴点刺放血（2）三重穴点刺放血</p>
+<p>13 喉咙发炎疼痛：可于耳背点刺放血，再对症治疗</p>
+<p>14 侧三里穴、侧下三里穴、阳陵泉穴、足五金穴、足千金穴、三重穴，特效15 灵骨穴久留针，特效16 治疗咽喉肿痛三线之『局部治疗法』</p>
+<p>治疗咽喉肿痛三线之『中枢治疗法』</p>
+<p>治疗咽喉肿痛三线之『整体治疗法</p>
+<h3 id="sec-128">（七）喉蛾</h3>
+<p>1 少商穴点刺放血</p>
+<p>2 喉痛（1）阴陵泉穴至血海穴直线上青筋点刺放血（2）哑门穴点刺放血（3）喉蛾九穴点刺放血</p>
+<p>3 喉头炎（1）少商穴、商阳穴、合谷穴点刺放血（2）三重穴点刺放血</p>
+<p>4 喉咙发炎疼痛：可于耳背点刺放血，再对症治疗</p>
+<p>5 侧三里穴、侧下三里穴、阳陵泉穴、足五金穴、足千金穴、三重穴，特效6 灵骨穴久留针，特效7 治疗咽喉肿痛三线之『局部治疗法』</p>
+<p>治疗咽喉肿痛三线之『中枢治疗法』</p>
+<p>治疗咽喉肿痛三线之『整体治疗法</p>
+<p>董景昌胡文智                                                                           38</p>
+<h3 id="sec-129">（八）咽肿水药米粒不下</h3>
+<p>1 少商穴、商阳穴、合谷穴点刺放血</p>
+<p>2 三重穴点刺放血</p>
+<p>3 灵骨穴久留针，特效</p>
+<p>4 治疗咽喉肿痛三线之『局部治疗法』：方法：『耳前一线沿皮刺＋天牖穴、天窗穴、天容穴、扁桃腺穴＋天柱穴、翳风穴』。机转：『局部消炎，局部镇静』。功用：『局部消炎镇静，反应速度快，马上见效，但是无法长效』</p>
+<p>5 治疗咽喉肿痛三线之『中枢治疗法』：方法：『颈后十八星穴点刺放血』。机转：『兴奋脊椎中枢神经，以镇静末稍神经，马上止咽喉肿痛』。功用：『兴奋脊椎中枢神经，以镇静末稍神经』</p>
+<p>6 治疗咽喉肿痛三线之『整体治疗法』：方法：『对侧灵骨穴＋合谷穴＋二间穴，三针倒马针』。机转：『提高全身免疫力，提高白血球淋巴球战活性』。功用：『调节全身血液、神经或贺尔蒙，故反应速度较慢，为根本治疗，可以长效』</p>
+<h3 id="sec-130">（九）发音无声、失音</h3>
+<p>1 针失音穴</p>
+<p>2 感冒失音于十八星穴、商阳穴点刺放血，再针灵骨穴、感冒穴</p>
+<p>3 总枢穴点刺放血</p>
+<h3 id="sec-131">（十）喉痒</h3>
+<p>1 喉蛾九穴出血</p>
+<h3 id="sec-132">（十一）喉痧</h3>
+<p>1 十二猴穴出血</p>
+<p>2 九猴穴出血</p>
+<h2 id="sec-133">第七章感冒、上呼吸道感染</h2>
+<h3 id="sec-134">（一）治疗退烧常用穴道</h3>
+<p>1 针三叉三穴退烧，特效</p>
+<p>2 针重子穴、重仙穴，特效</p>
+<p>3 针针灵骨穴、大白穴、重魁穴，特效</p>
+<p>4 开四关穴（双手双脚的合谷穴、太冲穴），特效5 十八星穴点刺放血，特效</p>
+<p>6 背部五岭穴点刺放血，特效</p>
+<p>董景昌胡文智                                                                           397 大椎穴点刺放血，特效</p>
+<p>8 耳尖、耳轮放血</p>
+<p>9 少商穴，商阳穴放血</p>
+<p>10 背部五岭穴刮痧</p>
+<p>11 小儿高烧，若季脇部见红点成对出现，即在红点上放血</p>
+<h3 id="sec-135">（二）感冒发烧</h3>
+<p>1 在少商放血，及针灵骨穴、感冒穴</p>
+<p>2 十八星穴点刺放血、耳尖放血</p>
+<p>3 五岭穴点刺放血，特效</p>
+<p>4 针三眼穴、灵骨穴、大白穴、重魁穴</p>
+<p>5 针灵骨穴、大白穴，配合曲陵穴、建力穴、中力穴6 三叉三穴退烧，特效</p>
+<p>7 高烧不能言（1）十八星穴及后背心肺区青色、黑色等异处放血</p>
+<p>（2）后背心见有黑青异色处放血（此乃小儿高烧之重者；若发烧轻症，可于少商穴、大椎穴放血即可)</p>
+<p>8 发高热：（1）针大白穴退热，效果极佳</p>
+<h3 id="sec-136">（2）背部五岭穴点刺出血，效佳</h3>
+<p>9 小儿高烧：若季脇部见红点成对出现，即在红点上放血</p>
+<h3 id="sec-137">（三）感冒</h3>
+<p>1 感冒咳嗽：针火腑海穴</p>
+<p>2 感冒喘息：针天士、人士、地士穴</p>
+<p>3 感冒鼻塞：（1）针分金穴、合金穴、内金穴，配三叉穴、足感冒穴及镇静穴埋针</p>
+<h3 id="sec-138">（2）鼻塞取侧三里穴，一针即通</h3>
+<p>4 感冒体虚：针三叉三穴、灵骨穴、大白穴、神耳穴、水金穴、水通穴</p>
+<p>5 感冒发热：五岭穴点刺出血，热度即退</p>
+<p>6 十八星穴，及背后五岭穴点刺放血</p>
+<p>7 五岭穴点刺放血，特效</p>
+<h3 id="sec-139">（四）感冒流鼻涕</h3>
+<p>1 针木一穴、木二穴、木三穴，治疗鼻涕多，不论清涕浓涕皆有效，尤其感冒流涕可止于顷刻（针对侧）</p>
+<p>2 三叉三穴，极有效</p>
+<p>3 镇静穴，双上星穴，特效</p>
+<p>4 神庭透上星穴，配合灵骨穴、迎香穴，特效5 二龙针透穴，特效6 背部感冒三穴，特效7 背部五岭穴心肺区点刺放血，特效8 玉火穴附近不定穴，有效9 灵骨穴、大白穴董景昌胡文智                                                                           4010 感冒一穴、感冒二穴、感冒三穴</p>
+<p>11 明黄穴、其黄穴、天黄穴道，上三黄穴12 曲陵穴、建力穴、中力穴13 手指木穴14 天士穴、地士穴、人士穴15 驷马一穴、驷马二穴、驷马三穴16 治疗鼻病三线之『局部治疗法』：方法：『迎香穴＋印堂穴透刺＋头皮透刺』。机转：『局部消炎，局部镇静』。功用：『局部消炎镇静，反应速度快，马上见效，但是无法长效』</p>
+<p>17 治疗鼻病三线之『中枢治疗法』：方法：『风池穴各用0.7 寸』。机转：『兴奋脊椎中枢神经，以镇静末稍神经，马上止鼻水』。功用：『兴奋脊椎中枢神经，以镇静末稍神经』</p>
+<p>18 治疗鼻病三线之『整体治疗法』：方法：『驷马一穴、驷马二穴、驷马三穴』。机转：『稳定全身血液血球，去全身过敏反应』。功用：『调节全身血液、神经或贺尔蒙，故反应速度较慢，但为根本治疗，可以长效』</p>
+<h3 id="sec-140">（五）咳嗽</h3>
+<p>1 针火腑海穴，加地士穴</p>
+<p>2 针曲陵穴、建力穴、中力穴</p>
+<p>3 针火陵穴、火串穴、火山穴，配火圣穴</p>
+<p>4 十八星穴，及背后点刺放血</p>
+<p>5 后背感冒三穴、神喘穴点刺放血，特效6 老人夜间咳嗽：针后榷穴、首英穴、育英穴配三神穴</p>
+<h3 id="sec-141">（六）感冒引起肠胃不适</h3>
+<p>1 针感冒穴，配四花穴、门金穴</p>
+<h2 id="sec-142">第八章口腔、牙齿疾病</h2>
+<h3 id="sec-143">（一）牙痛</h3>
+<p>1 针三齿穴，立止疼痛</p>
+<p>2 针灵骨穴、大白穴，有奇效。（针刺深度要深，且需先针灵骨穴，再针大白穴）</p>
+<p>3 针三重穴，配门金穴，特效</p>
+<p>4 外踝尖附近，及四花穴一带放血，针侧三里穴，侧下三里穴，特效</p>
+<p>5 针灵骨穴，交刺侧三里穴、侧下三里穴</p>
+<p>6 针四花外穴，有效</p>
+<p>7 外踝尖至足临泣穴点刺放血</p>
+<p>8 侠谿穴、地五会穴点刺放血</p>
+<p>9 上牙痛常可在小腿外侧发现青筋，下牙痛则在足跗发现青筋。应用时，但见小腿外侧或足背外侧有青筋，便可放血而取效，不必拘泥于上下牙分属之部位</p>
+<p>10 口齿神经痛引起牙痛：针外白穴、内白穴</p>
+<p>董景昌胡文智                                                                           4111 上排齿引起牙痛：小腿外侧见青筋放血，配针三齿穴</p>
+<p>13 下排齿引起牙痛：足跗上青筋放血，配针三齿穴、灵骨穴</p>
+<h3 id="sec-144">（二）口舌生疮、口内生瘤</h3>
+<p>1 针外三关穴，效佳</p>
+<p>2 针三重穴，配四花中穴、四花下穴，效果卓著</p>
+<p>3 针上营穴、下营穴，配下泉穴、中泉穴、上泉穴，效果甚佳</p>
+<p>4 四花中穴点刺出血，针四花上穴</p>
+<p>5 口舌生疮（1）神门穴点刺放血</p>
+<h3 id="sec-145">（2）玉液穴点刺放血</h3>
+<p>（3）阴陵泉穴至血海穴直线上青筋点刺放血（三）舌僵硬不适1 金津穴、玉液穴放血</p>
+<h3 id="sec-146">（四）舌下腺发炎</h3>
+<p>1 足跗脚背一带点刺出血</p>
+<p>2 脚背放血</p>
+<h3 id="sec-147">（五）舌下肿</h3>
+<p>1 针侧三里穴，侧下三里穴，有效</p>
+<p>2 可于金津穴、玉液穴点刺出血，效果佳（六）口舌肿1 三重穴、少商穴点刺放血</p>
+<h3 id="sec-148">（七）唇生疮</h3>
+<p>1 阴陵泉穴至血海穴直线上，找青筋点刺放血</p>
+<h3 id="sec-149">（八）唇痛</h3>
+<p>1 上唇穴、下唇穴放血</p>
+<p>董景昌胡文智                                                                           42</p>
+<h3 id="sec-150">（九）白口症</h3>
+<p>1 上唇穴、下唇穴点刺出血</p>
+<h3 id="sec-151">（十）口干</h3>
+<p>1 针后椎穴、首英穴、育英穴</p>
+<p>2 针三神穴</p>
+<p>3 通肾穴浅刺5 分</p>
+<p>4 水通穴浅刺</p>
+<p>5 三神穴斜刺5 分</p>
+<h3 id="sec-152">（十一）口臭、口苦</h3>
+<p>1 针分枝上穴、分枝下穴、上三黄穴、四花穴</p>
+<h3 id="sec-153">（十二）舌强不语、舌强难言</h3>
+<p>1 针地宗穴，特效</p>
+<p>2 针上三黄穴，疗效卓著</p>
+<p>3 针三风穴，配正会穴，有效</p>
+<p>4 针肩中穴，配商丘穴更佳</p>
+<p>5 商丘穴、正会穴</p>
+<p>6 总枢穴放血，针三重穴、木留穴、地宗穴</p>
+<p>7 上唇穴、下唇穴点刺出血，再针地宗穴、灵骨穴、上三黄穴</p>
+<p>8 口颊内侧、舌下青筋点刺出血，再针木枝穴、木全穴、配明黄穴、其黄穴</p>
+<h3 id="sec-154">（十三）舌阇不能言</h3>
+<p>1 十八星穴，及尾骶骨点刺放血</p>
+<p>2 尾骶骨放血</p>
+<h3 id="sec-155">（十四）高烧不能言</h3>
+<p>1 十八星穴及后背心肺区青色、黑色等异处放血</p>
+<p>2 后背心见有黑青异色处放血（此乃小儿高烧之重者；若发烧轻症，可于少商穴、大椎穴放血即可)</p>
+<h3 id="sec-156">（十五）凡打伤、摔伤被点穴不能言语</h3>
+<p>1 背后心肺区第四至六椎间，点刺出血，立解</p>
+<p>董景昌胡文智                                                                           43</p>
+<h3 id="sec-157">（十六）自高处下坠不语</h3>
+<p>1 背后心肺区第四至六椎间，点刺出血（董公景昌曾治一例，放血三次即愈）</p>
+<h3 id="sec-158">（十七）拔牙麻醉</h3>
+<p>1 针重魁穴、大白穴、手解穴</p>
+<h3 id="sec-159">（十八）齿龈炎</h3>
+<p>1 针内白穴、外白穴、三齿穴</p>
+<p>（十九）口腔癌导致口不能张、口内白斑吃刺激物则痛剧1 若口腔癌导致口不能张、口内白斑吃刺激物则痛剧，可在太阳穴、尺泽穴点刺出血后，即能张口，长期点刺出血，可白斑转红，张口如常人（二十）下颚痛（张口不灵）</p>
+<p>1 火硬穴，配下泉穴、中泉穴、上泉穴</p>
+<h3 id="sec-160">（二十一）下颌骨痛（口不能张）</h3>
+<p>1 针火硬穴，配解谿穴，效果更佳</p>
+<p>2 耳背点刺出血</p>
+<h3 id="sec-161">（二十二）颚关节炎</h3>
+<p>1 针灵骨穴、大白穴、腕顺穴，有卓效</p>
+<p>2 针下三皇穴，配通肾穴，效果甚佳</p>
+<p>3 针下泉穴、中泉穴、上泉穴，配腕顺穴，奇效</p>
+<h2 id="sec-162">第九章颈部疾病</h2>
+<h3 id="sec-163">（一）治疗颈项疾病常用穴道</h3>
+<p>1 于天皇穴、肾关穴连线附近点刺放血</p>
+<p>2 委中穴附近点刺放血</p>
+<p>3 人皇穴（针尖向下斜刺）</p>
+<p>董景昌胡文智                                                                           444 十八星穴点刺放血</p>
+<p>5 失枕穴、偏肩穴</p>
+<p>6 三风穴埋针</p>
+<p>7 三肩穴</p>
+<p>8 七虎穴</p>
+<p>9 腕顺一穴、腕顺二穴</p>
+<p>10 八关三穴、八关四穴</p>
+<p>11 中九里穴</p>
+<p>12 手肘窝放血</p>
+<p>13 落枕穴</p>
+<p>14 后下三里穴（在足三里旁开1 寸，下1.5～2 寸，找最酸点），极速效15 列缺穴（十四经）</p>
+<p>16 人皇穴向外斜刺</p>
+<p>17 木黄穴</p>
+<p>18 上九里穴</p>
+<p>19 足小腿下段外侧区：胫骨前为三重穴，胫骨后为七虎穴20 足小腿下段内侧区：人皇穴、地皇穴21 足小腿下段后侧区：正筋穴、正宗穴、正士穴22 足小腿上段外侧区：后下三里穴（经外奇穴，在足三里旁开1 寸，下1.5～2 寸，找最酸点）</p>
+<p>23 足小腿上段后侧区：委中穴附近点刺放血24 足小腿上段内侧区：天皇穴、肾关穴连线附近点刺放血25 大腿外侧区：内九里、中九里穴、上营穴、下营穴26 大腿内侧区：木黄穴（二）项强、脖子酸痛1 在上俞穴、下俞穴，配双奇穴点刺出血，特效</p>
+<p>2 针人皇穴，特效</p>
+<p>3 针中九里穴，有卓效</p>
+<p>4 针三风穴，有卓效</p>
+<p>5 针正筋穴、正宗穴，效果极佳</p>
+<p>6 针失枕穴，有效</p>
+<p>7 针上九里穴，有卓效</p>
+<p>8 先在十八星穴点刺放血，配合针失枕穴、灵骨穴，特效</p>
+<p>9 针三叉一穴、腕骨穴、天皇穴、人皇穴，特效，可马上减缓8 成</p>
+<p>10 针手五金穴穴、手千金穴</p>
+<p>11 针上白穴</p>
+<p>12 针木一穴、木二穴、木三穴、偏肩穴</p>
+<p>13 针肺心穴、三海穴、三风穴</p>
+<p>14 针项紧穴、腕顺穴、七虎穴</p>
+<p>15 针肾关穴、腕顺穴</p>
+<p>16 先病位附近放血，再针州灵穴、州仑穴、后会穴</p>
+<p>17 先膝后太阳区放血，再针正筋穴、正宗穴、正士穴</p>
+<p>18 针正筋穴、正宗穴，立能转侧</p>
+<p>董景昌胡文智                                                                           4519 花骨一穴</p>
+<h3 id="sec-164">（三）落枕</h3>
+<p>1 先病区点刺出血，再扎人皇穴</p>
+<p>2 针失枕穴</p>
+<p>3 先针正筋穴、正宗穴、正士穴，再于膝后太阳区放血</p>
+<p>4 重子穴、重仙穴</p>
+<p>5 正筋穴、正宗穴</p>
+<p>6 木留穴</p>
+<p>7 治疗落枕、颈项扭转不灵：人皇穴、驷马二穴、明黄穴8 特效处方：（1）重子穴，配合承浆穴（一次可愈）</p>
+<p>（2）正筋穴、正宗穴、重子穴，配合承浆穴、后谿穴、束骨穴、悬钟穴（一次可愈）</p>
+<h3 id="sec-165">（四）肩颈痛</h3>
+<p>1 肾关上穴、髀关穴</p>
+<h3 id="sec-166">(五) 颈椎骨刺</h3>
+<p>1 针正脊一穴、正脊二穴、正脊三穴</p>
+<p>2 针肺心穴、水源穴、腕顺穴</p>
+<p>3 先在病位放血，再针正筋穴、正宗穴，配合肺心穴，水源穴</p>
+<h3 id="sec-167">（六）颈项扭伤</h3>
+<p>1 针失枕穴、偏肩穴</p>
+<p>2 针天皇穴，配腕顺二穴，配合导引行气针法，并在病点放血</p>
+<p>3 针对侧七虎穴，再于同侧腕顺二穴(近后谿穴)，并配合群引行气针法</p>
+<p>4 针火菊穴，配水曲穴，可治扭转不灵</p>
+<h3 id="sec-168">（七）项骨正中线痛</h3>
+<p>1 冲霄穴点刺放血</p>
+<p>2 委中穴点刺放血</p>
+<h3 id="sec-169">（八）瘰疬（颈部淋巴结核）</h3>
+<p>1 针三重穴、外三关穴，有效</p>
+<p>2 针六脊穴效佳，加针三神穴，特效</p>
+<p>3 针上瘤穴，配侧三里穴、侧下三里穴，有卓效</p>
+<p>4 针五虎穴效佳，配神肩穴，特效</p>
+<p>董景昌胡文智                                                                           465 三重穴、四花穴用点刺出血，再针灵骨穴、上瘤穴，效佳</p>
+<p>6 针上三黄穴，效果佳</p>
+<p>7 针肩中穴、建中穴，配三重穴</p>
+<p>8 侧头太阳穴、肘窝横纹上、膝后太阳区、小腿外侧区放血</p>
+<p>9 十八星穴及背后心肺区第三至第六胸椎间及其两旁放血，并于不定穴位上点刺出血</p>
+<p>10 针三重穴、六完穴（取患侧穴位），非常有效</p>
+<p>11 三重穴放血，再针承扶穴、秩边穴，效果极佳</p>
+<h3 id="sec-170">（九）颈项部皮肤病</h3>
+<p>1 针肩中穴，配建中穴，特效</p>
+<p>2 针驷马穴，配曲池穴，有卓效</p>
+<p>3 针上三黄穴，配建中穴，效佳</p>
+<p>4 针肩中穴，有效</p>
+<h3 id="sec-171">（十）大颈泡</h3>
+<p>1 先于三重穴放血，再针侧三里穴、侧下三里穴</p>
+<p>2 针足千金穴，足五金穴</p>
+<h3 id="sec-172">（十一）腮腺炎、痄腮、耳下腺炎</h3>
+<p>1 耳背与足背的青筋、红筋点刺放血</p>
+<p>2 针侧三里，侧下三里配三重穴，或可在病位放血</p>
+<p>3 针肾关穴、地皇穴、火硬穴，治疗耳下腺肿，特效4 耳背放血</p>
+<h2 id="sec-173">第十章肩部疾病</h2>
+<h3 id="sec-174">（一）治疗肩关节常用穴道</h3>
+<p>1 肾关穴、人皇穴，特效</p>
+<p>2 八关三穴、八关四穴</p>
+<p>3 三肩穴</p>
+<p>4 三重穴</p>
+<p>5 足千金穴（或于十四经的条口穴透向承山穴）</p>
+<p>6 肩关节周围点刺放血，特效</p>
+<p>7 肩关节周围拔罐，特效</p>
+<p>8 偏肩穴（治疗肩）、失枕穴（治疗后颈）</p>
+<p>9 针刺对侧的侧三里穴、侧下三里穴、四花中穴、四花外穴，深刺有效（3 寸），也可配合对侧的火主穴、阳陵泉穴董景昌胡文智                                                                           4710 使用董氏左右对应针法，针刺对侧手臂11 使用董氏上下对应针法，针刺同侧大腿根部（二）肩关节扭伤1 针偏肩穴，配中白穴，效果卓著</p>
+<p>2 针灵骨穴、大白穴，配下白穴，特效</p>
+<p>3 针下三皇穴，特效</p>
+<p>4 针上营穴、下营穴，特效</p>
+<p>5 针四肢穴，效果佳</p>
+<p>6 针重子穴、重仙穴，配灵骨穴、大白穴、上白穴</p>
+<p>7 通心穴、通灵穴、通天穴、通关穴，取其中二穴，加配四肢穴</p>
+<p>8 金前穴，配天皇穴</p>
+<p>9 针刺对侧的侧三里穴、侧下三里穴、四花中穴、四花外穴，深刺有效（3 寸），也可配合对侧的火主穴、阳陵泉穴10 使用董氏左右对应针法，针刺对侧手臂11 使用董氏上下对应针法，针刺同侧大腿根部（三）肩凝症（含肩痛）</p>
+<p>1 用三棱针点刺出血上俞穴、下俞穴、双奇穴、委中穴、三灵穴、三权穴、三弼穴、正阳一、正阳二、正阳三穴，特效</p>
+<p>2 针人皇穴，配肾关穴，立愈</p>
+<p>3 针中九里穴，效果卓著</p>
+<p>4 针肩中穴，配李白穴、上曲穴，效果佳</p>
+<p>5 针三肩穴，特效</p>
+<p>6 病位放血，针肩灵穴</p>
+<p>7 针刺对侧的侧三里穴、侧下三里穴、四花中穴、四花外穴，深刺有效（3 寸），也可配合对侧的火主穴、阳陵泉穴8 使用董氏左右对应针法，针刺对侧手臂9 使用董氏上下对应针法，针刺同侧大腿根部(四) 五十肩（肩不能举）</p>
+<p>1 针人皇穴，配肾关穴，特效</p>
+<p>2 针三重穴，配足千金穴，效果卓著</p>
+<p>3 针八关三、八关四穴，奇效</p>
+<p>4 针灵骨穴、大白穴配中白穴，效果显著</p>
+<p>5 针四花穴，有效</p>
+<p>6 针肩中穴、建中穴</p>
+<p>7 针三肩穴、偏肩穴、火星上、火星下穴</p>
+<p>8 先在病位放血，并配合针肩灵穴、肾关穴、下泉穴、中泉穴、上泉穴</p>
+<p>9 针刺对侧的侧三里穴、侧下三里穴、四花中穴、四花外穴，深刺有效（3 寸），也可配合对侧的火主穴、董景昌胡文智                                                                           48</p>
+<h3 id="sec-175">阳陵泉穴</h3>
+<p>10 使用董氏左右对应针法，针刺对侧手臂11 使用董氏上下对应针法，针刺同侧大腿根部（五）肩臂痛1 针人士穴</p>
+<p>2 针上士穴（须与下臂成四十五度角）</p>
+<p>3 针肩中穴、建中穴，配上曲、下曲穴</p>
+<p>4 针三肩穴、三风穴</p>
+<p>5 针木一穴、木二穴、木三穴、偏肩穴</p>
+<p>6 针八关穴</p>
+<p>7 先针三重穴、四花外穴，配合在病位及肘横纹瘀血青筋放血</p>
+<p>8 针灵骨穴、重子穴、偏肩穴，特效</p>
+<p>9 针水通穴，配玉火穴，效果卓著</p>
+<p>10 针通背穴通胃穴，配中九里穴，效果显著</p>
+<p>11 针刺对侧的侧三里穴、侧下三里穴、四花中穴、四花外穴，深刺有效（3 寸），也可配合对侧的火主穴、阳陵泉穴12 使用董氏左右对应针法，针刺对侧手臂13 使用董氏上下对应针法，针刺同侧大腿根部（六）肩痛1 针偏肩穴，有奇效</p>
+<p>2 针三肩穴，配失枕穴，效果显著</p>
+<p>3 针三风穴，效果堪佳</p>
+<p>4 在六肩穴点刺出血，特效</p>
+<p>5 在三灵穴、三弼穴、上俞穴、下俞穴，点刺出血，特效</p>
+<p>6 在三灵穴、三弼穴、上俞穴、下俞穴点刺出血，针中九里穴，配天皇穴</p>
+<p>7 先在病位放血，配合针臂关穴、肩灵穴</p>
+<p>8 针足千金穴、足五金穴</p>
+<p>9 肩后侧痛：先在病位放血，配合针七里穴配中九里穴，或针六完穴及对侧肾关穴</p>
+<p>10 肩胛岗以上痛：针天宗穴、地宗穴、人宗穴</p>
+<p>11 肩骨痛：七虎穴配肩灵穴。如病情较重时病灶以三棱针放血</p>
+<p>12 后肩痛、肩胛骨痛、背痛：承山穴、委中穴见青筋处，点刺放血</p>
+<p>13 针刺对侧的侧三里穴、侧下三里穴、四花中穴、四花外穴，深刺有效（3 寸），也可配合对侧的火主穴、阳陵泉穴14 使用董氏左右对应针法，针刺对侧手臂15 使用董氏上下对应针法，针刺同侧大腿根部（七）肩颈痛1 肾关上穴、髀关穴</p>
+<p>董景昌胡文智                                                                           49</p>
+<h3 id="sec-176">（八）肩胛骨痛</h3>
+<p>1 承山穴、委中穴见青筋处，点刺放血</p>
+<h3 id="sec-177">（九）锁骨附近痛</h3>
+<p>1 针木留穴、腑肠穴、三重穴</p>
+<h3 id="sec-178">(十) 膏肓痛</h3>
+<p>1 针正筋穴、正宗穴、正士穴，配合重子穴、重仙穴</p>
+<p>2 先在病位局部放血，配合针重子穴、重仙穴、腕顺穴</p>
+<p>3 先针肾关穴、通背穴，配合重子穴、重仙穴</p>
+<h3 id="sec-179">（十一）肩背痛</h3>
+<p>1 针重子穴、重仙穴，特效</p>
+<p>2 针通肾穴、通胃穴、通背穴，特效</p>
+<p>3 承山穴、委中穴见青筋处，点刺放血</p>
+<h2 id="sec-180">第十一章上肢疾病</h2>
+<h3 id="sec-181">（一）上肢疾病总治</h3>
+<p>1 可于肘弯点刺出血，再对症治疗</p>
+<h3 id="sec-182">（二）手指麻痺</h3>
+<p>1 针对侧之手五金穴、手千金穴有卓效，临床使用特效</p>
+<p>2 针地皇穴、人皇穴，有效</p>
+<p>3 针上三黄穴，效果显著</p>
+<p>4 五岭穴点刺出血特效，再针五虎穴</p>
+<p>5 针八关穴，特效</p>
+<p>6 针中白穴、腕顺穴、灵骨穴、大白穴，特效</p>
+<p>7 针地宗穴有奇效，临床使用特效</p>
+<p>8 针火腑海穴、上营穴、下营穴、七里穴、通关穴，有卓效</p>
+<p>9 开针火圣穴、肺灵穴，极有效</p>
+<p>10 委中穴、上俞、下俞穴、正阳一、正阳二、正阳三穴点刺出血，特效</p>
+<p>11 三重穴、四花穴点刺出血，特效</p>
+<p>12 针三叉一穴、三叉二穴、三叉三穴立解麻痺</p>
+<p>董景昌胡文智                                                                           5013 若中指酸麻：针心灵穴、门金穴、四肢穴</p>
+<p>14 针肾关穴，特效（双手取穴）</p>
+<p>15 针肾关穴，复溜穴，特效</p>
+<p>16 后心穴点刺放血</p>
+<p>17 双凤穴点刺放血</p>
+<h3 id="sec-183">（三）高血压导致手脚麻痺</h3>
+<p>1 五岭穴点刺放血</p>
+<h3 id="sec-184">（四）五指不能伸屈</h3>
+<p>1 针上三黄穴，特效</p>
+<p>2 在五岭穴用三棱针点刺出血，特效</p>
+<p>3 针肺灵穴、地宗穴，特效</p>
+<p>4 针足五金穴、足千金穴，效果甚佳</p>
+<p>5 针重子穴、重仙穴</p>
+<p>6 背后心肺区第四至第六椎间用三棱针出血，再针五虎穴</p>
+<p>7 若无名指不能伸曲：针四肢穴、木斗穴、木留穴</p>
+<p>8 若食指不能弯曲：花骨一穴、花骨二穴</p>
+<p>9 若中指不能伸曲：针花骨二穴、门金穴、四肢穴</p>
+<p>10 针五虎一穴，特效</p>
+<p>11 后心第四～六椎放血</p>
+<h3 id="sec-185">（五）手指疼痛</h3>
+<p>1 针五虎一穴，特效。（五虎穴位在大指掌面桡侧，共有五穴，取穴时使大拇指弯曲，可见两斜横纹，在横纹端尽头连线于赤白肉际处，中点为五虎三穴，近端为一二穴，远端为四五穴，五虎一穴治疗手指疼痛、手掌痛，五虎三穴治疗脚趾疼痛，五虎四穴治疗脚背痛、五虎五穴治疗脚跟痛）</p>
+<p>2 治疗双手十指疼痛: 针肾关穴，特效（双手取穴）</p>
+<p>3 手指关节扭伤发炎肿大: 足跗外侧放血</p>
+<h3 id="sec-186">(六) 鞬鞘炎</h3>
+<p>1 鞬鞘炎五虎一穴，特效。（五虎穴位在大指掌面桡侧，共有五穴，取穴时使大拇指弯曲，可见两斜横纹，在横纹端尽头连线于赤白肉际处，中点为五虎三穴，近端为一二穴，远端为四五穴，五虎一穴治疗手指疼痛、手掌痛，五虎三穴治疗脚趾疼痛，五虎四穴治疗脚背痛、五虎五穴治疗脚跟痛）</p>
+<p>2 手指关节扭伤发炎肿大：足跗外侧放血</p>
+<p>3 腱鞘囊肿：囊肿部位点刺放液</p>
+<p>董景昌胡文智                                                                           51</p>
+<h3 id="sec-187">（七）指关节痛、指关节炎</h3>
+<p>1 针心灵一、心灵二穴，特效</p>
+<p>2 手五金穴、手千金穴，有效</p>
+<p>3 针对侧骨关穴、木关穴，针尖需朝向患指，效果卓著</p>
+<p>4 针上三黄穴，配人皇穴，奇效</p>
+<p>5 先于病位放血，再针五虎穴、四肢穴</p>
+<p>6 针五虎一穴，特效</p>
+<p>7 针人士穴</p>
+<p>8 足跗外侧放血</p>
+<h3 id="sec-188">（八）手指手背红肿</h3>
+<p>1 针灵骨穴、大白穴、三叉一穴、三叉二穴、三叉三穴</p>
+<p>2 针五虎一穴，特效</p>
+<p>3 足跗外侧放血</p>
+<p>4 四花中穴、四花副穴点刺放血</p>
+<h3 id="sec-189">（九）手痛不能握物</h3>
+<p>1 在侧下三里穴及侧三里穴，用三棱针点刺出血，特效</p>
+<p>2 针对侧手五金穴、手千金穴，特效</p>
+<p>3 针五虎穴有效，配灵骨穴，效果极佳</p>
+<p>4 针五虎一穴，特效</p>
+<p>5 针对侧侧三里穴，侧下三里穴</p>
+<p>6 重子穴、重仙穴</p>
+<p>7 肾关穴</p>
+<h3 id="sec-190">（十）食指痛</h3>
+<p>1 针四花中穴，特效</p>
+<p>2 五虎一穴，特效</p>
+<h3 id="sec-191">（十一）中指、中趾麻</h3>
+<p>1 针通关穴、通山穴</p>
+<h3 id="sec-192">（十二）手掌痛</h3>
+<p>1 针五虎一穴，特效。（五虎穴位在大指掌面桡侧，共有五穴，取穴时使大拇指弯曲，可见两斜横纹，在横纹端尽头连线于赤白肉际处，中点为五虎三穴，近端为一二穴，远端为四五穴，五虎一穴治疗手指疼痛、手掌痛，五虎三穴治疗脚趾疼痛，五虎四穴治疗脚背痛、五虎五穴治疗脚跟痛）</p>
+<p>董景昌胡文智                                                                           52</p>
+<h3 id="sec-193">（十三）掌背红肿</h3>
+<p>1 四花中穴、四花副穴点刺放血</p>
+<h3 id="sec-194">（十四）腕关节痛、腕关节炎</h3>
+<p>1 针三重穴，配人皇穴，特效</p>
+<p>2 针侧三里穴、侧下三里穴、明黄穴，效果卓著</p>
+<p>3 针刺对侧三重穴，有特效，可以当场缓解</p>
+<p>4 针刺对侧腕关节，有特效，可以当场缓解</p>
+<p>5 先于病位放血，再针对侧肾关穴</p>
+<p>6 针对侧四肢穴贴骨斜刺向上，配人皇穴</p>
+<p>7 针侧三里穴，侧下三里穴，特效</p>
+<p>8 肩胛上部或足跗处放血</p>
+<p>9 足跗外侧放血</p>
+<p>10 四花中穴、四花副穴点刺放血</p>
+<p>11 足临泣穴、侠溪穴、地五会穴点刺放血12 水俞穴点刺放血（十五）手酸痛1 针地皇穴、四肢穴，效果甚佳</p>
+<p>2 针心灵一穴、心灵二穴、心灵三穴，配肺灵穴，特效</p>
+<p>3 针地宗穴，有卓效</p>
+<p>4 针侧三重穴、侧下三里穴，有效</p>
+<p>5 针八关穴，有奇效</p>
+<p>6 针侧三里穴，侧下三里穴</p>
+<p>7 双凤穴点刺放血</p>
+<p>8 四花外穴点刺放血</p>
+<p>9 水愈穴点刺放血</p>
+<h3 id="sec-195">（十六）手抽筋</h3>
+<p>1 针手解一穴、手解二穴，特效</p>
+<p>2 针手五金穴、手千金穴，特效</p>
+<p>3 针健侧肩中穴、建中穴、地宗穴，特效</p>
+<p>4 针三叉三穴，立愈</p>
+<p>5 针对侧火山穴</p>
+<h3 id="sec-196">（十七）两手拘挛</h3>
+<p>1 泻曲陵穴、针肾关穴</p>
+<p>董景昌胡文智                                                                           53</p>
+<h3 id="sec-197">（十八）肘关节痛</h3>
+<p>1 针曲陵穴、建力穴、中力穴</p>
+<p>2 针对侧四肢穴、配外三关上穴</p>
+<p>3 针上营穴、下营穴，特效</p>
+<p>4 针上九里穴，特效</p>
+<p>5 针灵骨穴，有效（针刺深度要深）</p>
+<p>6 针灵骨穴，特效</p>
+<p>7 中九里穴，有效</p>
+<p>8 四花中穴特效</p>
+<h3 id="sec-198">（十九）上臂痛</h3>
+<p>1 上臂内侧痛：针上三黄穴</p>
+<p>2 上臂后侧痛：针通心穴、通关穴、通天穴；</p>
+<p>3 上臂外侧痛：针下泉穴、中泉穴、上泉穴，上九里穴、中九里穴、下九里穴</p>
+<p>4 上臂痛；（！）在四花上穴、四花中穴、四花外穴点刺出血，立即痊愈</p>
+<p>（ 2）针肩中穴，配地宗穴，效果神速</p>
+<h3 id="sec-199">（3）针上营、下营穴，特效</h3>
+<h3 id="sec-200">（4）针后椎穴、首英穴、育英穴</h3>
+<h3 id="sec-201">（5）针对侧侧三里穴，六完穴，有效</h3>
+<h3 id="sec-202">（6）再在对侧上曲穴，用三棱针放血</h3>
+<p>5 左臂痛:在膝眼下针即愈，四花中穴放血，有效</p>
+<p>6 手痛、手足血管硬化、手麻(1)双凤穴点刺放血(2)四花外穴点刺放血(3)水俞穴点刺放血</p>
+<p>7 前臂痛:双河穴点刺放血、四花外穴点刺放血、水俞穴点刺放血</p>
+<h3 id="sec-203">（二十）手下臂痛</h3>
+<p>1 针火串穴、火陵穴、火山穴</p>
+<p>2 内侧痛：针正筋穴、正宗穴、搏求穴，3 外侧痛：针四花上、四花中、四花下穴，4 后侧痛：针下三皇穴</p>
+<p>5 手痛、手足血管硬化、手麻：（1）双凤穴点刺放血（2）四花外穴点刺放血（3）水俞穴点刺放血</p>
+<p>6 前臂痛：双河穴点刺放血、四花外穴点刺放血、水俞穴点刺放血</p>
+<h3 id="sec-204">（二十一）手麻</h3>
+<p>1 先于火主穴、火妙穴、火巢穴、火重穴、火花穴、火蜜穴放血，皆位于后背部肩胛手足区，再针四肢穴、花骨穴</p>
+<p>董景昌胡文智                                                                           542 先于病位点刺出血，再针三叉一穴、三叉二穴、三叉三穴</p>
+<p>3 手痛、手足血管硬化、手麻(1) 双凤穴点刺放血(2) 四花外穴点刺放血(3) 水俞穴点刺放血</p>
+<p>4 颈椎骨质增生压迫神经导致手麻(1) 针(对侧)地宗穴、手五金穴、手千金穴，配合(同侧)正脊一穴、正脊二穴，特效(2) 针(对侧)地宗穴＋手五金穴＋手千金穴＋八关三穴、八关四穴，特效( 二十二) 手臂不能举1 针肾关穴，特效（对侧）</p>
+<p>2 针四花中穴，特效（同侧）</p>
+<p>3 针足千金穴，足五金穴，效果佳</p>
+<p>4 花骨二穴</p>
+<h3 id="sec-205">（二十三）肩关节扭伤</h3>
+<p>1 针偏肩穴，配中白穴，效果卓著</p>
+<p>2 针灵骨穴、大白穴，配下白穴，特效</p>
+<p>3 针下三皇穴，特效</p>
+<p>4 针上营穴、下营穴，特效</p>
+<p>5 针四肢穴，效果佳</p>
+<p>6 针肾关穴，特效（对侧）</p>
+<p>7 针四花中穴，特效（同侧）</p>
+<p>8 针足千金穴，足五金穴，效果佳</p>
+<p>9 花骨二穴</p>
+<p>10 四花外穴点刺放血</p>
+<h3 id="sec-206">（二十四）肩凝症、肩痛</h3>
+<p>1 用三棱针点刺出血上俞穴、下俞穴、双奇穴、委中穴、三灵穴、三权穴、三弼穴、正阳一、正阳二、正阳三穴，特效</p>
+<p>2 针人皇穴，配肾关穴，立愈</p>
+<p>3 针中九里穴，效果卓著</p>
+<p>4 针肩中穴，配李白穴、上曲穴，效果佳</p>
+<p>5 针三肩穴，特效</p>
+<p>6 针肾关穴，特效（对侧）</p>
+<p>7 针四花中穴，特效（同侧）</p>
+<p>8 针足千金穴，足五金穴，效果佳</p>
+<p>9 花骨二穴</p>
+<p>10 四花外穴点刺放血</p>
+<p>董景昌胡文智                                                                           55</p>
+<h3 id="sec-207">（二十五）五十肩（肩不能举）</h3>
+<p>1 针人皇穴，配肾关穴，特效</p>
+<p>2 针三重穴，配足千金穴，效果卓著</p>
+<p>3 针八关三、八关四穴，奇效</p>
+<p>4 针灵骨穴、大白穴配中白穴，效果显著5 治疗脚麻抽筋、坐骨神经痛、五十肩：针八关穴6 特效处方：针肾关穴（对侧）、尺泽穴附近点刺放血、足五金穴（对侧）</p>
+<p>7 针肩中穴，有效</p>
+<p>8 针法同手臂不能举</p>
+<p>9 针肾关穴，特效（对侧）</p>
+<p>10 针四花中穴，特效（同侧）</p>
+<p>11 针足千金穴，足五金穴，效果佳</p>
+<p>12 花骨二穴</p>
+<p>13 肩痛：四花外穴点刺放血</p>
+<h3 id="sec-208">（二十六）肩峰痛（红肿痛）</h3>
+<p>1 通肾穴、通胃穴、通背穴</p>
+<p>2 九里穴、侧下三里穴</p>
+<h3 id="sec-209">（二十七）肩背痛</h3>
+<p>1 针重子穴、重仙穴，特效</p>
+<p>2 针通肾穴、通胃穴、通背穴，特效</p>
+<h3 id="sec-210">（二十八）肩臂痛</h3>
+<p>1 双河穴点刺放血</p>
+<p>2 四花外穴点刺放血</p>
+<h3 id="sec-211">（二十九）四肢骨肿</h3>
+<p>1 腕顺一穴、腕顺二穴、复原穴</p>
+<p>2 挫伤引起的剧痛、痛入骨髓：患处对侧的五虎穴（三十）全身骨肿1 五虎穴、灵骨穴、大白穴、土水穴</p>
+<p>2 患处对侧的五虎穴</p>
+<p>董景昌胡文智                                                                           56</p>
+<h3 id="sec-212">（三十一）骨节酸痛</h3>
+<p>1 金营上穴、金营下穴，配灵骨穴、复原穴、骨关穴、木关穴</p>
+<p>2 挫伤引起的剧痛、痛入骨髓：患处对侧的五虎穴（三十二）网球肘、肱外上髁炎1 二间穴、三间穴、手三里穴，特效（三十三）腕隧道症候群、腕管综合症1 针阳陵泉穴、足三里穴、董氏上肢穴、四肢穴、肾关穴，配合对侧的解谿穴，特效</p>
+<h2 id="sec-213">第十二章下肢疾病</h2>
+<h3 id="sec-214">（一）下肢疾病总治</h3>
+<p>1 皆可先于委中点刺放血，再对症治疗</p>
+<h3 id="sec-215">（二）治疗膝盖常用穴道</h3>
+<p>1 肩中穴、建中穴</p>
+<p>2 膝五针（内犊鼻穴、外犊鼻穴、鹤顶穴透通山穴、阴陵泉穴或足三里穴、阳陵泉穴），特效3 左右肩中穴，特效4 对侧曲池穴、内曲池穴，特效5 背部五金穴点刺放血，特效6 阳陵泉，特效7 土水穴8 内关穴9 膝灵穴（针刺半分）</p>
+<p>10 两膝眼</p>
+<h3 id="sec-216">（三）治疗坐骨神经常用穴道</h3>
+<p>1 腕顺穴、三叉三穴、中白穴、外白穴、三河穴等区域2 明黄穴、其黄穴、天黄穴道（上三黄穴）</p>
+<p>3 灵骨穴、大白穴</p>
+<p>4 大腿后侧（委中上下左右区段，整条后侧）青筋点刺放血5 耳针，由臀穴扎向坐骨神经穴6 八关三穴、八关四穴董景昌胡文智                                                                           577 上曲穴、下曲穴、肩中穴</p>
+<p>8 正筋穴、正宗穴、正士穴</p>
+<p>9 掌诊坐骨神经区域</p>
+<p>10 臂诊坐骨神经区域、腰椎区域</p>
+<p>11 针玉火穴、中白穴，配合腕顺穴</p>
+<p>12 三河穴</p>
+<p>13 木魁穴、木科穴</p>
+<p>14 掌三针</p>
+<p>15 骨关穴、木关穴</p>
+<p>16 人士穴</p>
+<h3 id="sec-217">（四）治疗脚踝常用穴道</h3>
+<p>1 云白穴、李白穴</p>
+<p>2 五虎穴</p>
+<p>3 土水五穴（小节穴）（土水五穴有外踝点、足背点、内踝点之分）</p>
+<p>4 背部五岭穴点刺放血</p>
+<p>5 背部五金穴点刺放血</p>
+<p>6 手腕尺骨突</p>
+<p>7 董氏对应针法，取对侧手腕对应点</p>
+<h3 id="sec-218">（五）治疗小腿常用穴道</h3>
+<p>1 手解穴（治疗抽筋立解）</p>
+<p>2 八关三穴、八关四穴</p>
+<p>3 木华穴、胆穴</p>
+<p>4 三叉三穴、中白穴</p>
+<p>5 手指中指背部区域（木华穴、胆穴、八关三穴、八关四穴）</p>
+<p>6 水沟穴（治疗抽筋立解）</p>
+<p>7 董氏对应针法，取对侧下臂对应点</p>
+<p>8 三灵一穴、三灵二穴、三灵三穴、腰灵穴、火圣穴9 阳陵泉穴、承山穴、委中穴、条口穴透承山穴（六）治疗大腿常用穴道1 天宗穴、地宗穴、人宗穴2 对侧上九里穴、中九里穴、下九里穴（七）膝盖痛1 针肩中穴，配通关穴，特效</p>
+<p>2 在背上五金穴点刺出血，奇效</p>
+<p>3 针中间穴、下间穴，有效</p>
+<p>董景昌胡文智                                                                           584 针心膝穴，配膝灵穴，效果卓著</p>
+<p>5 针神肩穴，配建中穴，效果神速</p>
+<p>6 针两犊鼻穴，配肩中穴，特效</p>
+<p>7 针火膝穴，有效</p>
+<p>8 在后背上五金穴点刺出血，针土水穴</p>
+<p>9 膝扭伤：针火膝穴</p>
+<p>10 膝盖肿痛：在病位及火硬穴若出现青筋则点刺放血，配合针肩中穴、建中穴</p>
+<p>11 针肩中穴，有特效</p>
+<p>12 中间穴，有效</p>
+<p>13 胆穴</p>
+<p>14 心门穴</p>
+<p>15 三金穴点刺放血</p>
+<p>16 膝五针（内犊鼻穴、外犊鼻穴、鹤顶穴透通山穴、阴陵泉穴或足三里穴、阳陵泉穴），特效17 左右肩中穴，特效18 对侧曲池穴、内曲池穴，特效19 背部五金穴点刺放血，特效20 阳陵泉，特效21 久年膝痛：三金穴点刺出血，对久年膝痛，尤有特效</p>
+<p>22 膝盖风湿痛、疼痛剧烈：</p>
+<p>先在双背三金穴点刺出血，即可当场疼痛减轻大半，再配合双内关刺针，令其活动腿部，可一次而愈23 治久年风湿疼痛：使用毫针治疗容易再复发，但若毫针配合点刺放血，则较不易复发</p>
+<h3 id="sec-219">（八）膝关节炎、风湿性关节炎</h3>
+<p>1 针肩中穴、建中穴</p>
+<p>2 针膝灵穴</p>
+<p>3 背后脊椎第五至第九椎及其旁开二寸左右放血，或肩背手足区放血，再配合针土水穴</p>
+<p>4 针肩中穴，有特效</p>
+<p>5 中间穴，有效</p>
+<p>6 胆穴</p>
+<p>7 心门穴</p>
+<p>8 三金穴点刺放血</p>
+<p>9 背后第五～九椎旁开二寸左右放血</p>
+<p>膝五针（内犊鼻穴、外犊鼻穴、鹤顶穴透通山穴、阴陵泉穴或足三里穴、阳陵泉穴），特效10 左右肩中穴，特效11 对侧曲池穴、内曲池穴，特效12 背部五金穴点刺放血，特效13 阳陵泉，特效14 久年膝痛：三金穴点刺出血，对久年膝痛，尤有特效</p>
+<p>15 膝盖风湿痛、疼痛剧烈：</p>
+<p>先在双背三金穴点刺出血，即可当场疼痛减轻大半，再配合双内关刺针，令其活动腿部，可一次而愈16 治久年风湿疼痛：使用毫针治疗容易再复发，但若毫针配合点刺放血，则较不易复发</p>
+<p>董景昌胡文智                                                                           59</p>
+<h3 id="sec-220">（九）退化性关节炎</h3>
+<p>1 先在病位点刺放血，配合针上三黄穴、中白穴</p>
+<p>2 左右肩中穴，特效</p>
+<p>3 对侧曲池穴、内曲池穴，特效</p>
+<p>4 背部五金穴点刺放血，特效</p>
+<p>5 阳陵泉，特效</p>
+<p>6 久年膝痛：三金穴点刺出血，对久年膝痛，尤有特效</p>
+<p>7 膝盖风湿痛、疼痛剧烈：</p>
+<p>先在双背三金穴点刺出血，即可当场疼痛减轻大半，再配合双内关刺针，令其活动腿部，可一次而愈8 治久年风湿疼痛：使用毫针治疗容易再复发，但若毫针配合点刺放血，则较不易复发</p>
+<h3 id="sec-221">（十）尿酸关节炎</h3>
+<p>1 先在病位点刺放血，配合针上三黄穴、下三皇穴</p>
+<p>2 针中九里穴，配通关穴、通山穴、驷马穴</p>
+<p>3 肩中穴、建中穴，配通肾穴、肾关穴</p>
+<p>4 骨关穴、木关穴、复原穴，配灵骨穴、大白穴</p>
+<p>5 背后第五～九椎旁开二寸左右放血</p>
+<h3 id="sec-222">（十一）关节炎</h3>
+<p>1 三金穴点刺放血</p>
+<p>2 背后第五～九椎旁开二寸左右放血</p>
+<p>膝五针（内犊鼻穴、外犊鼻穴、鹤顶穴透通山穴、阴陵泉穴或足三里穴、阳陵泉穴），特效3 左右肩中穴，特效4 对侧曲池穴、内曲池穴，特效5 背部五金穴点刺放血，特效6 阳陵泉，特效7 久年膝痛：三金穴点刺出血，对久年膝痛，尤有特效</p>
+<p>8 膝盖风湿痛、疼痛剧烈：</p>
+<p>先在双背三金穴点刺出血，即可当场疼痛减轻大半，再配合双内关刺针，令其活动腿部，可一次而愈9 治久年风湿疼痛：使用毫针治疗容易再复发，但若毫针配合点刺放血，则较不易复发</p>
+<h3 id="sec-223">（十二）膝内侧发炎</h3>
+<p>1 足跗内侧及膝内侧发炎、脚上长疔疮：后背第五、六椎旁开三寸放血</p>
+<h3 id="sec-224">（十三）膝盖冷痛：</h3>
+<p>1 针单侧通天穴，通山穴</p>
+<p>2 肩中穴</p>
+<p>董景昌胡文智                                                                           603 三金穴点刺放血</p>
+<h3 id="sec-225">（十四）腿冷痛</h3>
+<p>1 五岭穴点刺出血，效果甚佳</p>
+<p>2 针上三黄穴，配通关穴、通肾穴，有奇效</p>
+<p>3 双凤穴点刺出血</p>
+<p>4 针通天穴，通胃穴</p>
+<h3 id="sec-226">（十五）膝腘窝筋紧伸屈困难，疼痛难行</h3>
+<p>1 八关三穴、八关四穴</p>
+<h3 id="sec-227">（十六）脚麻</h3>
+<p>1 针李白穴、云白穴，特效</p>
+<p>2 针神肩穴，配肩中穴，效果甚佳</p>
+<p>3 针八关穴，特效</p>
+<p>4 先于双凤穴放血，再针手五金穴、手千金穴</p>
+<p>5 于州天穴、州仑穴、州圆穴及病位放血</p>
+<p>6 针驷马穴，再针对侧肩中穴</p>
+<p>7 脚麻、脚痛：双凤穴点刺放血</p>
+<p>8 脚麻、脚痛：隐白穴点刺放血</p>
+<p>9 四肢麻痛：十二井穴点刺放血</p>
+<h3 id="sec-228">（十七）高血压导致手脚麻痺</h3>
+<p>1 五岭穴点刺放血</p>
+<h3 id="sec-229">（十八）脚痛</h3>
+<p>1 针手五金、手千金穴</p>
+<p>2 针人宗穴、李白穴、云白穴</p>
+<p>3 针三河穴、胆穴、水清穴</p>
+<p>4 木关穴、正水穴、土水穴</p>
+<p>5 背心穴，及双凤穴点刺出血</p>
+<p>6 两腿酸痛：金林穴、金枝穴点刺放血</p>
+<p>7 脚麻、脚痛：双凤穴点刺放血</p>
+<p>8 脚麻、脚痛：隐白穴点刺放血</p>
+<p>9 四肢麻痛：十二井穴点刺放血</p>
+<p>董景昌胡文智                                                                           61</p>
+<h3 id="sec-230">（十九）两腿酸</h3>
+<p>1 在肩峰穴（或称背面穴，近于肩髃穴）点刺出血即愈</p>
+<p>2 水通穴、水金穴</p>
+<p>3 对侧之七里穴、九里穴</p>
+<p>4 金林穴、金枝穴点刺放血</p>
+<h3 id="sec-231">（二十）大腿痛</h3>
+<p>1 在五岭穴点刺出血，立愈</p>
+<p>2 针对侧上九里穴、中九里穴、下九里穴，特效</p>
+<p>3 针天宗穴、地宗穴、人宗穴，特效</p>
+<p>4 针中白穴、下白穴，配灵骨穴，特效</p>
+<p>5 针三叉三穴，特效</p>
+<p>6 金林穴点刺出血，特效</p>
+<p>7 七里穴、九里穴</p>
+<p>8 大腿内侧痛：针天宗穴、地宗穴、人宗穴，或针心门穴、肝门穴、肠门穴，9 大腿外侧痛：针正脊一穴、正脊二穴、正脊三穴，或针肩中穴、建中穴</p>
+<h3 id="sec-232">（二十一）小腿胀痛、酸痛</h3>
+<p>1 金精穴、金枝穴放血，再针指肺穴、中白穴</p>
+<p>2 针木华穴，特效</p>
+<p>3 针心膝穴，特效</p>
+<p>4 针三叉穴，效果卓著</p>
+<p>5 局部点刺出血、再针正筋穴，效果显著</p>
+<p>6 针胆穴，有卓效</p>
+<p>7 针对侧内关穴，特效</p>
+<p>8 针次白穴，特效</p>
+<p>9 针肩中穴，效佳</p>
+<p>10 针对侧心灵一穴、心灵二穴、心灵三穴、腰灵二穴、火圣穴，特效11 因为脚踝痛而引起小腿痛、腓肠肌疼痛：针踝灵穴（小节穴）、土水穴</p>
+<p>12 小腿胀痛：精枝穴点刺放血尤佳</p>
+<p>13 小腿发胀：针手五金穴、手千金穴</p>
+<p>14 小腿肚痛：（1）针天宗穴、地宗穴、人宗穴</p>
+<h3 id="sec-233">（2）针肩中穴、云白穴</h3>
+<h3 id="sec-234">（3）针心灵穴、腰灵穴、火圣穴</h3>
+<p>15 小腿前侧痛：针火串穴、火陵穴、火山穴</p>
+<h3 id="sec-235">（二十二）脚抽筯</h3>
+<p>1 针中白穴，特效</p>
+<p>2 针八关三、八关四穴，特效</p>
+<p>董景昌胡文智                                                                           623 针三叉一穴、三叉二穴、三叉三穴，特效</p>
+<p>4 针正筋穴、正宗穴，效佳</p>
+<p>5 针手解穴、解穴，立愈</p>
+<p>6 针三灵穴，特效</p>
+<p>7 习惯性抽筋：先在三灵穴放血，再配合中白穴、三叉穴、胆穴</p>
+<p>8 针正筋穴</p>
+<p>9 针次白穴</p>
+<h3 id="sec-236">（二十三）霍乱抽筋</h3>
+<p>1 先于四花中穴、四花外穴点刺出血，再针搏球穴</p>
+<h3 id="sec-237">（二十四）腿痛不能履地</h3>
+<p>1 针四花外穴，配侧下三里穴，特效</p>
+<p>2 针中白穴，立愈</p>
+<p>3 针对侧九里穴，下针即愈</p>
+<h3 id="sec-238">（二十五）下腿风湿痛</h3>
+<p>1 针对侧九里穴</p>
+<h3 id="sec-239">（二十六）腹股沟痛(鼠蹊痛)</h3>
+<p>1 针对侧心门穴，配上曲穴、下曲穴</p>
+<h3 id="sec-240">（二十七）股痛</h3>
+<p>1 先在膝后腘部放血，再配合神肩穴、肩中穴、建中穴</p>
+<h3 id="sec-241">（二十八）腿部游走性风湿痛</h3>
+<p>1 四花上穴、四花中穴、四花副穴三穴先放血，再针上三黄穴、中九里穴</p>
+<h3 id="sec-242">（二十九）下肢浮肿</h3>
+<p>1 先在四花下穴放血，再配通肾穴、通胃穴、下三皇穴</p>
+<p>2 马金水穴，配下三皇穴、六完穴</p>
+<p>3 四肢浮肿：针下三皇穴、通天穴</p>
+<p>董景昌胡文智                                                                           63</p>
+<h3 id="sec-243">（三十）足酸难行</h3>
+<p>1 针次白穴，或委中穴青筋上放血</p>
+<h3 id="sec-244">（三十一）腿软无力兼心悸</h3>
+<p>1 针肩中穴，通天穴，特效</p>
+<p>2 针木枝穴，效佳</p>
+<h3 id="sec-245">（三十二）痿症</h3>
+<p>1 针正会穴、建中穴，配合头皮针顶旁足一带</p>
+<p>2 针八关穴，特效</p>
+<p>3 针肩中穴，配李白穴、上曲穴，效果卓著</p>
+<h3 id="sec-246">(三十三) 腿无力抬起</h3>
+<p>1 针八关三、八关四穴</p>
+<p>2 针上九里、中九里、下九里穴</p>
+<p>3 针肩中穴、建中穴，配上曲穴、下曲穴，或云白穴、李白穴</p>
+<h3 id="sec-247">（三十四）小儿麻痺</h3>
+<p>1 针肩中穴，配李白穴、上曲穴，特效</p>
+<p>2 神肩穴，配云白穴、下曲穴、建中穴，有效</p>
+<p>3 针天宗穴、地宗穴、人宗穴</p>
+<p>4 针肩中穴、云白穴、上曲穴，特效</p>
+<h3 id="sec-248">（三十五）背连下腿痛</h3>
+<p>1 针马快水穴，有卓效</p>
+<h3 id="sec-249">（三十六） 坐骨神经痛</h3>
+<p>1 针少白穴、中白穴，效果卓著</p>
+<p>2 针上曲穴、下曲穴，特效</p>
+<p>3 针腕顺穴、三叉三穴、三河穴、中白穴、下白穴，特效4 针上三黄穴、足肝经穴</p>
+<p>5 针三河穴，效果甚佳</p>
+<p>6 针正筋穴、正宗穴配火枝穴，效果甚佳</p>
+<p>7 针上三黄穴、木魁穴、木黄穴，特效</p>
+<p>董景昌胡文智                                                                           648 针安脊一～安脊六穴任取三穴，效佳</p>
+<p>9 针木科一～木科三穴，效佳</p>
+<p>10 针上曲穴、下曲穴，效果甚佳</p>
+<p>11 针三叉二、三叉三穴，神效</p>
+<p>12 针下白穴、中白穴</p>
+<p>13 针花骨三、花骨四穴、三叉二、三叉三穴</p>
+<p>14 针二角明穴、胆穴、三河穴、三海穴</p>
+<p>15 针火主穴、水曲穴、灵骨穴、下白穴</p>
+<p>16 先在双河穴、四花外穴放血，再针水腰穴、土水穴、中白穴、复原穴</p>
+<p>17 先在病位直接放血，及膝后太阳区放血，配合针安脊穴任取三穴配二角明透穴，腕顺一穴、三河穴</p>
+<p>18 针上曲穴、下曲穴，特效</p>
+<p>19 针灵骨穴，大白穴，特效</p>
+<p>20 针鼻翼穴，特效</p>
+<p>21 金林穴点刺出血，效佳</p>
+<p>22 委中穴青筋点刺出血，特效</p>
+<p>23 针八关三穴、八关四穴，特效</p>
+<p>24 针腕顺穴、三叉三穴、三河穴、中白穴、下白穴，特效25 针足上三黄穴，特效26 治疗坐骨神经痛特效穴：针灵骨穴、大白穴配中白穴，效果显著</p>
+<p>27 治疗脚麻抽筋、坐骨神经痛、五十肩：针八关穴28 血管硬化引起坐骨神经痛：在金神穴、木原穴、木太穴放血，配合针骨关穴、木关穴、灵骨穴、手解穴</p>
+<p>29 坐骨神经痛引起腰痛：针踝灵穴（小节穴）、土水穴</p>
+<p>30 因为脚踝痛而引起坐骨神经痛梨状肌综合症：针踝灵穴（小节穴）、土水穴</p>
+<p>31 肺气虚型的坐骨神经痛：若患者掌上肺区出现气色反应，即可诊为肺虚，而灵骨穴、大白穴又有肺神经通过，故肺气虚型的坐骨神经痛针灵骨穴大白穴，特效</p>
+<p>32 若掌诊肾区形色反应异常，则当取中白穴、下白穴（属肾之神经）二穴，故肾气虚型的坐骨神经痛针中白穴、下白穴，特效</p>
+<p>33 太阳经路径的坐骨神经痛：委中穴或金林穴点刺放血34 少阳经路径的坐骨神经痛：四花外穴或金林穴点刺放血35 坐骨神经痛于胆经路径疼痛：丰隆穴到阳陵泉穴一带青筋点刺放血，一次可痊愈（三十七）足附内侧发炎1 背后心肺区第五、第六椎及其旁开三寸放血</p>
+<p>2 后背第五、六椎旁开三寸放血</p>
+<h3 id="sec-250">（三十八）脚跟痛</h3>
+<p>1 先在病位及委中附近找青筋放血，再针对侧手掌骨关穴、木关穴、（骨关穴与木关穴中间）</p>
+<p>2 先在病点出血、胆穴放血，再针胆穴，五虎穴、中白穴</p>
+<p>3 针五虎五穴，特效。（五虎穴位在大指掌面桡侧，共有五穴，取穴时使大拇指弯曲，可见两斜横纹，在横纹端尽头连线于赤白肉际处，中点为五虎三穴，近端为一二穴，远端为四五穴，五虎一穴治疗手指疼痛、手掌痛，五虎三穴治疗脚趾疼痛，五虎四穴治疗脚背痛、五虎五穴治疗脚跟痛）</p>
+<p>4 针灵骨穴，有效（针刺深度要深，尤其是患处距离灵骨穴越远，越要针的更深）</p>
+<p>董景昌胡文智                                                                           655 委中穴青筋点刺出血，特效</p>
+<p>6 委中穴点刺放血</p>
+<h3 id="sec-251">（三十九）足踝扭伤</h3>
+<p>1 针云白穴、李白穴、肩中穴、建中穴</p>
+<p>2 先在病位放血，再针踝灵穴、土水穴。（踝灵穴又名土水五穴、小节穴：对足踝扭伤有强烈的消炎止痛效果，位在手掌大鱼际赤白肉际线上，第一掌指关节结合处那个点即是，针刺时需用一寸半针，以30 度角斜刺向腕横纹中央，由踝灵穴点斜刺1.5 寸左右。）</p>
+<p>3 委中穴点刺出血，特效</p>
+<p>4 针五虎四穴</p>
+<p>5 针小节穴，尤其特效</p>
+<p>6 足内踝痛：针下白穴、中白穴</p>
+<p>7 足外踝痛：五虎穴、胆穴、中白穴、下白穴</p>
+<p>8 脚踝肿痛：委中穴及阳陵泉穴点刺放血</p>
+<h3 id="sec-252">（四十）脚扭伤</h3>
+<p>1 针李白穴、云白穴，特效</p>
+<p>2 针火膝穴，配中白穴，效果甚佳</p>
+<p>3 针五岭穴点刺，一次痊愈</p>
+<p>4 五金穴点刺出血，有卓效</p>
+<p>5 五金穴、五岭穴点刺出血</p>
+<p>6 先在病位放血，再针踝灵穴、土水穴。（针踝灵穴又名土水五穴、小节穴，乃是治疗踝关节扭伤疼有特效穴，屡用屡验。治疗时，取受伤脚踝的对侧手掌，即是健侧穴道。踝灵穴乃在手掌大鱼际赤白肉际线上，第一掌指关节结合处那个点即是，但是针刺时由该穴进针后，针尖朝向腕横纹中点，进针约1 寸～1.5 寸，同时，令患者活动踝关节，施动气针法，收效出针或留针半小时）</p>
+<p>7 针五虎穴、云白穴、李白穴、肩中穴、对侧手腕尺侧突，特效8 脚踝肿痛：委中穴及阳陵泉穴点刺放血</p>
+<h3 id="sec-253">（四十一）脚背面红肿(草鞋风)</h3>
+<p>1 先在病位放血，再配通肾穴、通胃穴、通关穴、云白穴、李白穴下针</p>
+<p>2 先在足四缝穴点刺出血，再针李白穴</p>
+<p>3 针三重穴，配通肾穴、通胃穴，效佳</p>
+<h3 id="sec-254">（四十二）脚背痛、脚掌痛</h3>
+<p>1 针五虎四穴，特效。（五虎穴位在大指掌面桡侧，共有五穴，取穴时使大拇指弯曲，可见两斜横纹，在横纹端尽头连线于赤白肉际处，中点为五虎三穴，近端为一二穴，远端为四五穴，五虎一穴治疗手指疼痛、手掌痛，五虎三穴治疗脚趾疼痛，五虎四穴治疗脚背痛、五虎五穴治疗脚跟痛）</p>
+<p>2 五虎三穴、五虎四穴</p>
+<p>董景昌胡文智                                                                           66</p>
+<h3 id="sec-255">（四十三）趾关节痛</h3>
+<p>1 先在病位点刺，再针五虎穴、四肢穴</p>
+<p>2 针五虎三穴，特效。（五虎穴位在大指掌面桡侧，共有五穴，取穴时使大拇指弯曲，可见两斜横纹，在横纹端尽头连线于赤白肉际处，中点为五虎三穴，近端为一二穴，远端为四五穴，五虎一穴治疗手指疼痛、手掌痛，五虎三穴治疗脚趾疼痛，五虎四穴治疗脚背痛、五虎五穴治疗脚跟痛）</p>
+<h3 id="sec-256">（四十四）脚趾痛</h3>
+<p>1 五虎三穴</p>
+<h3 id="sec-257">（四十五）脚趾痉挛</h3>
+<p>1 外踝中央点刺放血</p>
+<h3 id="sec-258">（四十六）中趾、中指麻</h3>
+<p>1 针通关穴、通山穴</p>
+<h3 id="sec-259">（四十七）趾麻</h3>
+<p>1 针下三皇穴</p>
+<h3 id="sec-260">（四十八）大趾生瘤</h3>
+<p>1 针天皇穴，通肾穴</p>
+<h3 id="sec-261">（四十九）香港脚流黄水</h3>
+<p>1 外踝中央至临泣穴青筋点刺放血</p>
+<h3 id="sec-262">（五十）四肢麻痛</h3>
+<p>1 十二井穴点刺放血</p>
+<h3 id="sec-263">（五十一）四肢骨肿</h3>
+<p>1 腕顺一穴、腕顺二穴、复原穴</p>
+<p>2 挫伤引起的剧痛、痛入骨髓：针患处对侧的五虎穴董景昌胡文智                                                                           67</p>
+<h3 id="sec-264">（五十二）全身骨肿</h3>
+<p>1 五虎穴、灵骨穴、大白穴、土水穴</p>
+<p>2 挫伤引起的剧痛、痛入骨髓：针患处对侧的五虎穴（五十三）骨节酸痛1 金营上、金营下穴，配灵骨穴、复原穴、骨关穴、木关穴</p>
+<p>2 挫伤引起的剧痛、痛入骨髓：患处对侧的五虎穴。（五虎穴位在大指掌面桡侧，共有五穴，取穴时使大拇指弯曲，可见两斜横纹，在横纹端尽头连线于赤白肉际处，中点为五虎三穴，近端为一二穴，远端为四五穴）</p>
+<h2 id="sec-265">第十三章胸肋部疾病</h2>
+<h3 id="sec-266">（一）治疗脇肋常用穴道</h3>
+<p>1 中九里穴、上营穴，奇效</p>
+<p>2 外三关穴，极效</p>
+<p>3（拇指外侧）</p>
+<p>4 丘墟穴，长效型</p>
+<p>5 阳陵泉穴、外关穴，速效但属短效型</p>
+<p>6 火串穴、火陵穴、火山穴</p>
+<h3 id="sec-267">（二）胸痛、胸闷</h3>
+<p>1 针火山穴，有卓效</p>
+<p>2 针心灵穴，配火陵穴，特效</p>
+<p>3 针灵骨穴，配大白穴，特效。（针刺深度要深，且需先针灵骨穴，再针大白穴）</p>
+<p>4 针地宗穴，有卓效</p>
+<p>5 针九里穴，效果显著</p>
+<p>6 针驷马穴，特效</p>
+<p>7 针心常穴，配火星上穴</p>
+<p>8 针中间穴，效佳</p>
+<p>9 四花中穴出血，针四花穴、驷马穴</p>
+<p>10 针火串穴、火陵穴、火山穴</p>
+<p>11 人士穴、地士穴、天士穴，要深刺</p>
+<p>12 上士穴（进针与下臂成三十度角）</p>
+<p>13 针曲陵穴、中力穴、建力穴</p>
+<p>14 针心门穴、肝门穴、肠门穴</p>
+<p>15 胸闷：</p>
+<h3 id="sec-268">（1）火山穴、火陵同穴时下针（禁用双手）</h3>
+<p>董景昌胡文智                                                                           68</p>
+<h3 id="sec-269">（2）四花中穴点刺出血，效佳</h3>
+<p>16 胸口两旁痛闷：解谿穴上七寸，其下放血治胸口两旁痛闷</p>
+<p>17 胸胀闷：（1）尺泽穴点刺放血</p>
+<h3 id="sec-270">（2）四花中穴点刺放血</h3>
+<h3 id="sec-271">（三）胸膜炎</h3>
+<p>1 四花穴、三重穴、侧下三里穴点侧出血、再针上九里穴，特效</p>
+<p>2 针驷马穴，配双灵穴，特效</p>
+<p>3 四花中点刺出血，再针驷马穴</p>
+<h3 id="sec-272">（四）肋膜炎、肋间神经痛</h3>
+<p>1 在四花穴、三重穴点刺出血，效果卓著</p>
+<p>2 腕顺穴，配肝门穴、下营穴、中九里穴，特效</p>
+<p>3 针灵骨穴、大白穴、三火穴，特效</p>
+<p>4 针驷马穴，效佳</p>
+<p>5 针上高穴、下高穴、三星穴、指驷马穴</p>
+<p>6 先在四花穴、三重穴点刺出血，再针肺心穴、外白穴7 肋膜炎：阳陵泉穴下九寸为肺胃神经通过处，放血可治肋膜炎、肺结核</p>
+<p>8 肋痛（肝硬化、肋膜炎引起）：四花外穴、肝俞穴点刺放血</p>
+<h3 id="sec-273">（五）两脇肋痛</h3>
+<p>1 腕顺一穴，配肝门穴，特效</p>
+<p>2 针三重穴，配木灵穴，效果卓著</p>
+<p>3 针上营、下营穴，配中九里穴，效果极显著</p>
+<p>4 针三黄穴，配土昌穴，立愈</p>
+<p>5 针火星上、火星下穴，效果甚佳</p>
+<p>6 针土兴一、土兴二穴</p>
+<p>7 针木炎穴、指三黄穴</p>
+<p>8 先于五金穴点刺放血，再针肝门穴、肝灵穴</p>
+<p>9 肝门穴</p>
+<p>10 肝灵穴</p>
+<p>11 肋痛（肝硬化、肋膜炎引起）：四花外穴、肝俞穴点刺放血</p>
+<h3 id="sec-274">（六）胸部挫伤</h3>
+<p>1 在三重穴、四花穴点刺出血，再针灵骨穴</p>
+<p>2 针上营、下营穴，特效</p>
+<p>3 病位放血，针七虎穴，配驷马穴</p>
+<p>4 病灶放血，配金前穴、灵骨穴、大白穴、驷马穴</p>
+<p>5 胸部打伤（1）针驷马穴</p>
+<p>董景昌胡文智                                                                           69</p>
+<h3 id="sec-275">（2）四花中穴、四花外穴点刺出血，效佳</h3>
+<h3 id="sec-276">（七）胸背痛、胸连背痛</h3>
+<p>1 病位放血，针重子穴、重仙穴</p>
+<p>2 针驷马穴，再针承山穴</p>
+<p>3 肾关穴</p>
+<p>4 上白穴</p>
+<h3 id="sec-277">（八）鸡胸</h3>
+<p>1 先于病位放血，再针金前穴，配三重穴、驷马穴</p>
+<h3 id="sec-278">（九）胸腹侧痛、压痛</h3>
+<p>1 针驷马穴，使用倒马针法</p>
+<h3 id="sec-279">（十）胸腹区域任脉线上痛</h3>
+<p>1 针水相穴</p>
+<h2 id="sec-280">第十四章腹部疾病</h2>
+<h3 id="sec-281">（一）腹膜炎</h3>
+<p>1 针上高、下高穴，效果卓著</p>
+<p>2 针四花外穴、四花中穴，配正土穴，奇效</p>
+<h3 id="sec-282">（二）腹胀</h3>
+<p>1 针四花上穴，配门金穴，特效</p>
+<p>2 针四花下穴、腑阳穴，配门金穴，特效</p>
+<p>3 针灵骨穴，配木顶穴，效果甚佳</p>
+<p>4 针灵骨穴、大白穴、土水穴</p>
+<p>5 针曲陵穴，门金穴</p>
+<p>6 单针门金穴</p>
+<p>7 针灵骨穴、大白穴</p>
+<p>董景昌胡文智                                                                           70</p>
+<h3 id="sec-283">（三）腹痛</h3>
+<p>1 针四花上穴，配门金穴，特效</p>
+<p>2 针肠门穴，配通胃穴，效果甚佳</p>
+<p>3 针上高、下高穴，效佳</p>
+<p>4 针手五金穴、手千金穴</p>
+<p>5 针大间穴、侧间穴、小间穴、土兴一穴、土兴二穴</p>
+<p>6 针指五金穴、指千金穴、灵骨穴</p>
+<p>7 四花中穴、四花副穴点刺放血</p>
+<p>8 急性腹痛：曲泽穴、委中穴点刺放血</p>
+<h3 id="sec-284">（四）绞肠痧、腹中绞痛</h3>
+<p>1 先在腑巢穴点刺出血，再针侧三里穴，立愈</p>
+<p>2 针上高穴，配侧三里穴、侧下三里穴，有效</p>
+<p>3 腑巢二十三穴点刺出血</p>
+<h3 id="sec-285">（五）肚脐周围痛</h3>
+<p>1 腕顺一穴、腕顺二穴</p>
+<h3 id="sec-286">（六）脐痛</h3>
+<p>1 腑巢二十三穴出血</p>
+<p>2 腑巢二十三穴点刺放血</p>
+<p>3 四花外穴点刺放血</p>
+<h3 id="sec-287">（七）少腹痛</h3>
+<p>1 针门金穴、四花下穴，有效</p>
+<p>2 针其门穴、大间穴、小间穴、妇科穴，效果卓著</p>
+<p>3 针门金穴，特效</p>
+<p>4 针肝门穴，曲陵穴，针尖向下刺，特效</p>
+<h3 id="sec-288">（八）下腹胀痛</h3>
+<p>1 针四花副穴、四花下穴、腑肠穴，可三针齐下形成倒马针法</p>
+<p>2 针门金穴、四花下穴</p>
+<p>3 针其门穴、其正穴、其角穴，再配灵骨穴、火菊穴</p>
+<p>董景昌胡文智                                                                           71</p>
+<h3 id="sec-289">（九）小腹侧痛</h3>
+<p>1 针驷马穴，通天穴，通胃穴</p>
+<h3 id="sec-290">（十）胸腹侧痛、压痛</h3>
+<p>1 针驷马穴，倒马针法</p>
+<h3 id="sec-291">（十一）胸腹区域任脉线上痛</h3>
+<p>1 针水相穴</p>
+<h3 id="sec-292">（十二）大肠区域胀痛</h3>
+<p>1 针肝门穴</p>
+<p>2 针门金穴</p>
+<h3 id="sec-293">（十三）腹膜炎</h3>
+<p>1 针上高穴、下高穴</p>
+<h3 id="sec-294">（十四）下腹部炎症</h3>
+<p>1 针门金穴、妇科穴、四花中穴、四花下穴</p>
+<h3 id="sec-295">（十五）鼠蹊痛</h3>
+<p>1 针灵骨穴有效（针刺深度要深）</p>
+<h2 id="sec-296">第十五章腰背部疾病</h2>
+<h3 id="sec-297">（一）腰背疾病总治</h3>
+<p>1 可于委中穴点刺放血，再行对症治疗</p>
+<h3 id="sec-298">（二）治疗腰部常用穴道</h3>
+<p>1 针五形穴，特效</p>
+<p>2 腰灵穴</p>
+<p>董景昌胡文智                                                                           723 委中穴上下点刺放血</p>
+<p>4 腕顺一穴（对应于肾盂区），特效</p>
+<p>5 玉火穴</p>
+<p>6 手掌第四、第五掌骨之间区域</p>
+<p>7 腕顺穴、三叉三穴、中白穴、外白穴、三河穴等区域8 水金穴、水通穴9 骨关穴、木关穴10 肾关穴（治疗肾虚所引起腰部疾病）</p>
+<p>11 木魁穴、木科穴</p>
+<p>12 内白穴、下白穴、腰痛点（经外奇穴）</p>
+<p>13 肩中穴、建中穴</p>
+<p>14 二角明穴、胆穴（对应于腰部）</p>
+<p>15 人士穴、地士穴、天士穴这一条路径，有效（三）治疗背部常用穴道1 重子穴、重仙穴2 人士穴（直刺）</p>
+<p>3 人皇穴（斜刺向外）</p>
+<p>4 绝骨穴（治疗上背部，特效）</p>
+<p>5 腕顺穴、束骨穴</p>
+<p>6 二角明穴、胆穴（对应于背部区段）</p>
+<p>7 委中穴上下左右放血</p>
+<p>8 正筋穴、正宗穴、正士穴</p>
+<h3 id="sec-299">（四）治疗脊椎常用穴道</h3>
+<p>1 正脊穴</p>
+<p>2 明黄穴、其黄穴、天黄穴道、上三黄穴3 正筋穴、正宗穴、正士穴4 腕顺穴（对应21 节点）</p>
+<p>5 肺心穴、二角明穴（对应21 节点）</p>
+<p>6 骨关穴、木关穴</p>
+<h3 id="sec-300">（五）背痛</h3>
+<p>1 针重子穴、重仙穴奇效（因为重子、重仙在肺经上，根据脏腑别通原理，故主治膀胱经之背痛）</p>
+<p>2 针上九里穴，效果良好</p>
+<p>3 针肺灵穴、心灵穴，效果甚佳</p>
+<p>4 针驷马穴配大白穴，特效</p>
+<p>5 针通心穴、通关穴，特效</p>
+<p>6 针正筋穴、正宗穴，效果卓著</p>
+<p>7 针玉火穴，有奇效</p>
+<p>董景昌胡文智                                                                           738 针火串穴、火陵穴、火山穴</p>
+<p>9 人士穴、地士穴、天士穴深刺</p>
+<p>10 针曲陵穴、建力穴、中力穴</p>
+<p>11 先在病位区点刺放血、及膝后太阳区放血，再针重子穴、重仙穴</p>
+<p>12 单背痛：针重子穴、重仙穴，立止痛</p>
+<p>13 双背痛：针正士穴、搏求穴</p>
+<p>14 针通天穴，通背穴，有效</p>
+<p>15 承山穴点刺放血</p>
+<p>16 后肩痛、肩胛骨痛、背痛：承山穴、委中穴见青筋处放血</p>
+<h3 id="sec-301">（六）背痛属膏肓线痛</h3>
+<p>1 针重子穴，配重仙穴，特效</p>
+<p>2 可在膝盖后窝腘部血络呈怒张状态形成青筋处点刺出血（七）背连下腿痛1 针马快水穴，有卓效</p>
+<h3 id="sec-302">（八）肩背痛</h3>
+<p>1 针重子穴、重仙穴，特效</p>
+<p>2 针通肾穴、通胃穴、通背穴，特效</p>
+<p>3 后肩痛、肩胛骨痛、背痛：承山穴、委中穴见青筋处放血</p>
+<h3 id="sec-303">（九）骨刺（脊椎骨长芽骨压迫神经痛）</h3>
+<p>1 正脊穴及上三黄穴，治各种骨刺，特效2 委中点刺放血，配中白穴，特效</p>
+<p>3 针灵骨穴、大白穴、下白穴，奇效</p>
+<p>4 针三河穴，配骨关穴，效果甚佳</p>
+<p>5 针上士穴，配水曲穴，效佳</p>
+<p>6 针木科一穴、木科二穴、木科三穴，效佳</p>
+<p>7 针安脊穴，效果极佳</p>
+<p>8 针正筋穴、正宗穴，配火枝穴，有效</p>
+<p>9 针腕顺一穴、腕顺二穴，有效</p>
+<p>10 针神肩穴、偏肩穴，有效</p>
+<p>11 针上三黄，配木关穴，奇效</p>
+<p>12 针正脊一、正脊二、正脊三穴，有卓效</p>
+<p>13 针上三黄穴，配通关穴、通山穴，奇效14 先在病位放血，委中附近放血，配合上三黄长期扎针</p>
+<p>15 针肺心穴、二角明穴，配胆穴、水源穴、分水穴、三河穴</p>
+<p>16 董氏针灸治疗各种骨刺，常用削骨针，此乃同气相求的原理，例如可用四花副穴及其下2.5 寸之倒马针，董景昌胡文智                                                                           74且必须贴骨扎针方有特效</p>
+<p>17 委中穴点刺放血，有卓效，配合针明黄穴更佳</p>
+<p>18 针九里穴，腕顺一穴，特效</p>
+<p>19 四花中穴、四花副穴（四花中穴、四花副穴需用削骨针）</p>
+<h3 id="sec-304">（十）脊椎骨痛</h3>
+<p>1 针正筋穴、正宗穴，有效</p>
+<p>2 针上三黄穴，配木黄穴，特效</p>
+<p>3 针通骨一穴、通骨二穴，效果卓著</p>
+<p>4 针下三皇，配通天穴、下营穴，效果显著</p>
+<p>5 针正脊一穴、正脊二穴、正脊三穴，特效</p>
+<p>6 先在膝后腿部太阳区放血，可再加病点放血，针肺心穴、二角明穴配胆穴、水源穴</p>
+<p>7 针后会穴、腕顺穴、中白穴、下白穴、通骨一穴、通骨二穴</p>
+<p>8 针水相穴、水仙穴、花骨穴</p>
+<p>9 背脊痛针玉火穴，正脊穴</p>
+<p>10 脊痛（1）委中穴点刺放血</p>
+<h3 id="sec-305">（2）水沟穴点刺放血</h3>
+<h3 id="sec-306">（十一）脊背畸形、脊椎畸型</h3>
+<p>1 针明黄穴、其黄穴、通天穴，有效</p>
+<p>2 患处及附近肌肉紧张处点刺出血再行拔罐有效，可在加刺正脊穴。(若因肺机能不足起者，加配金耳穴留针)</p>
+<h3 id="sec-307">（十二）脊椎闪痛、扭伤</h3>
+<p>1 先在病位点刺放血，委中穴附近放血，可再加针二角明穴、胆穴、水源穴、手解穴2 针肾关穴、灵骨穴，特效（双侧取穴）</p>
+<p>3 针正筋穴，有效</p>
+<p>4 委中穴点刺放血，有特效</p>
+<p>5 七里穴、九里穴</p>
+<p>6 脊椎扭伤：在伤部放血，或委中穴、阴陵泉穴、足跗见青筋处放血</p>
+<h3 id="sec-308">（十三）脊椎压痛</h3>
+<p>1 委中穴点刺，有卓效，配合针明黄穴更佳</p>
+<p>2 针九里穴，腕顺一穴，特效</p>
+<p>3 四花中穴、四花副穴（四花中穴、四花副穴需用削骨针）</p>
+<p>董景昌胡文智                                                                           75</p>
+<h3 id="sec-309">（十四）脊椎骨膜炎</h3>
+<p>1 针正脊一穴、正脊二穴、正脊三穴</p>
+<p>2 针复原穴、肺心穴、二角明穴、胆穴</p>
+<h3 id="sec-310">（十五）僵直性脊椎不能弯曲症</h3>
+<p>1 针正脊一穴、正脊二穴、正脊三穴</p>
+<h3 id="sec-311">（十六）闪腰岔氧、腰扭伤</h3>
+<p>1 先在病点点刺出血，再加配膝后太阳区放血，针正筋穴、正宗穴</p>
+<p>2 三江穴点刺出血，针腕顺穴、灵骨穴</p>
+<p>3 针中白穴，特效</p>
+<p>4 针水金穴、水通穴，有效</p>
+<p>5 针五形穴，特效</p>
+<p>6 针肾关穴，配上营穴、下营穴，特效</p>
+<p>7 针马金水穴，水通穴，有效</p>
+<p>8 针二角明穴</p>
+<p>9 委中穴，用三棱针点刺放血，效果尤速</p>
+<p>10 腰部扭伤、剧烈疼痛不得翻身：先在委中部位青筋点刺出血，可当场痛灭，再配合针刺束骨穴，可一次痊愈（十七）腰酸痛1 针火山穴透腰灵穴</p>
+<p>2 病位放血，再针腰灵穴</p>
+<p>3 针灵骨穴、腕顺一穴、腕顺二穴、内白穴</p>
+<p>4 针二角明穴、晚顺穴、三叉三穴</p>
+<p>5 针后会穴、州灵穴、水耳穴留针</p>
+<p>6 针火主穴、火硬穴、水曲穴，配水金穴，水通穴</p>
+<p>7 针水金穴、水通穴，有效</p>
+<p>8 二角明穴有效（需针尖向外扎）</p>
+<p>9 委中穴放血，有效</p>
+<p>10 针下三皇穴，有效</p>
+<p>11 马金水穴，颇有效</p>
+<p>12 灵骨穴、大白穴，极有效</p>
+<p>13 二侧腰痛：针二角明穴、胆穴、水腰穴、水源穴</p>
+<p>14 妇女因月事不调腰酸痛：针灵骨穴、腕顺穴，配水金穴、水通穴</p>
+<p>15 腰椎骨疾引起之腰痛：针骨穴、木关穴、正脊穴，配二角明穴、胆穴</p>
+<p>16 血管硬化之腰痛：顶柱穴、委中穴点刺放血</p>
+<p>17 腰部扭伤、剧烈疼痛不得翻身：先在委中部位青筋点刺出血，可当场痛灭，再配合针刺束骨穴，可一次痊愈董景昌胡文智                                                                           76</p>
+<h3 id="sec-312">（十八）腰背转筋强直</h3>
+<p>1 委中穴点刺放血</p>
+<h3 id="sec-313">（十九）肾虚腰痛</h3>
+<p>1 针水相穴、水金穴、腕顺穴</p>
+<p>2 针中白、下白穴</p>
+<p>3 针五形穴，特效</p>
+<p>4 针腕顺穴，配灵骨穴，有效</p>
+<p>5 针马金水穴，特效</p>
+<p>6 针水通穴、水金穴，效佳</p>
+<p>7 针中白穴，配腕顺一穴更佳</p>
+<p>8 水金穴、水通穴，有效</p>
+<p>9 肾关穴，配复溜穴，极有效</p>
+<h3 id="sec-314">（二十）腰椎骨疾</h3>
+<p>1 针正脊一穴、正脊二穴、正脊三穴、加骨关穴、木关穴</p>
+<p>2 针二角明穴、胆穴、水源穴，配正筋穴、正宗穴</p>
+<h3 id="sec-315">（二十一）脊椎正中线痛</h3>
+<p>1 委中穴点刺出血，再针双昆仑穴</p>
+<h3 id="sec-316">（二十二）尾骶骨痛、尾椎痛</h3>
+<p>1 先在病位放血，再针心门穴，配腕顺一穴</p>
+<p>2 针刺正会穴及后会穴，特效（董氏对应针法，下病上取，尾骶骨疼痛剧烈,臀酸下沉的病人，针刺后立觉疼痛明显减轻）</p>
+<p>3 针大都穴、海豹穴</p>
+<p>4 脑户穴，由上透针到下，此有立即但短程疗效</p>
+<p>5 针刺双侧昆仑穴，有长程疗效</p>
+<p>董景昌胡文智                                                                           77</p>
+<h3 id="sec-317">（二十三）同上</h3>
+<h2 id="sec-318">第十六章肺部疾病</h2>
+<h3 id="sec-319">（一）肺经杂症总治</h3>
+<p>1 四花外穴点刺放血均可主治之，再加肺俞穴点刺放血更佳（二）治疗肺脏疾病常用穴道1 灵骨穴、大白穴2 足驷马穴3 重子穴、重仙穴、重魁穴4 天士穴、地士穴、人士穴5 大间穴、小间穴6 喉灵穴、喉中穴7 十八星穴放血8 五岭穴放血9 指肺穴（三）治疗感冒流鼻水疾病常用穴道1 三叉三穴，极有效2 镇静穴，双上星穴，特效3 神庭透上星穴，配合灵骨穴、迎香穴，特效4 二龙针透穴，特效5 背部感冒三穴，特效6 背部五岭穴心肺区点刺放血，特效7 玉火穴附近不定穴，有效8 灵骨穴、大白穴9 感冒一穴、感冒二穴、感冒三穴10 明黄穴、其黄穴、天黄穴道，上三黄穴11 曲陵穴、建力穴、中力穴12 手指木穴13 天士穴、地士穴、人士穴14 驷马一穴、驷马二穴、驷马三穴15 针木一穴、木二穴、木三穴，治疗鼻涕多，不论清涕浓涕皆有效，尤其感冒流涕可止于顷刻（针对侧）</p>
+<p>董景昌胡文智                                                                           78</p>
+<h3 id="sec-320">（四）治疗支气管咳嗽疾病常用穴道</h3>
+<p>1 神喘穴，超速效</p>
+<p>2 喉中穴，特效</p>
+<p>3 掌诊食指第一节，赤白肉际交际处</p>
+<p>4 五岭穴背部心肺区点刺放血</p>
+<p>5 掌诊生命线起点处、及支气管区、扁桃腺区6 大椎穴、定喘穴（大椎穴旁0.5 寸，斜刺，针尖由下向上），特效7 身柱穴、肺俞穴（第三四椎之间，稍斜刺，针尖稍水平），特效8 鸠尾穴透针沿皮刺，针尖向上，透向璇玑穴，特效9 水金穴，水通穴透七快穴</p>
+<p>10 灵骨穴、大白穴</p>
+<p>11 天士穴、地士穴、人士穴</p>
+<p>12 膝盖下肺区点刺放血</p>
+<p>13 侧间穴、大间穴、小间穴</p>
+<p>14 定喘穴、木炎穴</p>
+<p>15 三毛穴</p>
+<p>16 正脑一穴、正脑二穴</p>
+<p>17 止咳穴</p>
+<p>18 分金穴、内金穴、合金穴</p>
+<p>19 三神穴</p>
+<h3 id="sec-321">（五）治疗痰饮疾病常用穴道</h3>
+<p>1 指肺穴埋针，特效</p>
+<p>2 掌诊生命线起点处、及支气管区、扁桃腺区3 鸠尾穴透针沿皮刺，针尖向上，透向璇玑穴，特效4 丰隆穴，效果稍慢（六）治疗气喘疾病常用穴道1 神喘穴，特效2 止喘的的手指穴道：定喘穴、木炎穴、双喘穴、大间穴、中间穴、小间穴3 可在肩井穴拔罐，止喘4 气喘急性发作的急救：（1）可温灸百会穴、大椎穴、大杼穴（黄痰者不可温灸），并针刺手针咳喘点、以及三间穴（2）可在膻中穴点刺放血（3）天突穴的镇喘止咳，效果强，但是初学者要谨慎针刺此穴，容易发生意外（4）针刺膻中穴、丰隆穴5 止喘特效处方：鱼际穴、内关穴、尺泽穴，特效，可根治6 气喘的平时调理（1）在背部大椎穴、大杼穴、肺俞穴、身柱穴温灸（黄痰者不可温灸）</p>
+<p>（2）夏日于背部穴道进行三伏贴：在大椎穴、肺俞穴、风门穴、膏肓穴等穴道，以白芥子、元胡、甘遂、细辛、干姜粉末，制成药饼贴于穴道</p>
+<p>董景昌胡文智                                                                           79</p>
+<h3 id="sec-322">（七）肺炎</h3>
+<p>1 针金星上、金星下穴，配灵骨穴，有奇效</p>
+<p>2 针三毛穴，有效</p>
+<p>3 针大间穴、小间穴，配大白穴，有效</p>
+<p>4 针重子穴、重仙穴，配驷马穴，有奇效</p>
+<p>5 针指肺一穴、指肺二穴、指肺三穴有效，再配肺灵穴，效果更佳</p>
+<p>6 在三重穴、四花外穴点刺，再针驷马穴，奇效</p>
+<p>7 背后以金字开头的穴道点刺放血，再针下营穴特效8 后背心肺区找压痛点放血，再针下营穴</p>
+<p>9 曲陵穴、建力穴、中力穴深刺</p>
+<p>10 针双喘穴、灵骨穴、大白穴</p>
+<p>11 针心常一穴、心常二穴、心常三穴、灵骨穴、大白穴</p>
+<p>12 针重子穴、重仙穴、大白穴</p>
+<p>13 神喘穴，速效</p>
+<p>14 掌诊肺部区域，特效</p>
+<p>15 肺急性肺炎：针三毛穴、金星上、金星下穴、灵骨穴、大白穴</p>
+<p>16 急性肺炎：（1）大白穴点刺放血</p>
+<h3 id="sec-323">（2）肺俞穴、风门穴点刺放血</h3>
+<h3 id="sec-324">（八）肺癌</h3>
+<p>1 神喘穴</p>
+<p>2 灵骨穴，配大白穴、心常穴，特效</p>
+<p>3 双灵穴，配三毛穴，有效</p>
+<p>4 灵骨穴，配驷马穴，效果卓著</p>
+<p>5 先在四花穴区用三棱针放血，并在手掌、手下臂内侧取不定穴，再针灵骨，大白穴</p>
+<p>6 针三重穴、土昌穴，及大间穴、小间穴等相关穴位埋针</p>
+<h3 id="sec-325">（九）肺气肿</h3>
+<p>1 神喘穴，速效</p>
+<p>2 针灵骨穴、大白穴，配心常穴，效果甚佳</p>
+<p>3 针肺灵穴、灵骨穴、大白穴，效果卓著</p>
+<p>4 针火星上穴，火星下穴，配灵骨穴，特效</p>
+<p>5 针心常穴，配大白，有效</p>
+<p>6 针三神穴，加灵骨穴、大白穴</p>
+<p>7 针灵骨穴、大白穴，配合重子穴、重仙穴、大间穴、小间穴及肺灵穴、肺气肿点留针</p>
+<p>8 先在足外侧肺区、足小腿阳明区找青筋放血，配合针灵骨穴、大白穴</p>
+<p>9 针三重穴、土昌穴及大间穴、小间穴等相关穴位埋针</p>
+<p>10 四花中穴、四花外穴，三棱针点刺出血，立舒</p>
+<p>董景昌胡文智                                                                           80</p>
+<h3 id="sec-326">（十）肺结核</h3>
+<p>1 在三重穴、四花穴点刺出血，再针灵骨穴、肺灵穴，效果卓著</p>
+<p>2 针驷马穴，配上营穴，下营穴，有奇效</p>
+<p>3 先在小腿阳明区找青筋放血，再针心常一穴、心常二穴、心常三穴、三毛穴、金星上、金星下穴，配灵骨穴、大白穴</p>
+<p>4 四花中穴、四花外穴点刺出血，再针驷马穴，极效</p>
+<p>5 肋膜炎、肺结核：阳陵泉穴下九寸为肺胃神经通过处，放血可治肋膜炎、肺结核</p>
+<h3 id="sec-327">（十一）气喘、哮喘</h3>
+<p>1 神喘穴，速效</p>
+<p>2 针定喘穴，配大间穴、小间穴，有效</p>
+<p>3 针双喘穴，配水金穴、水通穴，效佳</p>
+<p>4 针灵骨穴、大白穴，配三神穴，效果卓著</p>
+<p>5 针大白穴、心灵穴、人宗穴，有奇效</p>
+<p>6 针天士穴、地士穴、人士穴，有效</p>
+<p>7 针灵骨穴、大白穴，配耳针喘点、平喘点、神门、心点、肺点、支气管点、内分泌点、皮质下点，及背部肺俞穴配合长期艾灸</p>
+<p>8 火腑海穴，配天士穴、地士穴、人士穴</p>
+<p>9 人士穴、地士穴、天士穴，配灵骨穴、大白穴</p>
+<p>10 曲陵穴、建力穴、中力穴，及四花外穴放血，针大间穴、中间穴、侧间穴。（针刺反应点）</p>
+<p>11 先在手肘上横纹及小腿青筋等处放血，针天士穴、地士穴、人士穴</p>
+<p>12 水金穴、水通穴，特效</p>
+<p>13 大白穴、重子穴、重仙穴，有效</p>
+<p>14 土水穴，特效</p>
+<p>15 尺泽及小腿见青筋放血</p>
+<p>16 背部五岭穴点刺放血（或于膈俞穴、肺俞穴、心俞穴等穴点刺放血）</p>
+<p>17 太阳穴、尺泽穴点刺放血</p>
+<p>18 四花外穴点刺放血</p>
+<p>19 后谿穴至腕骨穴线上之青筋点刺放血</p>
+<p>20 多年气喘三年，逢冬易发：先在其背部肺俞穴、膏肓穴、大椎穴、尺泽穴点刺出血，并配合针水金穴、鱼际穴，对气喘有长效性的疗效</p>
+<h3 id="sec-328">（十二）咳嗽、支气管炎</h3>
+<p>1 神喘穴，超速效</p>
+<p>2 针天士穴、地士穴、人士穴，配灵骨穴、大白穴、火腑海穴</p>
+<p>3 针后椎穴、首英穴、育英穴</p>
+<p>4 针曲陵穴、建力穴、中力穴</p>
+<p>5 针双喘穴、三毛穴、金星上、金星下穴、大间穴、中间穴、小间穴、侧间穴</p>
+<p>6 后背心肺区及足小腿阳明区放血</p>
+<p>7 针水金穴、水通穴</p>
+<p>董景昌胡文智                                                                           818 针驷马一穴、驷马二穴</p>
+<p>9 膝下肺区寻找青筋血络点刺出血</p>
+<p>10 针水金穴、水通穴，特效</p>
+<p>11 支气管炎、吐黄痰：四花外穴点刺放血</p>
+<h3 id="sec-329">（十三）支气管喘息</h3>
+<p>1 神喘穴，超速效</p>
+<p>2 针定喘穴、双喘穴</p>
+<p>3 后背心肺区、金五穴、肘窝横纹上青筋处点刺，针大间穴、中间穴、小间穴。（金五穴属后背部位）</p>
+<p>4 针灵骨穴、大白穴、天士穴、地士穴、人士穴</p>
+<p>5 哮喘（1）背部五岭穴点刺放血</p>
+<h3 id="sec-330">（2）太阳穴、尺泽穴点刺放血</h3>
+<h3 id="sec-331">(3) 四花外穴点刺放血</h3>
+<h3 id="sec-332">(4) 后谿穴至腕骨穴线上之青筋点刺放血</h3>
+<h3 id="sec-333">(十四) 肺水肿</h3>
+<p>1 神喘穴，特效</p>
+<p>2 耳三穴、耳肺点放血，针驷马穴、三重穴、灵骨穴、大白穴，及肺气肿点埋针</p>
+<h3 id="sec-334">（十五）支气管扩张</h3>
+<p>1 神喘穴，特效</p>
+<p>2 大间穴、小间穴、浮间穴、侧间穴，配灵骨穴、大白穴</p>
+<h3 id="sec-335">（十六）气管不顺</h3>
+<p>1 神喘穴，特效</p>
+<p>2 五金穴出血，针灵谷穴，大白穴，配天士穴、地士穴、人士穴</p>
+<h3 id="sec-336">（十七）肺部胀闷</h3>
+<p>1 四花中穴、四花外穴三棱针点刺出血，立舒</p>
+<h2 id="sec-337">第十七章心脏血液、循环系统疾病</h2>
+<h3 id="sec-338">（一）治疗心脏疾病常用穴道</h3>
+<p>1 心灵一穴、心灵二穴、心灵三穴</p>
+<p>董景昌胡文智                                                                           822 通关穴、通山穴、通天穴</p>
+<p>3 地宗穴</p>
+<p>4 四花上穴、四花中穴、四花外穴点刺放血5 委中穴的上下左右找青筋点刺放血6 背部第四到第六胸椎之间区段放血7 火包穴8 委中穴、阴陵泉穴附近放血治心脏病、痔疮，一次轻，多次愈。（阴陵泉穴附近见青筋，非心脏病即痔疮）</p>
+<p>9 一切心脏病：皆可于背部第五、六椎间及阴阳泉穴附近放血</p>
+<p>10 心脏病总治（1）肘弯处点刺放血</p>
+<h3 id="sec-339">（2）四花中穴点刺放血</h3>
+<h3 id="sec-340">（3）五岭穴点刺放血</h3>
+<h3 id="sec-341">（二）心绞痛</h3>
+<p>1 上俞穴、下俞穴、委中穴点刺出血，立愈</p>
+<p>2 火包穴点刺出血，再针心灵三穴，立愈</p>
+<p>3 四花中穴点刺出血，再针地宗穴，有效</p>
+<p>4 小腿阳明区找青筋放血，针火包穴、妇灵穴5 针火包穴（因为火包穴在胃经上，根据脏腑别通原理，胃与心包通，故治心绞痛，特效）</p>
+<p>6 心绞痛急救：针地宗穴</p>
+<p>7 真心痛、心肌炎、心绞痛：火包穴，三棱针点刺放出黑血，有特效</p>
+<h3 id="sec-342">（三）狭心症（心肌梗塞）</h3>
+<p>1 委中点刺，配心灵穴，特效</p>
+<p>2 针通天穴、通关穴，配通肾穴、驷马穴，特效</p>
+<p>3 尺泽穴点刺出血，配心门、地宗穴，特效</p>
+<p>4 四花穴、委中穴点刺出血，针心灵穴</p>
+<p>5 先在背后心肺区第四至六椎间放血，再针地宗穴，配心灵穴</p>
+<p>6 心常穴、双灵穴、火星上、火星下穴、三火穴</p>
+<p>7 膝后太阳区、小腿阳明区及手肘横纹上青筋放血，针通心穴、通灵穴</p>
+<h3 id="sec-343">（四）血管硬化</h3>
+<p>1 足小腿阳明区、足膝后太阳区点刺放血，针地宗穴</p>
+<p>2 背后心肺区放血，针富顶穴、后枝穴、肩中穴、建中穴</p>
+<p>3 四花中穴、四花副穴，点刺放出紫黑色血</p>
+<p>4 委中穴点刺出血，有效</p>
+<p>5 四花中穴、四花外穴点刺，有特效</p>
+<p>6 五岭穴（第四至七椎旁开1.5 寸～3 寸）点刺出血，有特效</p>
+<p>7 心脏血管硬化：四花中穴、四花副穴点刺放血</p>
+<p>董景昌胡文智                                                                           83</p>
+<h3 id="sec-344">（五）胆固醇过多</h3>
+<p>1 手五金穴、手千金穴</p>
+<p>2 肩中穴、建中穴，配木一穴、木二穴、木三穴</p>
+<p>3 十八星穴、委中穴、四花穴点刺放血</p>
+<p>4 心脏血管硬化：四花中穴、四花副穴点刺放血</p>
+<h3 id="sec-345">（六）冠心症</h3>
+<p>1 针心灵穴、地宗穴，配通心穴、通关穴、通天穴、灵骨穴</p>
+<p>2 心脏血管硬化：四花中穴、四花副穴点刺放血（七）胸口两旁痛闷1 四花中、四花下穴及其旁一带放血，再针木穴、人士穴、心灵穴</p>
+<h3 id="sec-346">（八）心悸</h3>
+<p>1 针地宗穴，配心门穴，效果卓著</p>
+<p>2 针上九里穴，有效</p>
+<p>3 针通心穴、通关穴、通天穴，有效</p>
+<p>4 针中间穴、下间穴，有效</p>
+<p>5 针心灵穴，有奇效</p>
+<p>6 针三灵穴有效、点刺出血，效果卓著</p>
+<p>7 在江口穴、火曲穴、火云穴点刺出血，特效</p>
+<p>8 在四花穴点刺出血，效佳，针心灵穴</p>
+<p>9 针火硬穴、火连穴、火菊穴</p>
+<p>10 针心门穴、肝门穴、肠门穴，三针倒马，特效11 心门穴，有特效</p>
+<p>12 针通关穴，通天穴，有效</p>
+<p>13 四花中穴、四花外穴，点刺放血，有效</p>
+<p>14 心跳剧烈：四花中穴、四花副穴点刺放血</p>
+<p>15 心惊悸引起心悸：胆穴点刺放血</p>
+<h3 id="sec-347">（九）心跳过速</h3>
+<p>1 天士穴、地士穴、人士穴，配神耳穴</p>
+<p>2 四花中穴、四花外穴点刺放血，针心常穴、心灵穴，配重仙穴</p>
+<p>3 心门穴，有特效</p>
+<p>4 针通关穴，通天穴，有效</p>
+<p>5 四花中穴、四花外穴，点刺放血，有效</p>
+<p>6 心跳剧烈：四花中穴、四花副穴点刺放血</p>
+<p>董景昌胡文智                                                                           84</p>
+<h3 id="sec-348">（十）心律不整</h3>
+<p>1 针心灵穴、地宗穴</p>
+<p>2 背部五岭穴点刺放血，针心常穴、三火穴，双灵穴，配灵骨穴</p>
+<p>3 足小腿阳明区点刺放血，针通心穴、通灵穴、通关穴，配外耳穴埋针</p>
+<p>4 眼针双心区，特效</p>
+<p>5 心跳剧烈：四花中穴、四花副穴点刺放血</p>
+<h3 id="sec-349">（十一）心脏麻痺</h3>
+<p>1 木顶穴、土顶穴、水顶穴点刺出血，针心灵穴，特效</p>
+<p>2 水谿穴点刺出血，针地宗穴，效果极佳</p>
+<p>3 曲陵穴、建力穴、中力穴，配三灵穴</p>
+<p>4 针火龙穴、灵骨穴、心常一穴、心常二穴、心常三穴</p>
+<p>5 足小腿阳明区找青筋放血，针心灵穴、地宗穴</p>
+<p>6 膝后太阳区及手肘横纹上找青筋放血，针火主穴、神耳上穴、神耳中穴、神耳下穴</p>
+<p>7 曲陵穴放血，极有效</p>
+<p>8 四花中穴、四花外穴，放血佳</p>
+<p>9 四花中穴、四花副穴、十二井穴点刺放血</p>
+<p>10 急性心脏麻痺：曲泽穴放血</p>
+<h3 id="sec-350">（十二）心口痛</h3>
+<p>1 针通关穴、通天穴、下营穴，特效</p>
+<p>2 针灵骨穴、大白穴、中白穴，特效</p>
+<p>3 针地宗穴、心常穴，立止疼痛</p>
+<p>4 膝后太阳区、足小腿阳明区找青筋放血，及后背心肺区找压痛点放血</p>
+<p>5 真心痛、心肌炎、心绞痛：火包穴，三棱针点刺放出黑血，有特效</p>
+<p>6 心口痛、心侧痛、风湿性心脏病：通关穴、通天穴、通山穴，配合四花中穴、四花副穴，点刺出血，效果佳</p>
+<p>7 心两侧痛：四花中穴、四花副穴，点刺放出紫黑色血</p>
+<p>8 心痛：火包穴、尺泽穴点刺放血</p>
+<h3 id="sec-351">（十三）心脏病</h3>
+<p>1 针心灵穴</p>
+<p>2 心门穴，配心灵穴</p>
+<p>3 先四花穴放血，再针地宗穴</p>
+<p>4 背后心肺区第四至六椎间放血，及天皇穴附近放血，针通心穴、通关穴、通天穴</p>
+<p>5 委中一带点刺放血，配合针心常穴，脾肿穴、火星上、火星下穴</p>
+<p>6 一切心脏病：皆可于背部第五、六椎间及阴陵泉穴附近放血</p>
+<p>7 因心脏所引起之四肢神经无力，手臂不举，上臂痛，腰酸背痛；针内通关穴、内通关山、内通天穴8 心脏病总治（1）肘弯处点刺放血董景昌胡文智                                                                           85</p>
+<h3 id="sec-352">（2）四花中穴点刺放血</h3>
+<h3 id="sec-353">（3）五岭穴点刺放血</h3>
+<h3 id="sec-354">（十四）心脏衰弱、心脏无力</h3>
+<p>1 针天士穴、地士穴、人士穴，配灵骨穴</p>
+<p>2 后背心肺区放血，针地宗穴、心灵穴，配神耳穴、火耳穴</p>
+<p>3 针火星下穴、三火一穴、内关穴（针尖向肘45 度进针），特效4 心脏衰弱：后心穴点刺放血</p>
+<h3 id="sec-355">（十五）强心</h3>
+<p>1 针地宗穴、火硬穴、四花里穴，配神耳穴</p>
+<h3 id="sec-356">（十六）心下胀</h3>
+<p>1 小肠阳明区找青筋放血，后背心肺区找压痛点放血，针侧三里穴、侧下三里穴，配灵骨穴、心门穴</p>
+<p>2 针心门穴</p>
+<p>3 针通关穴、通山穴，有效</p>
+<h3 id="sec-357">（十七）心脏瓣膜病</h3>
+<p>1 火星上穴、火星下穴，配心灵穴、通心穴、通关穴</p>
+<h3 id="sec-358">（十八）心脏内膜炎</h3>
+<p>1 针心灵穴</p>
+<h3 id="sec-359">（十九）心肌炎、病毒性心肌炎</h3>
+<p>1 病毒性心肌炎：通关穴、通山穴、通天穴，配合刺血针法，治疗病毒性心肌炎2 心肌炎、病毒性心肌炎：针心门穴</p>
+<p>3 真心痛、心肌炎、心绞痛：火包穴，三棱针点刺放出黑血，有特效</p>
+<h3 id="sec-360">（二十）风湿性心脏病</h3>
+<p>1 风湿性心脏病：通关穴、通天穴、通山穴，配合四花中穴、四花副穴，点刺出血，效果佳</p>
+<p>2 一切心脏病：皆可于背部第五、六椎间及阴陵泉穴附近放血</p>
+<p>3 心脏病、痔疮：委中穴、阴陵泉穴附近放血治心脏病、痔疮，一次轻，多次愈。（阴陵泉穴附近见青筋，非心脏病即痔疮）</p>
+<p>董景昌胡文智                                                                           86</p>
+<h3 id="sec-361">（二十一）高血压</h3>
+<p>1 五岭穴点刺，有卓效</p>
+<p>2 三重穴、四花穴点刺，有效</p>
+<p>3 针重魁穴、三圣穴，特效</p>
+<p>4 针富顶穴、后枝穴、支通穴、落通穴，有效</p>
+<p>5 针灵骨穴、大白穴，有效</p>
+<p>6 先在五岭穴点刺放血，再针火硬穴，高血压立降</p>
+<p>7 委中附近点刺放血，再扎三圣穴，有效</p>
+<p>8 四花外穴出血，十宣穴及正会穴放血</p>
+<p>9 先在火连穴、火菊穴放血，针三圣穴</p>
+<p>10 针双侧的火硬穴，再针单侧心灵穴、四花上穴，特效，可当场降低30 毫米汞柱</p>
+<p>11 针双侧的行间穴、太冲透涌泉穴，再针单侧内关穴透外关穴、足三里穴，特效，可当场降低30 毫米汞柱</p>
+<p>12 五岭穴之（第四胸椎至第七胸椎两旁一寸半、或膀胱经线上的厥阴俞穴至膈俞穴）火云穴至土泄穴，点刺放血</p>
+<p>13 委中穴上青筋点刺出血</p>
+<p>14 四花中穴、四花外穴，点刺出血</p>
+<p>15 中白穴有效</p>
+<p>16 小腿外侧及足跗上见有青筋放血，有特效，若无青筋则无效。此法亦治急慢性肠炎、十二指肠溃疡</p>
+<p>17 四花外穴点刺放血</p>
+<p>18 针神耳上穴配和眼针肝区穴道，特效19 心血管引起高血压：先在五岭穴、正会穴、降压点放血，再针『心灵穴』</p>
+<p>20 脾胃引起高血压：先在五岭穴、正会穴、降压点放血，再针『四花上穴、四花中穴、四花下穴』</p>
+<p>21 肝肾引起高血压：先在五岭穴、正会穴、降压点放血，再针『上三黄穴，配三圣穴』</p>
+<p>22 高血压导致手足麻痺：五岭穴点刺放血</p>
+<h3 id="sec-362">（二十二）舒张压过高</h3>
+<p>1 背后第十五至十七椎间放血，及其旁开六寸放血</p>
+<p>2 脚背面青筋放血</p>
+<p>3 针太阳一穴、太阳二穴</p>
+<p>4 针外耳穴、三圣穴</p>
+<p>5 背后第十六椎外开六寸放血</p>
+<h3 id="sec-363">（二十三）心脏扩大、心脏肥大</h3>
+<p>1 在火曲穴、火云穴，点刺出血，配心常穴，有效</p>
+<p>2 针双灵穴、上营穴、下营穴，有效</p>
+<p>3 四花穴点刺出血，配合针心灵穴、通关穴、通天穴，极有效</p>
+<p>4 委中点点刺出血，配合火星上、火星下穴、曲陵穴、建力穴、中力穴</p>
+<p>5 背后心肺区第四、第五、第六椎间放血、针心灵穴</p>
+<p>6 后背心肺区及膏盲穴附近找压痛点放血，针通心穴、通关穴、通天穴</p>
+<p>董景昌胡文智                                                                           877 心脏扩大：（1）膏肓穴附近放血。（2）五岭穴（偏上焦部分穴道）点刺放血</p>
+<p>8 一切心脏病：皆可于背部第五、六椎间及阴陵泉穴附近点刺放血（二十四）心脏性喘息1 针地宗穴、心灵穴，配火星上穴、火星下穴</p>
+<h3 id="sec-364">（二十五）静脉瘤</h3>
+<p>1 局部点刺出血，配合针上三黄穴，有效</p>
+<p>2 于静脉瘤上点刺放血</p>
+<h3 id="sec-365">（二十六）白血球过多（血癌）</h3>
+<p>1 针上三黄穴</p>
+<p>2 可针上三黄穴的其中两穴，并旁取土昌穴成三角形倒马之指挥针法</p>
+<p>3 上三黄穴，配土灵穴，配合背部各相关反应点针刺</p>
+<p>4 针上三黄穴，有特效</p>
+<p>5 针土灵穴，特效</p>
+<h3 id="sec-366">（二十七）白血球过少</h3>
+<p>1 针土昌穴、木黄穴、木枝穴，有效</p>
+<p>2 针三重穴，有效</p>
+<p>3 针其黄穴、肝门穴</p>
+<p>4 针土灵穴，特效</p>
+<h3 id="sec-367">（二十八）红血球过少、再生障碍性贫血</h3>
+<p>1 针肝门穴</p>
+<p>2 针上三黄穴，有效</p>
+<h3 id="sec-368">（二十九）止血</h3>
+<p>1 六完穴(跌伤、刀伤、针后流血不止)2 花骨四穴（与六完穴相通）</p>
+<p>董景昌胡文智                                                                           88</p>
+<h2 id="sec-369">第十八章肝胆疾病</h2>
+<h3 id="sec-370">（一）治疗肝脏疾病常用穴道</h3>
+<p>1 上三黄穴</p>
+<p>2 肝门穴</p>
+<p>3 肝灵穴</p>
+<p>4 土灵穴</p>
+<p>5 木炎穴、木穴、指三黄穴（手指区）</p>
+<p>6 木肝穴（肘窝处）</p>
+<p>7 四花下附近青筋点刺放血</p>
+<p>8 肝俞穴（第9、10 胸椎间旁开1.5 寸，属十四经）</p>
+<p>9 肝点（耳针）</p>
+<p>10 解谿穴上七寸胫骨旁放血，可治各种肝病</p>
+<h3 id="sec-371">（二）治疗胆疾病常用穴道</h3>
+<p>1 足肝经穴道、上三黄穴</p>
+<p>2 木枝穴</p>
+<p>3 胆穴</p>
+<p>4 木黄穴、其黄穴</p>
+<h3 id="sec-372">（三）肝炎</h3>
+<p>1 针肝门穴、木耳穴、明黄穴，有效</p>
+<p>2 针上三黄穴，配木黄穴、通关穴，效果卓著</p>
+<p>3 针心门穴、肝门穴、肠门穴，效果卓著</p>
+<p>4 针三星穴、指三黄穴，有效</p>
+<p>5 针心门穴、肝门穴、肠门穴三针倒马，特效6 B 型肝炎：上三黄、肝灵穴、木炎穴，配耳针肝点、肝炎点</p>
+<p>7 一般肝炎：（1）针肝灵穴、上三黄穴</p>
+<p>（2）小腿阳明区四花中、四花下穴及其一带放血，配合针上三黄穴，配木黄穴、通关穴</p>
+<p>8 急性肝炎：火包穴出血，针上三黄穴，配肝门穴</p>
+<p>9 急性慢性肝炎特效处方：针肝门穴、明黄穴，不论急性慢性肝炎，均有特效，加针肠门穴更佳</p>
+<p>10 治各种肝病：解谿穴上七寸胫骨旁放血，可治各种肝病</p>
+<p>11 肝病：火包穴点刺放血</p>
+<h3 id="sec-373">（四）肝硬化</h3>
+<p>1 肝灵穴，配上三黄穴、三重穴</p>
+<p>2 先在三重穴、外三关穴放血，再配合针三重穴、外三关穴、上三黄穴，及耳穴之木耳穴、木硬穴、土耳董景昌胡文智                                                                           89穴、内分泌点、肿瘤穴手部相关穴位留针</p>
+<p>3 先在后背肝木区上点刺放血，再针上三黄穴</p>
+<p>4 针木炎穴、木灵穴，有效</p>
+<p>5 针肝灵穴、火包穴、三重穴，特效</p>
+<p>6 针上三黄穴，配肝门穴，效佳</p>
+<p>7 肝俞穴点刺出血，再针上三黄穴</p>
+<p>8 上曲穴用三棱针点刺放血，再针肝门穴，明黄穴</p>
+<p>9 四花外穴、肝俞穴点刺放血</p>
+<p>10 治各种肝病：解谿穴上七寸胫骨旁放血，可治各种肝病</p>
+<h3 id="sec-374">（五）肝癌</h3>
+<p>1 肝灵穴、木炎穴、上三黄穴、肝门穴、灵骨穴、大白穴、通关穴、通山穴、通天穴</p>
+<p>2 肝灵穴，配上三黄穴、三重穴</p>
+<h3 id="sec-375">（六）肝昏迷急救</h3>
+<p>1 针地宗穴</p>
+<h3 id="sec-376">（七）黄疸病</h3>
+<p>1 针上三黄穴，配木枝穴，有效</p>
+<p>2 针胆穴，配木黄穴，有效</p>
+<p>3 针上三黄穴，配木枝穴</p>
+<p>4 针胆穴，配木黄穴</p>
+<p>5 针太阳一、太阳二穴、胆穴，配木关穴</p>
+<p>6 针木枝穴、木全穴、明黄穴，配肝门穴、火菊穴</p>
+<p>7 针上三黄穴</p>
+<p>8 隐白穴、脾俞穴、胃俞穴点刺放血</p>
+<h3 id="sec-377">（八）肝火旺</h3>
+<p>1 火连穴放血，配合针木一穴、木二穴、木三穴、上三黄穴</p>
+<p>2 浅针木穴（因为木穴在大肠经上，根据脏腑别通原理，故治肝火旺极具特效）</p>
+<h3 id="sec-378">（九）胆囊炎</h3>
+<p>1 针木黄穴、木枝穴、木全穴、木脊穴，特效</p>
+<p>2 针上三黄穴，配木枝穴，奇效</p>
+<p>3 针太阳一穴、太阳二穴，配胆穴，效佳</p>
+<p>4 针天黄穴、明黄穴、其黄穴三穴，左右脚同时针刺</p>
+<p>董景昌胡文智                                                                           90</p>
+<h3 id="sec-379">（十）胆结石</h3>
+<p>1 针马快水穴，特效</p>
+<p>2 针木枝穴，配上三黄穴，特效</p>
+<p>3 针胆穴，效果佳</p>
+<h3 id="sec-380">（十一）胆结石痛止痛</h3>
+<p>1 针木枝穴，特效</p>
+<h2 id="sec-381">第十九章上消化道疾病（脾胃）</h2>
+<h3 id="sec-382">（一）治疗脾胃疾病常用穴道</h3>
+<p>1 通关穴、通山穴、通天穴，特效</p>
+<p>2 四花上穴、四花中穴、四花下穴</p>
+<p>3 通肾穴、通胃穴</p>
+<p>4 门金穴</p>
+<p>5 正土穴</p>
+<h3 id="sec-383">（二）治疗胃疾病常用穴道</h3>
+<p>1 通关穴、通山穴、通天穴，特效</p>
+<p>2 水金穴透水通穴，特效</p>
+<p>3 门金穴，特效</p>
+<p>4 梁丘穴（十四经）</p>
+<p>5 四花上穴、四花中穴、四花下穴</p>
+<p>6 正土穴区域（手掌），特效</p>
+<p>7 土胃一穴、土胃二穴、土胃三穴（下臂）</p>
+<p>8 解谿穴附近（脚踝），特效</p>
+<p>9 通肾穴、通胃穴，特效</p>
+<p>10（鼻梁），特效</p>
+<p>11 骨关穴微针</p>
+<h3 id="sec-384">（三）胃病</h3>
+<p>1 久年胃病(1) 久年胃病针灵骨穴，效果甚佳</p>
+<p>(2) 针土水穴、四花上穴、门金穴，配水金穴、水通穴</p>
+<p>2 慢性胃炎(1) 四花中穴、四花副穴点刺放血(2) 内庭穴至解谿穴点刺放血</p>
+<p>董景昌胡文智                                                                           913 四花穴点刺出血，再针通胃穴、通肾穴、通关穴、通天穴，特效</p>
+<p>4 上谿穴、下谿穴点刺出血，再针四花上穴、指胃穴，效佳</p>
+<p>5 针土水穴、土兴穴、三齿穴，配四花上穴</p>
+<p>6 针四花上穴、四花外穴、侧三里穴，三者成横倒马针法</p>
+<p>7 四花中穴、四花外穴点刺出血，再针通关穴、通山穴，特效</p>
+<p>8 胃炎:针门金穴</p>
+<h3 id="sec-385">（四）胃溃疡</h3>
+<p>1 针水金穴、水通穴，奇效</p>
+<p>2 上谿穴、下谿穴点刺出血、再针通胃穴、通背穴、通天穴、通关穴，特效</p>
+<p>3 火星上穴、火星下穴、指胃穴、三毛穴</p>
+<p>4 足小腿阳明区点刺出血，针土水穴、四花上穴、四花外穴</p>
+<p>5 水金穴、水通穴上的青筋点刺出血，配合针四花穴</p>
+<p>6 四花中穴、四花副穴点刺放血</p>
+<h3 id="sec-386">（五）胃酸过多</h3>
+<p>1 针天皇穴、肾关穴、通胃穴，有效</p>
+<p>2 针通关穴、通胃穴，效果佳</p>
+<p>3 针土水穴，或点刺放血</p>
+<p>4 针天皇穴、肾关穴</p>
+<p>5 针通天穴、通胃穴</p>
+<p>6 胃酸过多胃痛：四花中穴、四花副穴点刺放血</p>
+<h3 id="sec-387">（六）胃穿孔（胃溃疡）</h3>
+<p>1 四花穴点刺出血，再针通胃穴、通肾穴、通关穴、通天穴，特效</p>
+<p>2 上谿穴、下谿穴点刺出血，再针四花上穴、指胃穴，效佳</p>
+<p>3 针门金穴</p>
+<p>4 四花中穴、四花外穴点刺出血，再针通关穴、通山穴，特效</p>
+<p>5 久年胃病（1）久年胃病针灵骨穴，效果甚佳</p>
+<p>（2）针土水穴、四花上穴、门金穴，配水金穴、水通穴</p>
+<p>6 胃痛（1）针土水穴、土兴穴、三齿穴，配四花上穴</p>
+<p>（2）针四花上穴、四花外穴、侧三里穴，三者成横倒马针法</p>
+<h3 id="sec-388">（七）胃出血</h3>
+<p>1 胃毛七穴、四花中穴、四花副穴点刺放血</p>
+<p>董景昌胡文智                                                                           92</p>
+<h3 id="sec-389">（八）急性胃炎、急性胃痛</h3>
+<p>1 针肠门穴、门金穴、四花上穴，效果卓著</p>
+<p>2 在四花穴、上谿、下谿穴点刺出血，立愈</p>
+<p>3 针灵骨穴、大白穴、上白穴，效果极佳</p>
+<p>4 针指胃穴、土水穴、正土穴，配心灵穴、手解穴</p>
+<p>5 四花中穴点刺出血，特效</p>
+<p>6 针土水穴</p>
+<p>7 针水金穴、水通穴，奇效</p>
+<p>8 上谿穴、下谿穴点刺出血、再针通胃穴、通背穴、通天穴、通关穴，特效</p>
+<p>9 四花中穴、四花外穴点刺出血，再针通关穴、通山穴，特效</p>
+<p>10 急性胃炎: 针门金穴</p>
+<p>11 急性胃痛(1) 四花中穴、四花副穴点刺放血(2) 曲泽穴、委中穴点刺放血(3) 五岭穴之中焦部份点刺放血（胃俞穴附近）</p>
+<h3 id="sec-390">(九) 反胃、呕吐</h3>
+<p>1 针神耳上穴，特效</p>
+<p>2 在十八星穴点刺出血、再针门金穴或四花上穴，特效</p>
+<p>3 针天皇穴，有奇效</p>
+<p>4 重症可在五岭穴点刺，立愈</p>
+<p>5 四花上穴点刺出血，针神耳上穴</p>
+<p>6 呕吐(1) 三眼穴、开脾穴、土水穴、正土穴</p>
+<h3 id="sec-391">(2) 总枢穴点刺出血，特效</h3>
+<h3 id="sec-392">(3) 四花中穴点刺出血，有效</h3>
+<h3 id="sec-393">(4) 针水金穴、水通穴，有效</h3>
+<p>7 翻胃:火膝穴、心门穴、肠门穴、心灵穴</p>
+<p>8 反胃(1) 针天皇穴、肾关穴</p>
+<h3 id="sec-394">(2) 总枢穴点刺出血</h3>
+<p>9 幽门阻塞呕吐:脚背及背部第四～六椎放血</p>
+<p>10 呕吐不止:金津穴、玉液穴放血</p>
+<p>11 呕吐（五脏不安）(1) 十八星穴点刺放血（总枢穴点刺放血）</p>
+<h3 id="sec-395">(2) 五岭穴点刺放血</h3>
+<p>12 食物中毒呕吐:内关穴、止吐穴、中脘穴、筑宾穴，特效13 止吐特效:心灵一穴透向心灵三穴，配公孙穴，止吐特效14 解急性肠胃炎上吐下泻(1) 四花中穴、四花副穴、四花外穴点刺放血(2) 曲泽穴、委中穴点刺放血</p>
+<h3 id="sec-396">(十) 急性肠胃炎、上吐下泻</h3>
+<p>1 食物中毒呕吐:内关穴、止吐穴、中脘穴、筑宾穴，特效2 止吐特效:心灵一穴透向心灵三穴，配公孙穴，止吐特效董景昌胡文智                                                                           933 解急性肠胃炎上吐下泻(1) 四花中穴、四花副穴、四花外穴点刺放血(2) 曲泽穴、委中穴点刺放血</p>
+<h3 id="sec-397">（十一）肠胃不适剧吐（神经性妊振呕吐）</h3>
+<p>1 食物中毒呕吐:内关穴、止吐穴、中脘穴、筑宾穴，特效2 止吐特效:心灵一穴透向心灵三穴，配公孙穴，止吐特效5 针通心穴、通关穴、通天穴，配通胃穴</p>
+<h3 id="sec-398">（十二）中毒（含食物、药物中毒）</h3>
+<p>1 针分枝上穴、分枝下穴，特效</p>
+<p>2 手解穴，配金营上下穴，有效</p>
+<p>3 针手五金穴、手千金穴，配分枝穴，另在小腿阳明区、膝后太阳区放血</p>
+<p>4 针天耳穴、手解穴、骨关穴、木关穴</p>
+<p>5 西药中毒：董公景昌曾以手解穴治疗西药中毒</p>
+<p>6 解毒穴：金营上、金营下穴、分枝穴、骨关、木关，及手解穴、解穴</p>
+<h3 id="sec-399">（十三）胃胀气</h3>
+<p>1 针门金穴、四花下穴、腑肠穴，特效，或可上述穴位点刺放血</p>
+<p>2 针灵骨穴、大白穴，有效</p>
+<p>3 针四花上穴，配门金穴，奇效</p>
+<p>4 针土航一穴、木一穴、木二穴、木三穴、木华一穴、木华二穴、脾肿穴</p>
+<h3 id="sec-400">（十四）腹胀</h3>
+<p>1 针四花上穴，配门金穴，特效</p>
+<p>2 针四花下穴、腑阳穴，配门金穴，特效</p>
+<p>3 针灵骨穴，配木顶穴，效果甚佳</p>
+<h3 id="sec-401">（十五）消化不良</h3>
+<p>1 针三眼穴、健脾穴、指三黄穴</p>
+<p>2 五金穴及四花穴附近放血，针四花穴、土水穴</p>
+<h3 id="sec-402">（十六）食欲不振</h3>
+<p>1 开脾穴</p>
+<p>2 灵骨穴</p>
+<p>董景昌胡文智                                                                           94</p>
+<h3 id="sec-403">（十七）调胃肠机能、促进消化能力</h3>
+<p>1 针通关穴、通山穴、通天穴，配四花穴</p>
+<h3 id="sec-404">（十八）胃下垂</h3>
+<p>1 针通关穴、通天穴、通肾穴、通胃穴，特效</p>
+<p>2 针侧三里穴、侧下三里穴，特效</p>
+<h3 id="sec-405">（十九）胃癌（含胃腺癌）</h3>
+<p>1 针双灵穴、灵骨穴、门金穴，效佳</p>
+<p>2 针门金穴、四花上穴、上三黄穴，有效</p>
+<h3 id="sec-406">（二十）十二指肠溃疡</h3>
+<p>1 在上谿、下谿附近脚面青紫筋点刺出血，再针门金穴、四花上穴，特效</p>
+<p>2 针正土穴，配通胃穴、通肾穴、通关穴、通天穴，有卓效</p>
+<p>3 针肝门穴、肠门穴、土胃一穴、土胃二穴、土胃三穴，特效</p>
+<p>4 四花上穴、四花中穴，配水金穴、水通穴及门金穴</p>
+<p>5 通肾穴、通胃穴、通背穴，加配灵骨穴、四花穴、门金穴，若嘴角水金穴、水通穴有异色时，可加针水金穴、水通穴</p>
+<p>6 外踝四周、小腿阳明区放血，针三毛穴、正土穴、灵骨穴</p>
+<p>7 四花中穴、四花外穴、点刺，特效</p>
+<p>8 解谿穴附近点刺，有效</p>
+<p>9 内庭穴至解谿穴上青筋点刺放血</p>
+<p>10 外踝附近点刺放血</p>
+<p>11 内庭穴至解谿穴上青筋点刺放血，外踝附近点刺放血</p>
+<p>12 十二指肠溃疡、急慢性肠炎、高血压：小腿外侧及足跗上见有青筋放血，有特效，若无青筋则无效。此法亦治急慢性肠炎、高血压</p>
+<h3 id="sec-407">（二十一）脾肿大（痞瑰）</h3>
+<p>1 针三重穴，特效</p>
+<p>2 针健脾穴、三眼穴、脾肿穴，特效</p>
+<p>3 针土昌穴、脾灵穴，奇效</p>
+<p>4 针木斗穴、木留穴、土昌穴，效果甚佳</p>
+<p>5 腰背脾胃区找压痛点及足小腿阳明区找青筋放血，针土灵穴，配土昌一穴、土昌二穴（使用指挥针法）</p>
+<p>6 针木斗穴，木留穴</p>
+<p>7 针三重穴</p>
+<p>董景昌胡文智                                                                           95</p>
+<h3 id="sec-408">（二十二）脾脏发炎</h3>
+<p>1 针脾肿一穴、脾肿二穴、三眼穴</p>
+<h3 id="sec-409">（二十三）胰脏炎</h3>
+<p>1 健脾穴、三眼穴、正土穴，配内白穴、三叉二穴</p>
+<h3 id="sec-410">（二十四）打嗝、呃逆</h3>
+<p>1 针火星上穴，特效</p>
+<p>2 心灵一穴、心灵二穴、心灵三穴，特效</p>
+<h2 id="sec-411">第二十章下消化道疾病（大肠、直肠）</h2>
+<h3 id="sec-412">（一）治疗肠道疾病常用穴道</h3>
+<p>1 门金穴、四花上穴</p>
+<p>2 肠门穴</p>
+<p>3 腑肠穴</p>
+<p>4 通关穴、通山穴、通天穴</p>
+<p>5 大间穴、侧间穴、小间穴</p>
+<p>6 足三里透上巨虚、下巨虚穴（十四经）</p>
+<p>7 上高穴、下高穴</p>
+<p>8 土兴穴</p>
+<p>9 腑巢二十三穴</p>
+<p>10 其门穴、其正穴、其角穴</p>
+<p>11 四花上穴、四花中穴、四花下穴点刺放血12 委中附近点刺放血13 腑肠一穴、腑肠二穴14 肠病总治：四花中穴、四花外穴点刺放血</p>
+<h3 id="sec-413">（二）急性胃肠炎</h3>
+<p>1 土兴一穴、土兴二穴、指五金穴、指千金穴，配手解穴、四花上穴</p>
+<p>2 针金营上穴、金营下穴，配肠门穴、肝门穴、腑肠穴</p>
+<p>3 四花中穴、四花副穴、四花外穴点刺放血</p>
+<p>4 各种急慢性肠炎、高血压、十二指肠溃疡：小腿外侧及足跗上见有青筋放血，有特效，若无青筋则无效</p>
+<p>此法亦治高血压、十二指肠溃疡</p>
+<p>董景昌胡文智                                                                           96</p>
+<h3 id="sec-414">（三）急性肠炎</h3>
+<h3 id="sec-415">（四）慢性肠炎</h3>
+<p>1 针门金穴，特效</p>
+<p>2 肠门穴、足千金穴</p>
+<p>3 各种急慢性肠炎、高血压、十二指肠溃疡：小腿外侧及足跗上见有青筋放血，有特效，若无青筋则无效</p>
+<p>此法亦治高血压、十二指肠溃疡</p>
+<h3 id="sec-416">（五）肠癌</h3>
+<p>1 在腑巢穴点刺出血，再针肠门穴、上高穴、下高穴效佳，及手部相关穴位埋针</p>
+<p>2 针通肠穴，配四花外穴里穴，有效</p>
+<p>3 腑巢穴点刺出血，再针足五金穴、足千金穴、三重穴，特效</p>
+<h3 id="sec-417">（六）肠出血</h3>
+<p>1 在三灵穴、三权穴、上俞穴、下俞穴、正阳一、正阳二、正阳三穴点刺出血，再针其门穴、其角穴、其正穴</p>
+<p>2 四花中穴、四花外穴点刺出血，再针姐妹穴</p>
+<h3 id="sec-418">（七）小肠胀气</h3>
+<p>1 针门金穴，配四花下穴，特效</p>
+<p>2 木穴放血，针大间穴、中间穴、小间穴、外间穴，效佳</p>
+<h3 id="sec-419">（八）小腹胀</h3>
+<p>1 腕顺一穴、腕顺二穴</p>
+<h3 id="sec-420">（九）盲肠炎、阑尾炎</h3>
+<p>1 在腑巢穴点刺出血，再针上高穴、下高穴，特效</p>
+<p>2 四花穴、三重穴点刺出血，奇效</p>
+<p>3 四花中、四花下穴、腑肠穴一带点刺，针上高穴、下高穴</p>
+<p>4 四花中穴、四花外穴，点刺出血，有奇效</p>
+<p>5 四花中穴、四花副穴、四花外穴点刺放血</p>
+<p>6 慢性盲肠炎：先在小腿外侧及门金穴及四花穴附近放血，再针腑肠穴、四花下穴、肠门穴、门金穴</p>
+<p>7 治中腹肠痛：四花中穴、四花外穴和足千金穴齐下成为横三针</p>
+<p>董景昌胡文智                                                                           97</p>
+<h3 id="sec-421">（十）十二指肠溃疡</h3>
+<p>1 内庭穴至解谿穴上青筋点刺放血</p>
+<p>2 外踝附近点刺放血</p>
+<h3 id="sec-422">（十一）腹痛</h3>
+<p>1 针四花上穴，配门金穴，特效</p>
+<p>2 针肠门穴，配通胃穴，效果甚佳</p>
+<p>3 针上高穴、下高穴，效佳</p>
+<p>4 针手五金穴、手千金穴</p>
+<p>5 针大间穴、侧间穴、小间穴、土兴一穴、土兴二穴</p>
+<p>6 针指五金穴、指千金穴、灵骨穴</p>
+<p>7 四花中穴、四花副穴点刺放血</p>
+<p>8 急性腹痛：曲泽穴、委中穴点刺放血</p>
+<h3 id="sec-423">（十二）便秘</h3>
+<p>1 针其门穴、其角穴、其正穴，花骨四穴</p>
+<p>2 腰灵穴、土水穴、腑肠穴，配通天穴、驷马穴</p>
+<h3 id="sec-424">（十三）痔疮</h3>
+<p>1 针其门穴、其角穴、其正穴，特效</p>
+<p>2 在上、下俞穴、双奇穴、正阳一、正阳二、正阳三穴、三权穴、三灵穴、三弼穴、木枝穴、木陵穴、火灵穴等穴点刺出血，特效</p>
+<p>3 膝后太阳区及阴陵泉穴一带见青筋放血，在针博球穴</p>
+<p>4 腘部膝后太阳区找青筋放血，再找脊柱两旁出现丘疹样突起反应点或红色反应点放血</p>
+<p>5 委中穴出血，特效</p>
+<p>6 先针其门穴、其正穴、其角穴，再于委中穴上下左右放血，特效7 痔疮特效刺络部位：膝盖后窝后头区（委中线），乃是治疗痔疮的特效刺络部位8 痔疮、心脏病：委中穴、阴陵泉穴附近放血治心脏病、痔疮，一次轻，多次愈。（阴陵泉穴附近见青筋，非心脏病即痔疮）</p>
+<h3 id="sec-425">（十四）大便脱肛</h3>
+<p>1 针其门穴、其角穴、其正穴</p>
+<p>2 在上俞穴、下俞穴、双奇穴、正阳一、正阳二、正阳三穴、三权穴、三灵穴、三弼穴、木枝穴、木陵穴、火灵穴等穴点刺出血</p>
+<p>3 大便困难：委中放血，针灵骨穴，腑肠穴、水金穴、四花穴</p>
+<p>董景昌胡文智                                                                           98</p>
+<h3 id="sec-426">（十五）直肠炎</h3>
+<p>1 针其门穴、其正穴、其角穴、正土穴，配三重穴、外三关穴</p>
+<h3 id="sec-427">（十六）五更泄</h3>
+<p>1 针腑肠穴、通肾穴、通胃穴，配感冒穴，配合加神阙穴艾灸</p>
+<h3 id="sec-428">（十七）绞肠痧</h3>
+<p>1 在腑巢穴点刺出血，再针侧三里穴</p>
+<h3 id="sec-429">（十八）疝气、小肠疝气</h3>
+<p>1 针大间穴、小间穴、中间穴、侧间穴、浮间穴，特效</p>
+<p>2 针天阳穴、人阳穴、地阳穴，配内阴穴、沈阴穴</p>
+<p>3 针海豹穴</p>
+<p>4 疝气：内踝附近点刺放血</p>
+<p>5 小肠疝气：（1）内踝至三阴交穴一带点刺出血（2）大间穴、小间穴、外间穴、中间穴、浮间穴任选三～四穴用针</p>
+<h2 id="sec-430">第二十一章泌尿系统疾病（肾、膀胱、尿道）</h2>
+<h3 id="sec-431">（一）治疗肾脏疾病常用穴道</h3>
+<p>1 下三皇穴（天皇穴、地皇穴、人皇穴）</p>
+<p>2 腕顺一穴、腕顺二穴</p>
+<p>3 通肾穴、通胃穴、通背穴</p>
+<p>4 水金穴、水通穴</p>
+<p>5 五形穴</p>
+<p>6 肾关穴</p>
+<p>7 三神穴深刺</p>
+<h3 id="sec-432">（二）治疗泌尿道疾病常用穴道</h3>
+<p>1 下三皇穴（天皇穴、地皇穴、人皇穴），特效2 针通肾穴、通胃穴、通背穴，特效3 针其门穴、其正穴、其角穴，特效董景昌胡文智                                                                           99</p>
+<h3 id="sec-433">(三) 急慢性肾脏炎</h3>
+<p>1 针五形穴，特效</p>
+<p>2 针腕顺一穴、腕顺二穴，中白穴，特效</p>
+<p>3 针水金穴、水通穴，配马金水穴，特效</p>
+<p>4 针通肾穴、通胃穴，配下三皇穴，有卓效</p>
+<p>5 针上士穴、正水穴，效佳</p>
+<p>6 针灵骨穴，配肾关穴，有卓效</p>
+<p>7 针玉火穴，配水中穴、水腑穴，有卓效</p>
+<p>8 先在五形穴放血，然后针水相穴、水仙穴、下三皇穴</p>
+<p>9 病位区点刺放血，可加针侧下三里、水愈穴、腕顺穴、三神穴</p>
+<p>10 肾炎（1）针通肾穴、通胃穴、通背穴，甚效</p>
+<h3 id="sec-434">（2）水俞穴，三棱针刺出黄水</h3>
+<p>11 肾脏炎（1）水俞穴扎出黄水点刺放血（2）腑巢二十三穴点刺放血（3）肾脏周围点刺放血</p>
+<h3 id="sec-435">（四）尿蛋白过高</h3>
+<p>1 五形穴放血、针下三皇穴、三神穴、分枝穴</p>
+<p>2 针通肾穴、通胃穴，配下三皇穴</p>
+<p>3 针五形穴</p>
+<h3 id="sec-436">（五）肾孟炎</h3>
+<p>1 可针三叉三穴、中白穴、三海穴、正水穴，配灵骨穴、下三皇穴</p>
+<p>2 针通肾穴、通胃穴，配下三皇穴</p>
+<p>3 针五形穴</p>
+<h3 id="sec-437">（六）水肿（肾炎引起）</h3>
+<p>1 针双灵一穴、双灵二穴、分水穴、水清穴、三叉三穴，配下三皇穴</p>
+<p>2 针通肾穴、通胃穴，配下三皇穴</p>
+<p>3 针五形穴</p>
+<p>4 治腿肿：针通天穴</p>
+<p>5 治脸肿及全身肿：针通肾穴、通胃穴、通背穴</p>
+<h3 id="sec-438">（七）四肢浮肿</h3>
+<p>1 针下三皇穴、通天穴</p>
+<p>2 针通肾穴、通胃穴，配下三皇穴</p>
+<p>3 针五形穴</p>
+<p>董景昌胡文智                                                                          100</p>
+<h3 id="sec-439">（八）肾结石痛</h3>
+<p>1 针马金水穴、马快水穴，配下三皇穴、三神穴、水愈穴</p>
+<p>2 针马金水穴</p>
+<h3 id="sec-440">（九）小便癃闭</h3>
+<p>1 针五形穴，有效</p>
+<p>2 针下三皇穴，配李白穴、云白穴，有卓效</p>
+<p>3 针水曲穴、六完穴，配还巢穴、中白穴、下白穴</p>
+<p>4 针肩中穴，云白穴，下曲穴</p>
+<p>5 针下三皇穴</p>
+<h3 id="sec-441">（十）膀胱炎</h3>
+<p>1 针腑快穴，效佳</p>
+<p>2 针七快穴、六快穴，配下白穴，效果甚佳</p>
+<p>3 针通肾穴、通背穴、通胃穴三穴</p>
+<p>4 针其门穴、其角穴、其正穴，特效</p>
+<h3 id="sec-442">（十一）膀胱结石</h3>
+<p>1 针木枝穴，配马金水穴、马快水穴、六快穴、七快穴</p>
+<p>2 针马快水穴</p>
+<h3 id="sec-443">（十二）尿道结石</h3>
+<p>1 针六快穴、七快穴，配水愈穴、木枝穴</p>
+<h3 id="sec-444">（十三）尿道炎</h3>
+<p>1 针李白穴、云白穴，有卓效</p>
+<p>2 针下三皇穴，配通肾穴、通背穴，有特效</p>
+<p>3 针其门穴、其角穴、其正穴，有特效，可当场立即止痛</p>
+<p>4 针李白穴、云白穴、浮间穴</p>
+<p>5 马快水穴</p>
+<p>6 灵骨穴、火主穴</p>
+<h3 id="sec-445">（十四）淋浊</h3>
+<p>1 分枝上下穴，有效</p>
+<p>董景昌胡文智                                                                          1012 通肾穴、通胃穴，配下三皇穴，有效</p>
+<p>3 针中白穴、下白穴，配水曲穴、水曲穴、六完穴、水金穴、水通穴</p>
+<p>4 针其门穴、其角穴、其正穴，特效</p>
+<p>5 针通肾穴、通胃穴、通背穴</p>
+<p>6 马快水穴</p>
+<p>7 针其门穴、其角穴、其正穴，特效</p>
+<h3 id="sec-446">（十五）小便痛</h3>
+<p>1 针分枝上穴、分枝中穴、人皇穴、水曲穴、六完穴</p>
+<p>2 针其门穴、其角穴、其正穴</p>
+<p>3 针肾关穴、灵骨穴，特效（双侧取穴）</p>
+<p>4 针其门穴、其角穴、其正穴，特效</p>
+<h3 id="sec-447">（十六）小便出血、血淋</h3>
+<p>1 针下三皇穴</p>
+<p>2 针其门穴、其角穴、其正穴</p>
+<p>3 针肾关穴、灵骨穴，特效（双侧取穴）</p>
+<h3 id="sec-448">（十七）频尿、尿意频数</h3>
+<p>1 针腑快穴、六快穴，有效</p>
+<p>2 针海豹穴、马金水穴，有效</p>
+<p>3 针下三皇穴，效佳</p>
+<p>4 针水曲穴、火主穴</p>
+<p>5 针花骨一穴、花骨四穴</p>
+<p>6 针海豹穴、木妇穴，特效</p>
+<p>7 针马快水穴，有效</p>
+<p>8 针肾关穴，尤其特效</p>
+<p>9 尿频、夜尿多的特效处方：特效处方：肾关穴、灵骨穴治尿频，特效（治疗夜尿多、白天频尿，疗效优于十四经，需双侧取穴）</p>
+<h2 id="sec-449">第二十二章生殖系统疾病</h2>
+<h3 id="sec-450">（一）补肾气常用穴道</h3>
+<p>1 针肾关穴（为董景昌先生治疗肾亏第一大穴）</p>
+<p>2 针下三皇穴</p>
+<p>3 针水金穴、水通穴</p>
+<p>4 针肾关穴、通肾穴、三神穴</p>
+<p>董景昌胡文智                                                                          1025 肾亏头昏、腰酸：针通肾穴、通胃穴、通背穴、腕顺穴</p>
+<p>6 针中白穴、下白穴（因为中白穴、下白穴在三焦经上，根据脏腑别通原理，故补肾作用极佳（二）男子肾亏1 针指肾穴、腕顺一穴、腕顺二穴</p>
+<p>2 针下三皇穴</p>
+<p>3 针水金穴、水通穴</p>
+<p>4 针肾关穴、通肾穴、三神穴</p>
+<p>5 肾亏头昏、腰酸：针通肾穴、通胃穴、通背穴、腕顺穴</p>
+<h3 id="sec-451">（三）遗精</h3>
+<p>1 针下三皇穴</p>
+<h3 id="sec-452">（四）阳萎早泄</h3>
+<p>1 针下三皇穴，配通肾穴，效果甚佳</p>
+<p>2 针水金穴、水通穴，有效</p>
+<p>3 针姐妹穴、感冒穴，配人皇穴及关元穴、中枢穴艾灸</p>
+<p>4 针肾关穴</p>
+<p>5 针三神穴</p>
+<p>6 针下三皇穴，再配水金穴、水通穴更佳</p>
+<h3 id="sec-453">（五）前列腺肿大</h3>
+<p>1 针天阳穴、地阳穴、人阳穴，配地皇穴、三重穴</p>
+<p>2 针天阳穴、地阳穴、人阳穴、内阴穴、沈阴穴3 针下三皇穴4 针三重穴（六）摄护腺肿大1 针指大间穴、外间穴、姐妹三穴</p>
+<p>2 针天阳穴、地阳穴、人阳穴、内阴穴、沈阴穴3 针下三皇穴4 针三重穴（七）睪丸癌、睪丸炎1 针天阳、地阳、人阳穴，特效</p>
+<p>2 针沈阴穴、内阴穴，有效，可留针</p>
+<p>董景昌胡文智                                                                          1033 在下三皇穴点刺出血有效</p>
+<p>4 内踝至天皇穴一带点刺放血，针内阴穴、沈阳穴、人阳穴</p>
+<p>5 食指第二节外侧青筋放血，针天阳、地阳、人阳穴配下三皇穴</p>
+<p>6 内踝至三阴交穴一带，点刺出血</p>
+<h3 id="sec-454">（八）阴囊水肿</h3>
+<p>1 针天阳穴、地阳穴、人阳穴</p>
+<h3 id="sec-455">（九）阴茎痛</h3>
+<p>1 针天阳穴、地阳穴、人阳穴，配内阴穴、沈阴穴</p>
+<h3 id="sec-456">（十）龟头炎</h3>
+<p>1 针下三皇穴，再加中极穴更佳</p>
+<h3 id="sec-457">（十一）隐睪症</h3>
+<p>1 针天阳穴、地阳穴、人阳穴，配沈阴穴、人皇穴</p>
+<h3 id="sec-458">（十二）疝气、小肠疝气</h3>
+<p>1 针大间穴、小间穴、中间穴、侧间穴、浮间穴，特效</p>
+<p>2 针天阳穴、人阳穴、地阳穴，配内阴穴、沈阴穴</p>
+<p>3 针海豹穴</p>
+<p>4 疝气：内踝附近点刺放血</p>
+<p>5 小肠疝气：（1）内踝至三阴交穴一带点刺出血（2）大间穴、小间穴、外间穴、中间穴、浮间穴任选三～四穴用针（十三）花柳病1 针姐妹穴，配分枝上穴、分枝下穴，严重者加驷马穴及上三黄穴</p>
+<h3 id="sec-459">（十四）梅毒、淋病</h3>
+<p>1 分枝上穴、分枝下穴</p>
+<h3 id="sec-460">（十五）纵欲寒痺</h3>
+<p>1 针三重穴，配水金穴、水通穴、木黄穴、灵骨穴</p>
+<p>董景昌胡文智                                                                          104</p>
+<h2 id="sec-461">第二十三章妇科疾病</h2>
+<h3 id="sec-462">（一）治疗妇科疾病常用穴道</h3>
+<p>1 妇科五穴</p>
+<p>2 上三黄穴（天黄穴、明黄穴、其黄穴）</p>
+<p>3 凤巢穴</p>
+<p>4 还巢穴</p>
+<p>5 通肾穴</p>
+<p>6 云白穴、李白穴</p>
+<p>7 其门穴、其角穴、其正穴</p>
+<p>8 姐妹三穴、木妇穴</p>
+<p>9 门金穴</p>
+<p>10 三阴交穴、中极穴、关元穴</p>
+<h3 id="sec-463">（二）赤白带</h3>
+<p>1 针妇科穴，上三黄穴，有卓效</p>
+<p>2 针下三皇穴，配通肾穴，奇效</p>
+<p>3 针还巢穴，配水金穴、水通穴，特效</p>
+<p>4 针姐妹穴，配上三黄穴，效果卓著</p>
+<p>5 针还巢穴，配水金穴、水通穴</p>
+<p>6 针姐妹穴，配上三黄穴</p>
+<p>7 其门穴、其角穴、其正穴</p>
+<p>8 天宗穴，配凤巢穴、还巢穴</p>
+<p>9 云白穴、妇科穴，配上三黄穴</p>
+<p>10 火包穴、妇灵穴放血，针木妇穴、妇科穴</p>
+<p>11 姐妹穴，配妇科穴，分枝穴</p>
+<p>12 针还巢穴</p>
+<p>13 针妇科穴</p>
+<p>14 针姐妹三穴、木妇穴</p>
+<p>15 针通肾穴、通背穴、通胃穴，有效</p>
+<p>16 三江穴点刺放血</p>
+<p>17 十七椎下、八髎穴点刺放血</p>
+<h3 id="sec-464">（三）阴道炎</h3>
+<p>1 针李白穴、云白穴、海豹穴，特效</p>
+<p>2 针妇科穴，具有卓效</p>
+<p>3 针云白穴、海豹穴</p>
+<p>董景昌胡文智                                                                          105</p>
+<h3 id="sec-465">（四）阴道痒痛</h3>
+<p>1 针天宗穴，配妇科穴、驷马穴</p>
+<p>2 针云白穴、李白穴、海豹穴、妇科穴</p>
+<h3 id="sec-466">（五）阴门肿、阴肿</h3>
+<p>1 针还巢穴、凤巢穴、妇科穴</p>
+<p>2 针还巢穴</p>
+<p>3 针妇科穴</p>
+<h3 id="sec-467">（六）子宫瘤（子宫癌、子宫炎）</h3>
+<p>1 针妇科穴，配妇灵一穴、妇灵二穴，特效</p>
+<p>2 针凤巢穴、还巢穴，有卓效</p>
+<p>3 针姐妹穴，配木妇穴，效果卓著</p>
+<p>4 针门金穴、其门穴、其角穴、其正穴、三重穴，特效</p>
+<p>5 针妇科穴，配还巢穴、妇灵一穴、妇灵二穴</p>
+<p>6 三江穴、腑巢二十三穴放血，针火主穴，火硬穴、木妇穴</p>
+<p>7 水晶穴、水仙穴一带青筋放血，针妇科穴、三重穴、灵骨穴</p>
+<p>8 子宫肌瘤：（1）妇科穴、三重穴，再配不定穴针法。（2）姐妹穴配妇科穴</p>
+<p>9 子宫颈癌 ：针外三关穴，配妇科穴。配合膝下外侧肺区寻找怒张的血络或皮肤暗紫处，点刺放血10 子宫胀：水晶穴放血，针妇科穴、灵骨穴、三重穴</p>
+<p>11 子宫不正：针凤巢穴、妇科穴、还巢穴</p>
+<p>12 子宫诸疾：针妇科穴、凤巢穴、还巢穴、配门金穴、水曲穴、火主穴</p>
+<p>13 子宫瘤：（1）还巢穴，姐妹三穴</p>
+<h3 id="sec-468">（2）重子穴至重仙穴直线上点刺出血，再针还巢穴</h3>
+<h3 id="sec-469">（3）妇科穴特效</h3>
+<p>14 子宫炎：三江穴点刺放血</p>
+<h3 id="sec-470">（七）子宫痛</h3>
+<p>1 针妇科穴，特效，可配合还巢穴</p>
+<h3 id="sec-471">（八）子宫病</h3>
+<p>1 针水曲穴</p>
+<p>2 妇科穴</p>
+<h3 id="sec-472">（九）卵巢炎</h3>
+<p>1 治法同子宫瘤(子宫癌、子宫炎)</p>
+<p>董景昌胡文智                                                                          1062 针灵骨穴、大白穴、人皇穴，有效</p>
+<p>3 针其门穴、其角穴、其正穴</p>
+<p>4 妇灵穴放血，针李白穴、云白穴</p>
+<p>5 针凤巢穴、还巢穴、妇科穴</p>
+<h3 id="sec-473">（十）月经不调</h3>
+<p>1 妇科穴、还巢穴、门金穴、灵骨穴</p>
+<p>2 妇灵穴放血、针木妇穴、花骨四穴</p>
+<p>3 上三黄穴，配妇科穴，长期扎针</p>
+<h3 id="sec-474">（十一）崩漏</h3>
+<p>1 针妇科穴、凤巢穴，配通肾穴、通背穴</p>
+<h3 id="sec-475">（十二）经闭</h3>
+<p>1 三江穴放血，针灵骨穴、妇科穴</p>
+<p>2 三江穴点刺放血</p>
+<h3 id="sec-476">（十三）经痛、痛经</h3>
+<p>1 针四花穴、门金穴、灵骨穴</p>
+<p>2 肺巢二十三穴放血，再针门金穴、四花穴、妇科穴</p>
+<p>3 针妇灵穴、火包穴、门金穴</p>
+<p>4 针妇科穴，配天枢穴、中极穴，加四花穴、门金穴</p>
+<p>5 妇科穴，配上三黄穴可调月经</p>
+<p>6 下泉穴、中泉穴、上泉穴，配灵骨穴、门金穴7 木妇穴、门金穴、四花穴加灵骨穴、大白穴</p>
+<p>8 针云白穴、李白穴、配合手指妇科穴，特效</p>
+<p>9 针驷马二穴、人皇穴、姐妹穴</p>
+<p>10 针木妇穴</p>
+<p>11 针妇科穴，特效</p>
+<p>12 门金穴，特效</p>
+<p>13 针妇科穴、人皇穴，配合眼针下焦区（眉头）、肾区（眉中），有特效，可当场立即止痛（十四）乳房肿痛1 四花中穴、四花副穴点刺放血，针三重穴</p>
+<p>2 后背心肺区放血，及足膝一带青筋放血，针分枝穴、外三关穴、双龙穴</p>
+<p>3 四花中穴、四花副穴点刺放血</p>
+<p>4 针双龙穴、肩峰穴，配外三关穴</p>
+<p>董景昌胡文智                                                                          107</p>
+<h3 id="sec-477">（十五）乳腺炎</h3>
+<p>1 心肺区及肝木区（即第四到七胸椎旁一寸半）上有红色小点状丘疹或压痛点点刺放血（患侧）</p>
+<p>2 不定穴中央及其背后对应区放血，三重穴、四花穴上青筋放血，最后在同侧井穴放血</p>
+<p>3 针肩中穴、建中穴、分枝穴、三重穴</p>
+<p>4 针双龙穴、肩峰穴，配外三关穴</p>
+<h3 id="sec-478">（十六）乳癌、乳腺瘤</h3>
+<p>1 肩峰穴，配双龙穴，特效</p>
+<p>2 肩峰穴，配双龙穴、三重穴、外三关穴</p>
+<p>3 膝下外侧肺区寻找怒张的血络或皮肤暗紫处，点刺放血（十七）性冷感1 针其门穴、其角穴、其正穴</p>
+<h3 id="sec-479">（十八）女子肾亏</h3>
+<p>1 针下三皇穴，配妇科穴</p>
+<p>2 针肾关穴、水金穴、水通穴，配妇科穴</p>
+<h3 id="sec-480">（十九）不孕</h3>
+<p>1 针妇科穴治不孕症，特效</p>
+<p>2 还巢穴，有效</p>
+<p>3 治不孕特效处方：针妇科穴、还巢穴，特效（以妇科穴为主，还巢穴为辅，疗效优于十四经）</p>
+<p>4 久年不孕：妇科穴，特效</p>
+<p>5 久年不孕：妇科穴、还巢穴，左右交刺，尤其特效</p>
+<h3 id="sec-481">（二十）输卵管阻塞</h3>
+<p>1 针妇科穴，配姐妹穴，特效</p>
+<p>2 针上三黄穴，配木妇穴，有卓效</p>
+<p>3 针还巢穴、凤巢穴、妇科穴</p>
+<p>4 姐妹穴，配感冒穴，妇科穴及小腹下用三寸针横刺（归来穴附近）</p>
+<p>5 木黄穴，配木全穴、其黄穴、妇科穴</p>
+<p>6 针妇科穴，特效</p>
+<p>7 还巢穴，可配合木妇穴</p>
+<p>董景昌胡文智                                                                          108</p>
+<h3 id="sec-482">（二十一）流产（含预防流产）</h3>
+<p>1 针通肾穴、通胃穴、通关穴，有效</p>
+<p>2 常针妇科穴有预防流产之效果</p>
+<h3 id="sec-483">（二十二）安胎</h3>
+<p>1 针凤巢穴</p>
+<h3 id="sec-484">（二十三）难产</h3>
+<p>1 针火硬穴、火主穴、火包穴，特效</p>
+<p>2 针正会穴、前会穴、后会穴、地宗穴，特效</p>
+<p>3 针正会穴、灵骨穴、手解穴，有卓效</p>
+<p>4 针灵骨穴、大白穴、人皇穴</p>
+<p>5 火包穴、妇灵穴放血，针灵骨穴、火主穴</p>
+<p>6 针火包穴</p>
+<h3 id="sec-485">（二十四）胎衣不下</h3>
+<p>1 火包穴、妇灵穴放血，针妇科穴、火硬穴</p>
+<p>2 火包穴点刺放血</p>
+<h3 id="sec-486">（二十五）产后风、月内风</h3>
+<p>1 水相穴、水仙穴，配妇科穴</p>
+<h3 id="sec-487">（二十六）回乳</h3>
+<p>1 指驷马穴</p>
+<h3 id="sec-488">（二十七）更年期妇女烦躁易怒</h3>
+<p>1 木一穴、木二穴、木三穴，配合胆穴（均左右单取），效佳董景昌胡文智                                                                          109</p>
+<h2 id="sec-489">第二十四章小儿疾病</h2>
+<h3 id="sec-490">（一）小儿夜哭（胆虚所引起）</h3>
+<p>1 针木黄穴，特效</p>
+<p>2 针上三黄穴，有效</p>
+<p>3 胆穴穴点刺放血</p>
+<h3 id="sec-491">（二）小儿惊风</h3>
+<p>1 十宣穴点刺放血</p>
+<p>2 十八星穴点刺放血</p>
+<p>3 印堂穴点刺放血</p>
+<h3 id="sec-492">（三）小儿流口水</h3>
+<p>1 止涎五穴</p>
+<h3 id="sec-493">（四）小儿肺炎</h3>
+<p>1 针中间穴、大间穴、小间穴、侧间穴</p>
+<p>2 重子穴、重仙穴</p>
+<h3 id="sec-494">（五）小儿气喘</h3>
+<p>1 针大间穴、小间穴、侧间穴</p>
+<p>2 大白穴点刺放血</p>
+<h3 id="sec-495">（六）小儿疳积、食多而瘦</h3>
+<p>1 先在双灵一穴、双灵二穴点刺放血，再针大间穴、小间穴、侧间穴</p>
+<p>2 四缝穴点刺放血</p>
+<p>3 肝俞穴、膈俞穴、胃俞穴、身柱穴点刺放血</p>
+<h3 id="sec-496">（七）小儿麻痺</h3>
+<p>1 针肩中穴，配李白穴、上曲穴，特效</p>
+<p>2 神肩穴，配云白穴、下曲穴、建中穴，有效</p>
+<p>3 针天宗穴、地宗穴、人宗穴</p>
+<p>董景昌胡文智                                                                            110</p>
+<h3 id="sec-497">（八）小儿高烧</h3>
+<p>1 若季脇部见红点成对出现，即在红点上放血</p>
+<h3 id="sec-498">（九）小儿高烧导致角弓反张、热痉挛</h3>
+<p>1 十宣穴放血、十井穴放血，配合背部刮痧（十）小儿呕吐发高烧（轮状病毒感染、肠胃型感冒）</p>
+<p>1 总枢穴点刺放血（十八星穴）</p>
+<h3 id="sec-499">（十一）小儿重舌</h3>
+<p>1 少泽穴、少冲穴、隐白穴点刺放血</p>
+<h3 id="sec-500">（十二）小儿痄腮（腮腺炎、耳下腺炎）</h3>
+<p>1 少商穴、关冲穴点刺放血</p>
+<h3 id="sec-501">（十三）小儿痘疮</h3>
+<p>1 委中穴、曲泽穴点刺放血</p>
+<p>2 耳背穴点刺放血</p>
+<h2 id="sec-502">第二十五章内分泌疾病</h2>
+<h3 id="sec-503">(一) 糖尿病</h3>
+<p>1 下三皇治糖尿病，特效</p>
+<p>2 下三皇穴，配通肾穴、通胃穴，效果卓著</p>
+<p>3 针水金穴、水通穴，有效</p>
+<p>4 针上三黄穴，配下三皇穴，特效</p>
+<p>5 分枝穴，配上三黄穴、下三皇穴及灸肾关穴、中脘穴、关元穴、足三里穴长期治疗</p>
+<p>6 针涌泉穴、下三皇穴（针尖需向内斜刺），口渴加针通肾穴</p>
+<p>7 养老穴，配通肾穴、通胃穴、下三皇穴，特效董景昌胡文智                                                                              111</p>
+<h3 id="sec-504">（二）血糖过低</h3>
+<p>1 针神耳上穴、肾关穴及上三黄穴</p>
+<h3 id="sec-505">（三）甲状腺肿</h3>
+<p>1 针三重穴，配通关穴，有效</p>
+<p>2 针外三关穴，效佳</p>
+<p>3 三重穴点刺放血</p>
+<p>4 耳后静脉点刺放血</p>
+<p>5 喉蛾九穴点刺放血</p>
+<h3 id="sec-506">（四）甲状腺机进亢进</h3>
+<p>1 针三重穴，配通关穴，有效</p>
+<p>2 喉蛾九穴放血</p>
+<p>3 针外三关穴</p>
+<p>4 针三重穴、驷马穴、通关穴，通山穴</p>
+<p>5 针驷马穴，配三重穴、心灵一穴，十八星穴及病位放血</p>
+<h3 id="sec-507">（五）甲状腺眼突</h3>
+<p>1 驷马穴</p>
+<h2 id="sec-508">第二十六章皮肤疾病</h2>
+<h3 id="sec-509">（一）各种皮肤病</h3>
+<p>1 针上三黄穴，效果甚佳</p>
+<p>2 针驷马穴，特效</p>
+<p>3 肩中穴，配曲池穴、灵骨穴、大白等穴，有卓效</p>
+<p>4 针驷马穴，配曲池穴、合谷穴</p>
+<p>5 治疗手部皮肤病：针木一穴、木二穴、木三穴，配合制污穴（左右交替取用）隔日一次，配合皮肤病所在区域，循经刺瘀络出血，并在距皮损区1.5 寸处，循经在皮下刺一到数针，针尖指向皮损区（病在皮刺至皮，此乃董氏奇穴同气相求原理），特效6 耳后静脉点刺放血</p>
+<p>7 驷马穴（属长效），配血海穴、曲池穴（属短效），特效8『曲池穴＋血海穴』可以快速止痒，但是只能治标不能治本，属短效，无法根除9『驷马一穴、驷马二穴、驷马三穴』可以稳定过敏细胞mast cell 之异常分泌，疗效属长效型，较能标本兼治董景昌胡文智                                                                            112</p>
+<h3 id="sec-510">（二）过敏性皮肤炎</h3>
+<p>1 针三仙一、穴三仙二穴、三仙三穴、足驷马穴、上三黄穴</p>
+<p>2 针耳针皮肤穴，配足驷马穴、天耳穴</p>
+<p>3 驷马穴治过敏性皮肤病，特效</p>
+<p>4 驷马穴（属长效），配血海穴、曲池穴（属短效），特效5『曲池穴＋血海穴』可以快速止痒，但是只能治标不能治本，属短效，无法根除6『驷马一穴、驷马二穴、驷马三穴』可以稳定过敏细胞mast cell 之异常分泌，疗效属长效型，较能标本兼治（三）皮肤过敏、湿疹1 针驷马穴，配三重穴、耳针皮肤穴</p>
+<p>2 针三仙穴，配灵骨穴、驷马穴，配三重穴、耳穴皮肤穴</p>
+<p>3 驷马穴（属长效），配血海穴、曲池穴（属短效），特效4『曲池穴＋血海穴』可以快速止痒，但是只能治标不能治本，属短效，无法根除5『驷马一穴、驷马二穴、驷马三穴』可以稳定过敏细胞mast cell 之异常分泌，疗效属长效型，较能标本兼治（四）荨麻疹1 耳背红点放血，配足驷马穴、上三黄穴</p>
+<p>2 驷马穴（属长效），配血海穴、曲池穴（属短效），特效3『曲池穴＋血海穴』可以快速止痒，但是只能治标不能治本，属短效，无法根除4『驷马一穴、驷马二穴、驷马三穴』可以稳定过敏细胞mast cell 之异常分泌，疗效属长效型，较能标本兼治（五）皮肤骚痒1 足驷马穴，配曲池穴、合谷穴、三阴交穴</p>
+<p>2 驷马穴（属长效），配血海穴、曲池穴（属短效），特效3『曲池穴＋血海穴』可以快速止痒，但是只能治标不能治本，属短效，无法根除4『驷马一穴、驷马二穴、驷马三穴』可以稳定过敏细胞mast cell 之异常分泌，疗效属长效型，较能标本兼治（六）风疹1 下三皇穴一带及门金穴附近点刺放血，及耳尖背上放血，再加针足驷马穴</p>
+<p>2 天皇穴至人皇穴线上、及门金穴点刺放血，再针驷马穴、九里穴</p>
+<p>3 耳背点刺出血特效，再针驷马穴、九里穴</p>
+<p>4 驷马穴（属长效），配血海穴、曲池穴（属短效），特效5『曲池穴＋血海穴』可以快速止痒，但是只能治标不能治本，属短效，无法根除董景昌胡文智                                                                            1136『驷马一穴、驷马二穴、驷马三穴』可以稳定过敏细胞mast cell 之异常分泌，疗效属长效型，较能标本兼治（七）皮肤敏感1 针驷马穴，特效</p>
+<p>2 驷马穴（属长效），配血海穴、曲池穴（属短效），特效3『曲池穴＋血海穴』可以快速止痒，但是只能治标不能治本，属短效，无法根除4『驷马一穴、驷马二穴、驷马三穴』可以稳定过敏细胞mast cell 之异常分泌，疗效属长效型，较能标本兼治（八）鹅掌风1 针木一穴、木二穴、木三穴（针患侧）</p>
+<p>2 木穴治鹅掌风，特效（针患侧）</p>
+<h3 id="sec-511">（九）手掌干裂脱皮</h3>
+<p>1 针木一穴、木二穴、木三穴，治疗手掌皱裂脱皮，特效（针患侧）</p>
+<p>2 治疗手掌皱裂、出水、瘙痒于春秋季节加重：针木一穴、木二穴、木三穴（双手）配合尺泽穴刺血，特效，平均三至四次即愈3 木穴浅2 分、配制污穴放血（十）富贵手1 针驷马一穴、驷马二穴、驷马三穴2 针木一穴、木二穴、木三穴，治富贵手，平均三至四次即愈（针患侧）</p>
+<p>3 木穴浅2 分、配制污穴放血</p>
+<h3 id="sec-512">（十一）手部皮肤病</h3>
+<p>1 手部皮肤病特效处方：木穴浅刺，配合制污穴点刺出血（同侧、患侧取穴）</p>
+<h3 id="sec-513">（十二）颈项部皮肤病</h3>
+<p>1 针肩中穴，配建中穴，特效</p>
+<p>2 针驷马穴，配曲池穴，有卓效</p>
+<p>3 针上三黄穴，配建中穴，效佳</p>
+<p>4 针驷马穴，配合谷穴、曲池穴</p>
+<p>董景昌胡文智                                                                            114</p>
+<h3 id="sec-514">（十三）瘰疬</h3>
+<p>1 针三重穴、外三关穴，有效</p>
+<p>2 针六脊穴，效佳，加针三神穴，特效</p>
+<p>3 针上瘤穴，配侧三里穴、侧下三里穴，有卓效</p>
+<p>4 针五虎穴效佳，配神肩穴，特效</p>
+<p>5 三重穴、四花穴用点刺出血，再针灵骨穴，效佳</p>
+<h3 id="sec-515">（十四）疔疮（手背疔、脚背疔、人口疔）</h3>
+<p>1 后背五、六椎间，及旁开三寸左右点刺放血，并加上膝后太阳区及耳背放血</p>
+<p>2 后心穴点刺放血</p>
+<p>3 后背第五、六椎间放血，立效</p>
+<h3 id="sec-516">（十五）脚上长疔疮</h3>
+<p>1 足跗内侧及膝内侧发炎、脚上长疔疮：后背第五、六椎旁开三寸放血</p>
+<h3 id="sec-517">（十六）痈疳</h3>
+<p>1 制污穴</p>
+<h3 id="sec-518">（十七）带状疱疹（皮蛇缠腰）</h3>
+<p>1 用三棱针由外向内于病位点刺放血</p>
+<p>2 泡疹周围点刺放血</p>
+<p>3 耳背点刺放血</p>
+<h3 id="sec-519">（十八）丹毒</h3>
+<p>1 病位放血，加心门穴，配分枝穴</p>
+<p>2 在病位点刺放血、在委中附近放血、在手肘横纹处青筋放血</p>
+<h3 id="sec-520">（十九）久年恶疮</h3>
+<p>1 针制污穴、三重穴</p>
+<h3 id="sec-521">（二十）恶瘤开刀、久不收口（伤口不收）</h3>
+<p>1 针制污穴、三重穴</p>
+<p>2 制污穴治久年恶疮不收口，特效</p>
+<p>董景昌胡文智                                                                            115（二十一）切疮疡、刀伤、烫伤或手术后伤口溃疡出水，久不收口1 患侧制污穴点刺出血，特效，三次可痊愈（二十二）狐臭1 针天宗穴，配分枝上、分枝下穴</p>
+<p>2 针李白穴、云白穴，配足驷马穴</p>
+<h3 id="sec-522">（二十三）多汗症</h3>
+<p>1 针肩峰穴、李白穴，配足驷马穴</p>
+<h3 id="sec-523">（二十四）汗异症（盗汗、自汗）</h3>
+<p>1 针外白穴（中指、无名指之间）</p>
+<h3 id="sec-524">（二十五）脸部肿痒症</h3>
+<p>1 八关五穴、八关六穴（无名指）</p>
+<h3 id="sec-525">（二十六）酒皶鼻（红鼻子）</h3>
+<p>1 用三棱针局部点刺出血，再针外三关穴，可三次痊愈</p>
+<p>2 背部红点用三棱针点刺出血，立愈</p>
+<p>3 胃俞穴点刺放血</p>
+<p>4 脾俞穴点刺放血</p>
+<p>5 鼻尖、正本穴点刺放血（七星针）</p>
+<h3 id="sec-526">（二十七）青春痘</h3>
+<p>1 在青春痘上直接点刺放血，特效，后心第五、六胸椎间放血</p>
+<p>2 在病位直接点刺放血，或背部及耳上突出反应点放血，并于耳尖放血</p>
+<p>3 针驷马穴、三重穴、灵骨穴、大白穴</p>
+<p>4 针外三关穴、三重穴</p>
+<p>5 针驷马一穴、驷马二穴、驷马三穴</p>
+<p>6 青春痘可用细小的放血针，在脸部长痘之处，轻微点刺，当瘀积的恶血、脂肪排出后，三日内即可复原7 驷马穴，特效</p>
+<p>8 耳背刺血，特效</p>
+<p>9 背部刺血，特效</p>
+<p>10 青春痘可于后心第五、六椎间放血</p>
+<p>董景昌胡文智                                                                            11611 在青春痘的四周围针，针尖朝向痘体下方皮肤斜刺</p>
+<h3 id="sec-527">（二十八）牛皮癣</h3>
+<p>1 针驷马穴，特效</p>
+<p>2 耳背刺血，特效</p>
+<h3 id="sec-528">（二十九）美容针灸</h3>
+<p>1 可上三黄穴，配下三皇穴、驷马穴、灵骨穴，并在脸部上的董氏穴位上用三分针刺，以刺激脸部血液循环</p>
+<h3 id="sec-529">（三十）黑斑</h3>
+<p>1 针通山穴，配通灵穴，上三黄穴、驷马穴，可再配合病位点刺放血少许</p>
+<p>2 在脸上黑斑部位用三分针刺，再配合妇科穴、上三黄穴长期扎针</p>
+<h3 id="sec-530">（三十一）脂溢性掉发</h3>
+<p>1 后背心肺区脊椎及旁点刺放血，配合五形穴放血，及脱发局部上可用梅花针扣打放血，并长期针下三皇穴、上三黄穴</p>
+<h3 id="sec-531">（三十二）银屑病</h3>
+<p>1 用三棱针在病位放血</p>
+<h3 id="sec-532">（三十三）静脉瘤</h3>
+<p>1 局部点刺出血，配合针上三黄穴，有效</p>
+<p>2 于静脉瘤上点刺放血</p>
+<h3 id="sec-533">（三十四）脂肪瘤</h3>
+<p>1 针明黄穴，有特效</p>
+<p>2 针外三关穴，有效</p>
+<h3 id="sec-534">（三十五）耳后之头部疮瘤</h3>
+<p>1 昆仑穴附近放血</p>
+<p>董景昌胡文智                                                                            117</p>
+<h2 id="sec-535">第二十七章痧症</h2>
+<h3 id="sec-536">（一）各种痧症</h3>
+<p>1 五岭穴点刺出血</p>
+<p>2 委中附近点刺放血</p>
+<p>3 手肘横纹上点刺放血</p>
+<p>4 金五穴点刺出血（金肝穴、金阴穴、金阳金焦穴、金转穴、金焦穴）</p>
+<p>5 五金穴点刺放血</p>
+<p>6 五岭穴点刺放血</p>
+<h3 id="sec-537">（二）羊毛痧</h3>
+<p>1 胃毛七穴点刺出血</p>
+<p>2 后心穴点刺出血</p>
+<p>3 胃毛七穴点刺放血、后心穴点刺放血</p>
+<h3 id="sec-538">（三）猴痧</h3>
+<p>1 十二猴穴点刺出血</p>
+<p>2 九猴穴点刺出血</p>
+<p>3 十二猴穴点刺放血</p>
+<h3 id="sec-539">（四）绞肠痧</h3>
+<p>1 腑巢二十三穴点刺出血</p>
+<h2 id="sec-540">第二十八章其他杂病</h2>
+<h3 id="sec-541">（一）干霍乱</h3>
+<p>1 十八星穴、五岭穴放血</p>
+<p>2 曲陵穴、建力穴、中力穴放血</p>
+<p>3 肩峰穴、分枝穴、五岭穴点刺</p>
+<p>4 十二猴穴点刺出血</p>
+<p>5 金五穴点刺出血（金肝穴、金阴穴、金阳金焦穴、金转穴、金焦穴）</p>
+<p>6 五岭穴点刺出血</p>
+<p>7 总枢穴点刺放血、五岭穴点刺放血</p>
+<p>董景昌胡文智                                                                            118</p>
+<h3 id="sec-542">（二）霍乱</h3>
+<p>1 委中穴点刺放血</p>
+<p>2 尺泽穴、曲泽穴点刺放血</p>
+<h3 id="sec-543">（三）霍乱转筋、霍乱抽筋</h3>
+<p>1 四花上穴深刺，配合博球穴</p>
+<p>2 四花中穴、四花外穴点刺出血，针搏球穴</p>
+<h3 id="sec-544">（四）调元气、提神</h3>
+<p>1 针神耳上穴、神耳中穴、神耳下穴，配灵骨穴</p>
+<p>2 针神耳上穴，配正会穴、镇静穴、正本穴</p>
+<h3 id="sec-545">（五）解酒醉</h3>
+<p>1 针耳圆穴，特效，点刺出血立即见效</p>
+<p>2 针手解穴，有效</p>
+<p>3 针耳圆穴（肺、心）、耳环穴（肾、肝），点刺出血，立即见效</p>
+<p>4 刺耳环穴出血，配针素髎穴更佳</p>
+<h3 id="sec-546">（六）解晕针、或针灸后感到不适</h3>
+<p>1 针对侧手解穴，以手刀击打火腑海穴</p>
+<p>2 针手五金穴、手千金穴，可解针口痛</p>
+<p>3 解晕针：针手解穴，透下白穴，一针即醒</p>
+<h3 id="sec-547">（七）解经血错乱</h3>
+<p>1 针手解穴</p>
+<h3 id="sec-548">（八）解食物中毒、解药物中毒</h3>
+<p>1 针分枝上穴、分枝下穴，特效</p>
+<p>2 手解穴，配金营上下穴，有效</p>
+<p>3 针手五金穴、手千金穴，配分枝穴，另在小腿阳明区、膝后太阳区放血</p>
+<p>4 针天耳穴、手解穴、骨关穴、木关穴</p>
+<p>5 西药中毒：董公景昌曾以手解穴治疗西药中毒</p>
+<p>6 解毒穴：金营上、金营下穴、分枝穴、骨关、木关，及手解穴、解穴</p>
+<p>董景昌胡文智                                                                            119</p>
+<h3 id="sec-549">（九）解毒虫中毒、解性病中毒</h3>
+<p>1 针分枝上穴、分枝中穴、分枝下穴，特效</p>
+<p>2 解毒：天耳穴放血，针分枝上穴、分枝中穴、分枝下穴</p>
+<h3 id="sec-550">（十）解尿酸</h3>
+<p>1 骨关穴、木关穴</p>
+<p>2 先在病位点刺放血，配合针上三黄穴、下三皇穴</p>
+<p>3 针中九里穴，配通关穴、通山穴、驷马穴</p>
+<h3 id="sec-551">（十一）解晕车、解晕船</h3>
+<p>1 针神耳上穴、神耳中穴、神耳下穴</p>
+<p>2 针镇静穴、手解穴</p>
+<p>3 针天皇副穴</p>
+<h3 id="sec-552">（十二）解邪祟、妖邪鬼迷</h3>
+<p>1 委中穴点刺放血</p>
+<p>2 少商穴点刺放血</p>
+<p>3 正本穴出血</p>
+<h3 id="sec-553">（十三）解救穴、急救用穴</h3>
+<p>1 针神耳上穴、神耳中穴、神耳下穴</p>
+<p>2 地宗穴</p>
+<p>3 手解穴、解穴</p>
+<h3 id="sec-554">（十四）解汗流不止</h3>
+<p>1 针腕顺穴，有效</p>
+<p>2 针灵骨穴，配下三皇穴，有效</p>
+<p>3 感冒穴、李白穴</p>
+<p>4 针感冒穴，特效</p>
+<h3 id="sec-555">（十五）中暑急救</h3>
+<p>1 十二井穴点刺放血</p>
+<p>2 针水沟穴</p>
+<p>董景昌胡文智                                                                          120</p>
+<h3 id="sec-556">（十六）呕吐不止急救、止吐</h3>
+<p>1 针神耳上穴，特效</p>
+<p>2 在十八星穴点刺出血、再针门金穴或四花上穴，特效</p>
+<p>3 针天皇穴，有奇效</p>
+<p>4 重症可在五岭穴点刺，立愈</p>
+<p>5 四花上穴点刺出血，针神耳上穴</p>
+<p>6 呕吐(1) 三眼穴、开脾穴、土水穴、正土穴</p>
+<h3 id="sec-557">(2) 总枢穴点刺出血，特效</h3>
+<h3 id="sec-558">(3) 四花中穴点刺出血，有效</h3>
+<h3 id="sec-559">(4) 针水金穴、水通穴，有效</h3>
+<p>7 翻胃:火膝穴、心门穴、肠门穴、心灵穴</p>
+<p>8 反胃(1) 针天皇穴、肾关穴</p>
+<h3 id="sec-560">(2) 总枢穴点刺出血</h3>
+<p>9 幽门阻塞呕吐:脚背及背部第四～六椎放血</p>
+<p>10 呕吐不止:金津穴、玉液穴放血</p>
+<p>11 呕吐（五脏不安）(1) 十八星穴点刺放血（总枢穴点刺放血）</p>
+<h3 id="sec-561">(2) 五岭穴点刺放血</h3>
+<p>12 食物中毒呕吐:内关穴、止吐穴、中脘穴、筑宾穴，特效13 止吐特效:心灵一穴透向心灵三穴，配公孙穴，止吐特效14 解急性肠胃炎上吐下泻(1) 四花中穴、四花副穴、四花外穴点刺放血(2) 曲泽穴、委中穴点刺放血</p>
+<h3 id="sec-562">（十七）解急性肠胃炎上吐下泻</h3>
+<p>1 食物中毒呕吐:内关穴、止吐穴、中脘穴、筑宾穴，特效2 止吐特效:心灵一穴透向心灵三穴，配公孙穴，止吐特效3 解急性肠胃炎上吐下泻(1) 四花中穴、四花副穴、四花外穴点刺放血(2) 曲泽穴、委中穴点刺放血</p>
+<h3 id="sec-563">（十八）解疼痛、止痛</h3>
+<p>1 金营上下穴、金营上穴</p>
+<p>2 上九里穴、中九里穴、下九里穴</p>
+<p>3 手解穴</p>
+<p>4 挫伤引起的剧痛、痛入骨髓：患处对侧的五虎穴（十九）昏迷急救1 针水沟穴2 针地宗穴3 针手解穴、解穴4 针神耳上穴、神耳中穴、神耳下穴</p>
+<p>董景昌胡文智                                                                          1215 神识昏迷：刺火硬穴、正会穴、前会穴，并于五岭穴点刺出血</p>
+<h3 id="sec-564">（二十）解流血不止、止血</h3>
+<p>1 六完穴(跌伤、刀伤、针后流血不止)2 花骨四穴（与六完穴相通）</p>
+<h3 id="sec-565">（二十一）解疲劳、精神疲劳</h3>
+<p>1 针神耳上穴，配外耳穴，特效</p>
+<p>2 针水通穴、水金穴，效果卓著</p>
+<p>3 针三叉一穴、三叉三穴，效果甚佳</p>
+<p>4 针火腑海、灵骨穴、大白穴</p>
+<p>5 针三叉三穴，可消除疲劳</p>
+<p>6 针鼻翼穴，可预防疲劳</p>
+<p>7 全身疲劳：背面点刺放血</p>
+<h3 id="sec-566">（二十二）解睡中咬牙</h3>
+<p>1 针四花下穴，有特效</p>
+<h3 id="sec-567">（二十三）解红肿、肿大</h3>
+<p>1 针三重穴、外三关穴</p>
+<h3 id="sec-568">（二十四）降火气</h3>
+<p>1 针肾关穴、地皇穴、火硬穴</p>
+<p>2 针双侧合谷穴、太冲穴（又称开四关，属十四经针法）</p>
+<h3 id="sec-569">（二十五）降肝火</h3>
+<p>1 火连穴放血，配合针木一穴、木二穴、木三穴、上三黄穴</p>
+<p>2 浅针木穴（因为木穴在大肠经上，根据脏腑别通原理，故治肝火旺，极具特效）</p>
+<h3 id="sec-570">（二十六）减肥</h3>
+<p>1 委中点刺出血，有效</p>
+<p>2 四花穴、三重穴点刺出血，有效</p>
+<p>3 针耳针饥点、渴点、胰胆、交感、神门、神耳中穴、神耳下穴、上俞穴、下俞穴有效</p>
+<p>4 天枢穴、水分穴</p>
+<p>董景昌胡文智                                                                          122</p>
+<h3 id="sec-571">（二十七）增高</h3>
+<p>1 上高穴、下高穴、足三里穴、太冲穴透涌泉穴2 耳针内分泌、反质下、脑干点、睪丸点（卵巢点）埋针，配合饮食及运动</p>
+<h3 id="sec-572">（二十八）麻醉止痛</h3>
+<p>1 手解穴</p>
+<h3 id="sec-573">（二十九）补肾气常用穴道</h3>
+<p>1 针肾关穴（为董景昌先生治疗肾亏第一大穴）</p>
+<p>2 针下三皇穴</p>
+<p>3 针水金穴、水通穴</p>
+<p>4 针肾关穴、通肾穴、三神穴</p>
+<p>5 肾亏头昏、腰酸：针通肾穴、通胃穴、通背穴、腕顺穴</p>
+<p>6 针中白穴、下白穴（因为中白穴、下白穴在三焦经上，根据脏腑别通原理，故补肾作用极佳）</p>
+<p>董景昌胡文智                                                                          123</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-感冒">感冒<span class="tag" style="margin-left:.3rem">58</span></a></li><li><a href="../../../../联动对照.html#term-曲池">曲池<span class="tag" style="margin-left:.3rem">32</span></a></li><li><a href="../../../../联动对照.html#term-合谷">合谷<span class="tag" style="margin-left:.3rem">18</span></a></li><li><a href="../../../../联动对照.html#term-足三里">足三里<span class="tag" style="margin-left:.3rem">12</span></a></li><li><a href="../../../../联动对照.html#term-鼻炎">鼻炎<span class="tag" style="margin-left:.3rem">9</span></a></li><li><a href="../../../../联动对照.html#term-咳嗽">咳嗽<span class="tag" style="margin-left:.3rem">8</span></a></li><li><a href="../../../../联动对照.html#term-不孕">不孕<span class="tag" style="margin-left:.3rem">6</span></a></li><li><a href="../../../../联动对照.html#term-胃痛">胃痛<span class="tag" style="margin-left:.3rem">5</span></a></li><li><a href="../../../../联动对照.html#term-肝硬化">肝硬化<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-失眠">失眠<span class="tag" style="margin-left:.3rem">4</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="中医象数思维是提高悟性的关键档.html">中医象数思维是提高悟性的关键</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li></ul></section>
+  <nav class="pager"><a href="董氏奇穴及單穴治療學.html">← 董氏奇穴及单穴治疗学</a><a href="谈祝味菊先生医案中附子制川乌的应用.html">谈祝味菊先生医案中附子制川乌的应用 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 123 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生姜泻心汤</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">方剂与药方集<small>生姜泻心汤</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>生姜泻心汤</h1>
+    <div class="sub">经方、汉唐处方、秘方验方、方剂讲解与配伍研究。</div>
+    <div class="badges"><span class="badge">方剂与药方集</span><span class="badge">3 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>生姜泻心汤</p>
+<p>七年口疮治无门三剂经方转乾坤</p>
+<p>方剂功效</p>
+<p>黄某，男，４８岁，贵州人．农民工．２００７年１０月１５日．自诉：患口疮舌疮糜烂疼痛六七年，经多方求医问治而疗效甚微．同时诉说患有阳痿，夜寐多梦，梦里经常哭泣而吵醒同屋之人．诊见：患者精神尚可，反应正常，脉沉而略带弦紧．舌淡苔黄白相间．口腔内布满疮疡，舌尖有二点红晕包烂白色的溃疡，疼痛难忍，每餐只能吃些流质饮食．大便时而干燥拉不出，若用力努挣，便致粪门出血，时而腹泻．辩证：土不含火，寒热失和．治法：补土敛火，调停寒热．处方：炙甘草３ 干姜３ 黄连２ 黄芩２ 生姜２ 党参２ 大枣２ 半夏３五剂．水煎二次混匀，去滓 ，浓缩成２碗，分２次服．患者因煎药不慎连续２次煎药失败，最后只服３剂药，但奇迹般地，六七年口疮竟三剂而疗．患者复诊时以手抚额，感叹神奇之至．方剂主治伤寒汗后，胃阳虚弱，水饮内停，心下痞硬，肠鸣下利；妊娠恶阻，噤口痢;现用于胃下垂、胃扩张、慢性胃炎等属胃阳虚弱，水饮内停者</p>
+<p>临床应用</p>
+<p>和胃降逆，散水消痞</p>
+<p>1.胃脘痛：杨某，女，17 岁，始见胃脘疼痛，继则呕腐吐酸，发作无常，已4 年余。今春以来，胃不受纳，进食即吐，面色苍白，神倦腰痛，四肢酸楚，舌苔薄白而滑，右脉强，左脉沉细。诊断为肝胃不和，治以本方和胃降逆</p>
+<p>2.胃下垂：某女，消瘦，胃下垂，喜饮酒，不断嗳气，予生姜泻心汤5 剂，嗳气消失</p>
+<p>3.胃扩张：某人，年约40 余。宿嗜酒，初则晨起吐清水，嗳气显之，继则胃中有振水声，肠鸣下利，偶食不消化物或荤腻，则下利频繁，致消瘦无力，诸治无效。某医院诊断为胃扩张、肠弛缓。脉滑数，苔反腻，心下痞硬。乃用生姜泻心汤，连服10 剂而愈</p>
+<p>4.慢性胃炎：胡某某，男。患慢性胃炎，自觉心下有膨闷感，经年累月，饱食后嗳生食气，腹中常有走注之雷鸣声，形体瘦削，面少光泽。符合仲景生姜泻心汤证。疏方：</p>
+<p>生姜12g，炙甘草9g，党参9g，干姜3g，黄芩9g，黄连3g（忌用大量），半夏9g 大枣4枚（擘），以水8 钟，煎至4 钟，去滓再煎，取2 钟，分2 次温服。1 周后所有症状基本消失，唯食欲不振，投以加味六君子汤，胃纳见佳</p>
+<p>本方主治水饮食滞痞，证见心下痞硬，按之不痛，噫气带有食臭味，肠鸣下利等症。本方即半夏泻心汤加生姜四两（走而不守）以宣散水气为主，减干姜二两（守而不走）温中助运为辅。对中气虚弱停水，消化迟钝而致的胃脘痞闷有很好的疗效余泽润医案——急性肠炎：</p>
+<p>患者刘某，男，39 岁，2005 年7 月18 日诊</p>
+<p>因干活劳累出汗后感口渴，喝啤酒2 瓶，当即感上腹部痞闷胀满不适，嗳气酸腐气味，2小时后感腹中阵阵鸣响，随即即频频入厕，泻下黄水稀便，其气奇臭，小便短少而微黄，诊其脉濡数，舌质淡胖而苔白腻。辩证为水饮食滞内停，脾胃受伤，致寒热错杂于中，脾胃升降失调。治以和胃调中，散水消痞。方用生姜泻心汤</p>
+<p>生姜15g，干姜12g，黄芩12g，黄连9g，党参12g，半夏15g，炙甘草6g，大枣5 个，焦三仙各15g。水煎服，2 剂</p>
+<p>服一剂胀减泻止，两剂服完，证若失</p>
+<p>按语：本例患者因劳累受凉后复饮啤酒，使水饮食滞内停，脾胃升降失调，致上则脘腹痞满，嗳气酸腐，下则泄泻肠鸣。半夏泻心汤能和胃调中，散水消痞，与本例证机相符，故获速效</p>
+<p>生姜泻心汤2 剂治好媳妇半个月的腹泻</p>
+<p>前段时间我媳妇的单位查体，说她有轻度胃炎，之后不久，她就开始不舒服了，经常不爱吃饭，隔三差五的就腹泻，我始终觉得她这是印象病，不查体吧，什么事没有，查体说有病，就真有病了，这样一直持续了1 个周，越来越发现，媳妇的精神状态不佳，爬个楼都没什么力气，身体有点发虚，每天大便都很稀溏，按肠胃炎论治，给予诺氟沙星和黄连素口服，服药3 天，症状好转</p>
+<p>第5 天，媳妇要去北京出差，这个事情自己说了算，可以延后的，前几天她不舒服的时候就要求去，我没让她走，现在看情况好转，就同意了，让他随身带药服用，在北京待了2 天，可能外出饮食不规律，虽然吃著药，但到了回程的时候，又开始不舒服了，打电话告诉我腹痛、腹泻，还差3 个小时就回家了，只能在车上坚持了，到家时凌晨2 点，先给他针灸中脘、天枢、足三里、上巨虚（双侧），针刺完毕，腹痛止，安然入睡</p>
+<p>第二天我开始处方用中药给他调整，我用的是参苓白术散和六君子汤加减，益气补脾、健胃除湿。刚开出方来，我弟弟说此证可用生姜泻心汤解之，然后查看此方主治，胃中不和，心下痞硬，胁下有水气，腹中雷鸣，下利者，生姜泻心汤主之。而媳妇此时的主要症状是：下利，心下痞满，腹痛而腹软，头晕目眩，乏力，且舌苔滑腻。用此方辛开苦降，寒热平调，应能收效，处方如下：</p>
+<p>人参15 甘草10 干姜10 生姜15 黄芩10 半夏15 黄连10 大枣10 枚服用1 剂明显好转，2 剂症状完全消失，媳妇称赞我弟弟说，“这研究生还真没白上，治病水准就是高”</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-半夏">半夏<span class="tag" style="margin-left:.3rem">6</span></a></li><li><a href="../../../../联动对照.html#term-生姜泻心汤">生姜泻心汤<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-生姜">生姜<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">方剂与药方集</span><a href="../【05】倪海厦相关文集/倪海夏-汉唐中医方剂讲解(打印版).html">倪海厦-汉唐中医方剂讲解(打印版)</a></li><li><span class="tag">方剂与药方集</span><a href="../【05】倪海厦相关文集/倪海厦汉唐药方全集.html">倪海厦汉唐药方全集</a></li><li><span class="tag">方剂与药方集</span><a href="../【05】倪海厦相关文集/汉唐中医倪海厦医师对猪流感的分析及其处方[1].html">汉唐中医倪海厦医师对猪流感的分析及其处方</a></li><li><span class="tag">方剂与药方集</span><a href="../../汉唐中医方剂讲解.html">汉唐中医方剂讲解</a></li><li><span class="tag">方剂与药方集</span><a href="../../汉唐处方临床案例.html">汉唐处方临床案例</a></li><li><span class="tag">方剂与药方集</span><a href="../../汉唐药方.html">汉唐药方</a></li><li><span class="tag">方剂与药方集</span><a href="../../【02】倪海厦文档全集-可打印（24本）/经典配方.html">经典配方</a></li><li><span class="tag">方剂与药方集</span><a href="腦瘤及肺癌處方.html">脑瘤及肺癌处方</a></li></ul></section>
+  <nav class="pager"><a href="../../汉唐药方.html">← 汉唐药方</a><a href="../../【02】倪海厦文档全集-可打印（24本）/经典配方.html">经典配方 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 3 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

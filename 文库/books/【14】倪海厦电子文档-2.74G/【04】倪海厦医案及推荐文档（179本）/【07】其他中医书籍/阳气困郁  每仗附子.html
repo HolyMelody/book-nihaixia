@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阳气困郁  每仗附子</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">中医参考书籍<small>阳气困郁  每仗附子</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li class="toc-empty">本册为连贯讲稿 / 日志，未识别到分节标题；可直接通读正文。</li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>阳气困郁  每仗附子</h1>
+    <div class="sub">收录的其他医家著作、针灸奇穴、火神派、诊法与方药参考。</div>
+    <div class="badges"><span class="badge">中医参考书籍</span><span class="badge">2 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>中国社区医师                                                              !""# 年第$% 卷第$$ 期（总第!## 期）</p>
+<p>不可少，银翘散中之荆芥、薄荷、豆豉，与柴胡饮中之柴胡、防败毒散加石膏治愈#""" 余例，皆# 剂知，’ 剂已，疗效较其他风、陈皮类似，而以后者之解表力较强。吴鞠通说：“银翘散乃从中西方药为优</p>
+<p>清心凉膈散加减而成，病从表起，去入里之黄芩，勿犯中焦。”则         #$-% 年$.#" 月，广东登革热流行，经治’"" 余例，全部治拘泥太过而不切实际。其实，一药有多能，黄芩亦入上焦，善清愈。病初起多振栗恶寒，重裘不温，壮热无汗，体若燔炭(!"/以肺热，从未见其有犯中焦之弊。如银翘散之银花，既能治上焦风上)，头痛如劈，项强拘掣，面赤睛疼，骨节如被杖，腰背如折，烦热，又能治大肠热痢，岂非直犯下焦乎？此方以正柴胡饮为基躁口渴，脉浮洪数，舌不绛不燥，苔白黄欠润。此感受疫邪，卫气础，去生姜之温，既采银花、连翘之辛凉，又用黄芩、栀子皮之苦同病，表寒极盛而里热方炽也。若仅用辛凉之剂，病重药轻，病寒清热。叶天士云：“温邪则热变最速。”既然“最速”，则勿等待邪即迅速传变多端</p>
+<p>其“到气才可清气”，而及早用苦寒清里热之品，以防患于未然。    急用人参败毒散重加石膏治之(以其项强面赤，以葛根易又加芦根之甘寒，清热保津，亦是治未病之旨。多年实践证明，   川芎)。方药如下：党参#’+，羌活#"+，独活#"+，柴胡#’+，前胡此方疗效远胜银翘散也。                        $+，葛根’"+，茯苓#’+，桔梗$+，枳壳$+，甘草%+，生石膏!"</p>
+<p>清肺柴胡饮：柴胡#’+，防风$+，白芍$+，陈皮%+，甘草%+，   -"+</p>
+<p>桑叶$+，菊花$+，牛子$+，北杏$+，桔梗%+，鱼腥草’%+。       水煎成大碗频服，两三小时后，即溱溱汗出，热随汗降，全风温犯肺，常有表证未解，身热未退而咳嗽频频者，吴鞠通身轻快。平均#0% 天热净，病亦速愈。可知辛温解表与辛寒撤热用辛凉轻剂桑菊饮治之，但解表清肺之力皆薄。故仍用柴胡饮两法合用，确能顿挫病势，缩短病程也</p>
+<p>解表邪，加入桑叶、菊花、牛子、北杏、桔梗等理肺止咳；而重用     #  把好气分关，用下宜早苦辛寒清降之鱼腥草，则更增强其清肺止咳之效。          治疗温病，若能把好气分关，则热邪逆传营血之危证可大"  败毒散加石膏，迅祛热疫大减少。伤寒、温病学说皆有邪留气分，出现阳明腑实宜下之论众所周知，人参败毒散乃辛温解表之剂，温病学家多畏忌述。然世有“下不厌迟”之告诫，必待腹胀拒按，便秘，痞满燥实不用。然喻嘉言则极力推崇此方，说“热暑湿三气门中，推此方俱全，而舌苔老黄或有裂纹者始可下之，未免为时已晚矣。下法为第一”。余师愚擅用大寒之剂治热疫，犹谓“首用败毒散去其不仅能加速机体排除有毒物质，且能使偏盛偏衰之阴阳趋于平爪牙”。可知此方败毒之力甚强，运用得宜，能收捷效。#$%- 年衡，使逆乱乖戾之气机循于常度，从而使邪正消长向有利于机春，流感肆虐岭南，多出现外寒束内热如大青龙汤证者，用人参体方面转化</p>
+<p>阳气困郁每仗附子</p>
+<p>王乐!</p>
+<p>（#$’#.），安徽中医学院教授，著名中医学家王老临证体验，阳厥常可与闭证伴随而至，而阴厥往往可以由阳转阴，由实转虚之局。其舌赤如涂朱者，正所谓肾水凌心，逼成为脱证先兆。主张回阳之中必佐阴药，摄阴之内必顾阳气。创其心阳外越也</p>
+<p>制一些邪正合治与寒温并用之方，今择其在外感热病治疗中运拟陶氏加减回阳急救方：红参(另炖)*+，生附片(先煎)*+，炙用附子的经验，介绍如下。                      甘草,+，北五味子,+，麦冬$+，细生地#%+，煅龙骨#%+，煅牡蛎!  温邪内陷，肾阳不振者用附子                  #-+，肉桂%+。另：用六神丸’" 粒分’ 次吞服</p>
+<p>王老尝谓：“凡虚人感邪，虽自阳经传入，亦不可拘定于先有服# 剂后，神识渐清，面部阳色亦退，已不烦躁，四末厥逆渐头痛发热等症，而以‘传经属热’一语印定眼目。”临床上，病在阳温，舌色仍红，脉濡弱。治本原意出入，再进一筹。方用：吉林参经，而中阳素虚，或寒凉攻伐太过，则正气不能托邪。此时，在病  (另炖)*+，生附片(先煎)*+，炙甘草,+，麦冬$+，干地黄#%+，煅磁位上虽属阳经，却已经有阴经证候的成分了。如果辨证不精审， 石’!+。另：至宝丹# 粒吞服</p>
+<p>仓卒投药，则疗热未已，寒从内生，症见厥逆而脉弱沉细。纵然尚       # 剂服后，厥逆已回，神识亦清，舌虽红但已无涂朱之状。拟有若干热象，如烦渴胀实，亦应考虑其人阳气之不足。王老于温予益胃阴法以善其后</p>
+<p>邪内陷，伤及真阴而阳气不振，无以托邪外出的病例，在加减回阳厥转阴，病情趋于危重阶段，这是两个截然相反的变局</p>
+<p>阳急救汤中果敢地运用附子，以助阳气，温经托邪，使邪气得药一旦误诊，处理不当，则变生于俄顷。王老指出：“下焦温病，《温力一涌而出，转危为安。                   病条辨》中重养阴而轻温阳，如名为护阴和阳汤，却舍附子，未免患者，女，!" 岁。#$%&amp; 年% 月’’ 日诊。初起呕逆泄泻，继则偏颇。我早年行医乡里，该地为一严重血吸虫病流行区，所治病寒热交作。曾就诊于附近一医，服藿香正气、三仁汤等剂，而热恋人中，有不少脾肾之阳不足，这些人即患感证，亦不典型，往往虚不退。延至诊时，呕泻已止，口渴喜热饮，时时烦躁，而四末厥逆， 实相杂。结合临床实际来看，阳厥不是没有向阴厥转化的可能”</p>
+<p>面赤戴阳，神识时明时昧，舌色红，尤如涂朱，并不干燥，脉濡细   "  湿重于热，阳被湿困者用附子少神。此由患者中阳不振，正气不能托邪，龙相之火飞越于上，乃湿温证治，如湿从热化，伤阴劫津，以救阴通腑而生津液，与!"#!"#$%&amp;% !’(()$#*+ ,’!*’-&amp;!""# 年第$% 卷第$$ 期（总第!## 期）                中国社区医师一般温病治无二法。如湿重于热，则发热缠绵，身热不扬，昏沉困贝母.)!-，大青叶#&amp;-，银花#’-，板蓝根#&amp;-。《局方》至宝丹+去倦，舌苔腻白，脉来濡缓，四肢烦痛。王老治疗此证，每多避开常腊壳溶化服,# 粒</p>
+<p>法，而以附子为主，参以芳香化浊之剂，以振阳气，则可湿开而热服完# 剂后神识渐清，寝时仍有呓语，余症如前。原方加展透，收效甚捷。                        灯心# 束，嘱服# 剂。服后神识已清，热渐退而未尽。于方中去患者，男，!" 岁。#$!% 年&amp; 月’( 日诊。湿热互郁，流连气分， 灯心、至宝丹，加炒白术.)!-，扁豆衣$-，米炒荷叶#’-，# 剂</p>
+<p>漫布三焦，体温($)’*左右，发热一候不退。面色晦滞，当脘闷服毕，神色渐振，热亦渐退，溏泻已止，邪机已转，法当清透塞，纳谷不香，便溏不爽，两足浮肿，日暮肿甚，舌苔白腻，脉濡而气分之邪热，参以顾护气阴之品。方用：孩儿参$-，北条参$-，连数。此脾肾阳虚之体，又感湿温病邪，邪气欲达而未能透达，热气翘$-，银花$-，鲜佩兰#’-，扁豆衣#’-，石菖蒲.)!-，生谷芽熏蒸，湿邪重浊，阳气不振则湿不化，湿不化则热不休，勉予温通  #’-，碧玉散+荷叶包，刺孔,$-。’ 剂服后，热退神清。再予沙参麦阳气而化湿浊，若得湿开热透，庶可使湿热两分而病解。方用： 冬汤合参苓白术散出入为方，作善后调理</p>
+<p>熟附片+先煎,$-，连皮苓#!-，藿香梗#!-，川桂枝.)!-，淡姜衣邪热入营，临床病情万变，实难执一而治。但极力创造条件，.)!-，五加皮$-，苍白术各.)!-，佩兰$-，通草(-，炒扁豆衣#’-， 透热转气，候其热达于胃，使正气抗邪有力，则是治疗关键。王老神曲$-，米炒荷叶#’-。’ 剂。                在邪机欲达不达，正气不支而有虚脱之变的紧要关头，妙用寒温二诊时大便渐实，日尚二三起。湿热交混之象尚盛，仍本原并用法，参入附子，使病邪能乘药势而外透，挽回了变局</p>
+<p>意出入。方用：熟附片+先煎,$-，蔻仁(-，连皮苓#’-，苍白术各   "  中阳不振，不能托邪者用附子.)!-，制川朴.)!-，通草(-，扁豆衣#’-，神曲$-，米炒荷叶#’-。.    王老谓：“治疗体虚中阳不运，感召外邪之病，初起最难着剂。                            手，不比壮实之体发表攻里，去邪除病较为容易。”首重起手开三诊时，胸闷已舒，渐渐知饥思食，颈项胸膺之间，晶累局，防变于未然，可收到预期之效</p>
+<p>累，舌苔黄腻渐化，脉濡而带数，阳气渐振，湿邪已有退机，热犹患者，男，%" 岁。#$/" 年’ 月#" 日诊。厨师为业，外腴内亏，未楚，拟再分解湿热。然脾肾阳虚之质，清润之品，用之宜慎。鞠邪乘虚入，恶寒发热’ 天，精神不振，但神识尚清。舌苔淡黄而少通谓温邪之兼湿者，用药宜刚而忌柔：熟附片+先煎,.)!-，鲜青蒿津，脉来沉细无力。此由患者中阳不振，不能托邪，致使津少上$-，川朴花.)!-，佩兰叶$-，石菖蒲.)!-，净连翘$-，藿香/-，蔻承，舌干、苔淡黄。必先扶其正气，温其中阳，俾得邪从外达，否则仁(-，赤苓$-，苡仁#’-，通草(-，滑石+包,#’-，炒黄芩(-，青荷呃逆连连，势必内陷。药用：吉林参须+另炖,#"-，熟附片+先煎,叶尺许。                                 #"-，生熟甘草各(-，防风/-，葱白#"-</p>
+<p>服完上方’ 剂后，身热渐退，诸症悉减，嘱再服’ 剂。继以甘嘱服# 剂后，脉沉以起，淡黄少津之苔已转润，神色亦稍振</p>
+<p>露消毒丹出入为方，续予分解湿热，最后用七味白术散加减，作将前方之参须、附片各改为/-，再服# 剂后，阴象已退。方用：</p>
+<p>善后调理。                                淡豆豉#"-，桔梗/-，薄荷/-，连翘#"-，炒山栀/-，葱白#"-，生湿温证中，邪留气分，充斥三焦，若素体阳虚，或久施重投苦甘草(-，淡竹叶&amp;-。服完’ 剂，病愈</p>
+<p>寒之品，湿邪适逢阴寒之助而暗中滋蔓，阳气愈被湿困，无以透此案系古稀之年，阳虚之体，正气不固，御邪抗病能力低下，发，每多病程缠绵，病情复杂。王老对此则强调：“用药宜刚而忌外邪乘虚入侵。病之初起，切忌寒凉，否则气机闭塞，郁不开则邪柔。不一定寒湿才会伤阳，湿为阴邪，湿温湿热证，在一定条件不达，邪气每易内逼深入，变生危证。王老用参、附扶正温阳，且下，同样可以伤阳。即湿温病湿从燥化，往往余湿犹滞，即使燥邪中阳斡旋，托邪气外达，故首剂即效</p>
+<p>一去，湿仍可卷土重来。治疗中当用附子扶阳逐湿，使阳得援而过氧乙酸频伤人眼振奋，湿浊之邪自然可逐。如蓦然投以清滋苦寒之剂，其热将不专家提醒消毒剂使用要当心可挽回。”</p>
+<p>因为过氧乙酸瓶爆炸，伤了眼睛，昨天凌晨，王女士和( 岁的女儿!  热逼入营，中阳闭郁者用附子双双住进了眼科病房。据了解，“五一”以来，解放军(". 医院眼科已收热邪入营，病情多深重。王老于临证中，视其邪机变化而施治了. 例眼睛被过氧乙酸烧伤的病人。该院感染科主任吴明说，不是所以方治。如中阳闭郁，邪热逼入营分，以致邪气欲达不达者，则采有家庭都适合使用这种易燃易爆的化学消毒剂，使用过氧乙酸消毒要对症下药</p>
+<p>取寒温并用，妙用附子，温其中阳，促营热外达，给邪以出路</p>
+<p>昨天上午，在解放军(". 医院眼科病房，记者见到了王女士和她(患者，男，/ 岁。#$/$ 年% 月’" 日诊。患儿平素体质虚弱， 岁的女儿小珊珊。小珊珊面部肿胀，呈黑紫色，面部左侧有许多大小不等的水泡，王女士的左眼周围也肿胀着，母女二人是被消毒液过氧乙酸营养不良，大便常溏薄。此次起病时高热烦躁，继则热恋不退，精烧伤的。王女士住在海淀区北安河，据她爱人介绍，前天单位给每人发神疲乏，神识时明时昧，寐时呓语，四肢清冷，大便溏泻，躯干部了一瓶过氧乙酸消毒液预防非典，用可乐瓶装着。他怕小孩子摸着，特有出血点，色淡不荣，唇燥口干，舌红少苔，脉来虚数。此热逼入意放在了离火炉’ 米远的墙角里。昨天晚上，王女士抱着女儿坐在炉前炖鸡汤，消毒液瓶爆炸，过氧乙酸液体喷溅到王女士和女儿的脸上</p>
+<p>营，中阳闭郁，邪气欲达不达，颇虑正气不支而有内外虚脱之变</p>
+<p>(". 医院控制感染科主任吴明说，过氧乙酸具有较强的腐蚀性，对舒驰远有石膏与附子同用之法，虽未必尽合于本证之治，然寒温人体皮肤黏膜和眼睛具有刺激性。吴主任强调说，购买消毒液时，一定要使用国家卫生部认可的正规厂家的产品，配制消毒溶液并不是浓度并用，为本证所当取。方用：生晒参+另炖,(-，熟附片+先煎,(-，水越高越好，要按规定的比例配制，否则，可能会危害您的健康。（健卫工牛角+锉，文火先煎,#!-，细生地$-，带心连翘$-，石菖蒲.)!-，川作室摘自新华网’""(0"!0"$）</p>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-附子">附子<span class="tag" style="margin-left:.3rem">14</span></a></li><li><a href="../../../../联动对照.html#term-阳气">阳气<span class="tag" style="margin-left:.3rem">11</span></a></li><li><a href="../../../../联动对照.html#term-柴胡">柴胡<span class="tag" style="margin-left:.3rem">7</span></a></li><li><a href="../../../../联动对照.html#term-石膏">石膏<span class="tag" style="margin-left:.3rem">5</span></a></li><li><a href="../../../../联动对照.html#term-白术">白术<span class="tag" style="margin-left:.3rem">5</span></a></li><li><a href="../../../../联动对照.html#term-黄芩">黄芩<span class="tag" style="margin-left:.3rem">4</span></a></li><li><a href="../../../../联动对照.html#term-人参">人参<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-头痛">头痛<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-葛根">葛根<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-咳嗽">咳嗽<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记1-14.html">JT叔叔伤寒论笔记1-14</a></li><li><span class="tag">中医参考书籍</span><a href="JT叔叔伤寒论笔记2-1-2.html">JT叔叔伤寒论笔记2-1-2</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[徒手治百病].余茂基.扫描版.html">[徒手治百病].余茂基.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版.html">[现代名中医股骨头坏死治疗绝技].吴大真等.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="更新资料/[神奇的中医八大名方].宋乃光.扫描版.html">[神奇的中医八大名方].宋乃光.扫描版</a></li><li><span class="tag">中医参考书籍</span><a href="三部六病脉象观 档.html">三部六病脉象观</a></li><li><span class="tag">中医参考书籍</span><a href="中医象数思维是提高悟性的关键档.html">中医象数思维是提高悟性的关键</a></li><li><span class="tag">中医参考书籍</span><a href="伤寒论师承课堂实录1-24.html">伤寒论师承课堂实录1-24</a></li></ul></section>
+  <nav class="pager"><a href="针灸大成  [明]杨继洲.html">← 针灸大成 [明]杨继洲</a><a href="阴阳为纲  分万病上———郑钦安学术思想探讨之一.html">阴阳为纲 分万病上———郑钦安学术思想探讨之一 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 2 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>

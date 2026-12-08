@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倪海厦病机十九条</title><style>
+:root{
+  --desk:#e4dac7; --paper:#f8f3e6; --card:#fffdf6; --ink:#2c2620; --ink2:#6d6152;
+  --line:#ddd0b8; --rule:#b7a486; --accent:#9c3a20; --accent-dark:#7c2d15;
+  --gold:#b3873a; --sidebar-w:300px; --warn:#a4551b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.75;
+  font-family:"Noto Serif SC","Source Han Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  background-color:var(--desk);
+  background-image:radial-gradient(1100px 480px at 50% -8%,#efe7d4 0%,var(--desk) 62%)}
+::selection{background:rgba(156,58,32,.18)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--gold));pointer-events:none}
+.overlay{position:fixed;inset:0;background:rgba(46,40,28,.42);opacity:0;pointer-events:none;transition:.25s;z-index:84}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(122,102,64,.028) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,#f8f3e6 0%,#f0e7d1 100%);
+  border:1px solid #d9cbae;border-radius:12px;box-shadow:0 1px 3px rgba(70,55,30,.10),0 14px 40px rgba(70,55,30,.16)}
+.shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh;align-items:start}
+.toc{background:#f8f3e6;border-right:1px solid #d9cbae;padding:1.1rem .9rem;height:100vh;overflow-y:auto;
+  position:sticky;top:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.toc-head{font-size:1rem;margin-bottom:.6rem;color:var(--accent-dark)}
+.toc-head small{display:block;color:var(--ink2);font-weight:400;margin-top:.2rem}
+.close-x{display:none;position:absolute;top:.1rem;right:.2rem;background:none;border:none;font-size:1.15rem;color:var(--ink2);cursor:pointer}
+.toc input{width:100%;padding:.5rem .7rem;border:1px solid #d9cbae;border-radius:8px;background:#fffdf6;
+  font-size:.85rem;margin-bottom:.5rem;outline:none}
+.toc input:focus{border-color:var(--accent)}
+#toc-list{list-style:none;margin:0;padding:0}
+#toc-list li{margin:0}
+#toc-list a{display:block;padding:.3rem .45rem;border-radius:6px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;line-height:1.4}
+#toc-list a.lv1{font-weight:600;color:var(--accent-dark);margin-top:.35rem}
+#toc-list a.lv2{font-size:.78rem;color:#8a7a63;padding-left:1rem}
+#toc-list a:hover{background:#f0e6cd}
+#toc-list a.active{background:#f6e7d2;color:var(--accent-dark)}
+#toc-list span.lv1,#toc-list span.lv2{display:block;padding:.3rem .45rem;font-size:.82rem;
+  line-height:1.4;color:#9a8b74;cursor:default}
+#toc-list span.lv1{font-weight:600;margin-top:.35rem}
+#toc-list span.lv2{font-size:.78rem;padding-left:1rem}
+#toc-list .toc-empty{font-size:.78rem;color:#9a8b74;line-height:1.7;padding:.3rem .45rem}
+main{width:100%;max-width:54rem;margin:14px auto;align-self:start;padding:0 2.2rem 8rem}
+.hero{text-align:center;padding:3rem 0 1.6rem;border-bottom:3px double var(--rule)}
+.hero h1{font-size:1.9rem;letter-spacing:.12em;margin:0 0 .5rem;color:var(--accent-dark)}
+.hero .sub{color:var(--ink2);font-size:.86rem;letter-spacing:.05em}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.badge{font-size:.74rem;padding:.2em .7em;border-radius:999px;border:1px solid #c9b185;color:var(--ink2);background:#fffdf6}
+.badge.ocr{border-color:#c98a5a;color:var(--warn);background:#fdf3e6}
+.badge.bad{border-color:#b04a3a;color:#8c2f1e;background:#fbeae6}
+.banner{margin:1.4rem 0;padding:.85rem 1.1rem;border-left:4px solid var(--warn);background:#fdf3e6;
+  color:#6b4a24;font-size:.85rem;line-height:1.7;border-radius:6px;font-family:-apple-system,"PingFang SC",sans-serif}
+.banner a{color:var(--accent-dark)}
+.page-marker{text-align:center;margin:2.2rem 0 1rem;scroll-margin-top:1rem}
+.page-marker span{font-size:.72rem;color:#a2937c;letter-spacing:.15em;
+  border-top:1px solid #e0d3b4;display:inline-block;padding-top:.35rem;min-width:7rem}
+.prose h2{font-size:1.35rem;line-height:1.5;color:var(--accent-dark);margin:2.6rem 0 1rem;
+  scroll-margin-top:1rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.prose h3{font-size:1.08rem;color:var(--ink);margin:1.8rem 0 .8rem;scroll-margin-top:1rem;letter-spacing:.04em}
+.prose p{margin:0 0 .95em;text-indent:2em;text-align:justify;line-height:1.95}
+.prose p.garble{color:#8a7a63;font-size:.9em;text-indent:0}
+.prose div.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  padding:.75em 1em;margin:1.1em 0;font-size:.88em;color:var(--ink2);border-radius:6px;line-height:1.8}
+.related{margin-top:3.5rem;border-top:1px dashed var(--line);padding-top:1.5rem}
+.related h2{font-size:1.1rem;color:var(--accent-dark);border-left:4px solid var(--gold);padding-left:.8rem}
+.related ul{list-style:none;padding:0;margin:.8rem 0}
+.related li{padding:.35rem 0;border-bottom:1px dotted #ece0c6}
+.related a{color:var(--ink);text-decoration:none;font-size:.88rem}
+.related a:hover{color:var(--accent-dark)}
+.related .tag{display:inline-block;font-size:.7rem;color:var(--gold);margin-right:.4rem}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px dashed var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif}
+.pager a{color:var(--accent-dark);text-decoration:none;font-size:.88rem;max-width:46%}
+.pager .dim{color:#b3a58c;pointer-events:none}
+#fab-top{position:fixed;right:18px;bottom:18px;z-index:70;display:none;width:44px;height:44px;border:none;
+  border-radius:50%;cursor:pointer;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{text-align:center;color:#a2937c;font-size:.8rem;padding:2rem 0 3rem}
+@media(max-width:860px){
+  .shell{display:block}
+  #toc-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:88;
+    writing-mode:vertical-rl;text-orientation:upright;padding:16px 9px;border:none;cursor:pointer;
+    border-radius:0 12px 12px 0;background:linear-gradient(160deg,#9c3a20,#c05a2e);color:#fff;
+    font-size:.85rem;font-weight:700;letter-spacing:.3em;box-shadow:3px 0 16px rgba(156,58,32,.35)}
+  .toc{position:fixed;top:0;left:0;width:min(84vw,340px);z-index:86;height:100vh;
+    transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:4px 0 30px rgba(60,50,30,.3)}
+  .toc.open{transform:none}
+  .close-x{display:block}
+  main{max-width:700px;margin:10px auto;padding:0 1.2rem 7rem}
+  .hero h1{font-size:1.5rem}
+  .prose p{line-height:2}
+}
+@media print{
+  #progress,.overlay,.toc,#toc-toggle,#fab-top,.pager,.related{display:none!important}
+  body{background:#fff}.sheet{border:none;box-shadow:none;max-width:none;margin:0;border-radius:0}
+}
+</style></head><body>
+<div id="progress"></div><div class="overlay"></div>
+<button id="toc-toggle">目录</button>
+<div class="shell">
+<aside class="toc">
+  <button class="close-x">×</button>
+  <div class="toc-head">文集与评论<small>倪海厦病机十九条</small></div>
+  <input id="toc-search" type="text" placeholder="检索章节…">
+  <ul id="toc-list"><li><a class="lv2" href="#sec-1">(9)诸禁鼓傈，如丧神守，皆属于火</a></li></ul>
+</aside>
+<main><div class="sheet">
+  <header class="hero">
+    <h1>倪海厦病机十九条</h1>
+    <div class="sub">专题文章、事实评论、疾病专题、讲稿随笔与真言。</div>
+    <div class="badges"><span class="badge">文集与评论</span><span class="badge">2 页</span></div>
+  </header>
+  
+  <div class="prose">
+  <p>倪海厦-病机十九条</p>
+<p>《汉唐中医》倪海厦   2009-07-20 18:18  阅读141  评论0  字号： 大大中中小小病机十九条22009-06-12 13:42这是“寒则收引”的病机，此寒乃由阳虚气衰，产热不足，而致血行凝涩，毛窍收缩，筋肉不仁。肾乃人身阳气之本，十二经脉五脏六腑生气之源，故这种由内而生的寒，根源在肾</p>
+<p>所谓“寒从中生”，即指由肾阳虚引起的虚寒证而言，多见于久病重病。如《伤寒论》“少阴病，恶寒身蜷不利，手足逆冷者不治”，即属肾阳虚衰，命火不足，阳虚生寒，引起“收引”</p>
+<p>现象的典型例证</p>
+<p>(3)诸气𪱥郁，皆属于肺。𪱥，气逆喘急；郁，痞闷。一般表现气急喘息、胸部闷塞等症，多属肺的病变。《素问·生气通天论》说：“诸气者，皆属于肺。”因肺主气，司呼吸，所以肺的病变以气失宣肃为主。它既可因感受外邪而致肺气失宣，或痰浊所阻而肃降失职，也可由于宗气鼓动无力而使肺气虚弱所致</p>
+<p>(4)诸湿肿满，皆属于脾。肿，即浮肿，指体内水液潴留，泛溢肌肤，或四肢浮肿为主的病证</p>
+<p>满，即胀满，以脘腹痞满或腹部胀大为主症。导致浮肿和胀满的原因很多，且多与肺脾肾等脏有关，但因湿邪所致者则多属于脾。一般水湿潴留所致的浮肿胀满等病症，多属脾的病变</p>
+<p>由于脾虚不能为胃行其津液，以致津液不能正常敷布，成为湿浊内停的病机，故出现水肿，痰饮，痞胀腹满等病症</p>
+<p>①掉眩：掉，摇也，指肢体不自主地摇摆或震颤；眩，眩晕，指视物动幻不定。②收引：收，收缩；引，牵引，拘急。收引，谓肢体蜷缩、屈曲不伸的症状。③膝部：即胸闷喘息。𪱥，气逆喘急；郁，痞闷，④瞀（mào 音冒）瘛：瞀，昏闷不清；瘛，抽搐。 ⑤厥同泄:厥，指手足逆冷或昏厥的厥证；固，二便不通；泄，二便泻利不禁。⑥禁鼓栗：禁，通“噤”,指牙关紧闭；鼓，击也，此指上下牙齿叩击；栗，战果，即身体战抖。⑦如丧神守:形容鼓颔战栗而不能自控。 ⑧躁狂越：躁,躁扰不宁；狂，语言行为错乱；越，举止越常。⑨暴强直：</p>
+<p>暴，猝然；强直，筋脉拘挛，身体强直不能屈伸。⑩胕肿:皮肉肿胀溃烂。胕,通“腐”。（11）</p>
+<p>转反戾：指筋脉拘挛所致的多种症状。转，扭转；反，背反张；戾，身体曲而不直。（12）</p>
+<p>澄澈清冷：形容水液清稀而寒冷。（13）暴注下迫：暴注，急剧的腹泻；下迫，指欲便不能，肛门窘迫疼痛，即里急后重。（14）各司其属：掌握各种病象的病机归属。司,掌握；属，归属、隶属，即病机。（15）必先五胜:必须首先掌握天之五气与人之五脏之气的五行更胜关系</p>
+<p>五胜，五行之气更替相胜</p>
+<p>(5)诸痛痒疮，皆属于心。痛，疼痛；痒，搔痒；疮，疮疡。一般表现为红肿欣热疼痛、瘙痒的疮疡，多属于心的病变。如李中梓说：“热甚则疮疼，热微则疮痒。”因此，疮之痛者，乃由心火亢而血热壅滞，腐化成脓，故痛多与红肿灼热一起出现，如疖、疔、痈之类。疮之痒者，也可因血热，但更多属血虚而肌肤失养，血燥生风，故皮肤干燥，脱屑，瘙痒，多见于风疹块，丘疹，慢性湿疹，血风疮之类。心主血，故一般疮疡之痛或痒，多属心血热或心血虚，而疔疮走黄，疮毒攻心等变证更与心火血热相关</p>
+<p>(6)诸厥固泄，皆属于下。厥，逆也，指阴阳气血逆乱引致四肢逆冷或昏厥。固，二便不通，即大便秘结与小便癃闭。泄，二便失禁，即泄泻和小便失禁。下焦包括肝、肾、膀胱、肠等脏腑。肝主疏泄，调畅全身气机；肾主藏精，内舍真阴真阳，开窍于二阴;膀胱主藏尿排尿；大肠传导糟粕。厥乃气机逆乱，阴阳气不相顺接所致的昏厥或四肢厥冷之病，其发病常与肝气上逆或肾之精气阴阳失调有关。《灵枢·营卫生会》曰：“下焦如渎。”主出，若下焦排泄功能失常，则可导致二便不通或失禁之症。所以说多种昏厥、四肢厥冷、二便不通或失禁的病证，大都属于下焦的病变</p>
+<p>(7)诸痿喘呕，皆属于上。痿，痿躄，指肢体萎缩废用的病证。上，此指上、中二焦，包括心、肺、脾、胃诸脏腑。心主血脉，肺朝百脉助心行血，脾胃为后天之本，气血生化之源。若心、肺功能失常，则气血不能正常敷布；脾胃运化失司，则气血生化乏源，均可导致肢体失去气血濡养而生痿病。故《素问·痿论》说： “五脏因肺热叶焦，发为痿躄。”“阳明虚则宗筋纵，带脉不引，故足痿不用也。”喘乃肺之宣降失常所致，《诸病源候论·上气鸣息候》说：“肺主于气，邪乘于肺则肺胀，胀则肺管不利，不利则气道涩，故气上喘逆，鸣息不通。”呕吐，乃胃气上逆之证，胃体阳用阴，以降为顺，胃气上逆则呕。故多种痿、喘、呕病，大多属于上、中二焦的病变</p>
+<p>(8)诸热瞀瘛，皆属于火。瞀，神志昏乱；瘛，手足抽搐、筋脉拘急。张介宾曰：“邪热伤神则瞀，亢阳伤血则瘛，故皆属于火。”一般热证而见神志昏乱，抽搐痉挛症状，多属化火的病变。本条指出了热极生风而抽掣以及火热内扰心神的病机，是临床常见的一种证型，如阳明热甚则神昏谵妄，温病热入营分或逆传心包亦均会出现上述证候</p>
+<h3 id="sec-1">(9)诸禁鼓傈，如丧神守，皆属于火</h3>
+  </div>
+  <section class="related"><h2>本册主题词（跨册串读）</h2><ul><li><a href="../../../../联动对照.html#term-气血">气血<span class="tag" style="margin-left:.3rem">5</span></a></li><li><a href="../../../../联动对照.html#term-阴阳">阴阳<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-阳气">阳气<span class="tag" style="margin-left:.3rem">3</span></a></li><li><a href="../../../../联动对照.html#term-五行">五行<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-脏腑">脏腑<span class="tag" style="margin-left:.3rem">2</span></a></li><li><a href="../../../../联动对照.html#term-湿疹">湿疹<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-便秘">便秘<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-腹泻">腹泻<span class="tag" style="margin-left:.3rem">1</span></a></li><li><a href="../../../../联动对照.html#term-眩晕">眩晕<span class="tag" style="margin-left:.3rem">1</span></a></li></ul></section><section class="related"><h2>同册篇目</h2><ul><li><span class="tag">文集与评论</span><a href="../【03】倪海厦事实评论/01事实评论一.html">01事实评论一</a></li><li><span class="tag">文集与评论</span><a href="../【03】倪海厦事实评论/02事实评论二.html">02事实评论二</a></li><li><span class="tag">文集与评论</span><a href="../【03】倪海厦事实评论/03事实评论三.html">03事实评论三</a></li><li><span class="tag">文集与评论</span><a href="《梁冬对话倪海厦七讲合集》.html">《梁冬对话倪海厦七讲合集》</a></li><li><span class="tag">文集与评论</span><a href="../【02】倪海厦专题/乳癌篇.html">乳癌篇</a></li><li><span class="tag">文集与评论</span><a href="倪師講解針灸（橫版-至dvd2孔最）.html">倪师讲解针灸（横版-至dvd2孔最）</a></li><li><span class="tag">文集与评论</span><a href="倪海厦36条真言.html">倪海厦36条真言</a></li><li><span class="tag">文集与评论</span><a href="【文】倪海厦文集(2006年06月06日).html">倪海厦文集(2006年06月06日)</a></li></ul></section>
+  <nav class="pager"><a href="倪海廈汉唐中医文章全集1.html">← 倪海厦汉唐中医文章全集1</a><a href="倪海厦针灸课笔记01开篇.html">倪海厦针灸课笔记01开篇 →</a></nav>
+  <footer>倪海厦文献文库 · 离线阅读版 · 共 2 页 · 文本仅作学习整理，版权归原作者与出版方</footer>
+</div></main>
+</div>
+<button id="fab-top" title="回到顶部">↑</button>
+<script>
+const toc=document.getElementById('toc-list');
+const toggle=document.getElementById('toc-toggle');
+const drawer=document.querySelector('.toc');
+const overlay=document.querySelector('.overlay');
+function openToc(){drawer.classList.add('open');overlay.classList.add('show')}
+function closeToc(){drawer.classList.remove('open');overlay.classList.remove('show')}
+if(toggle)toggle.onclick=openToc;
+overlay.onclick=closeToc;
+document.querySelector('.close-x').onclick=closeToc;
+const search=document.getElementById('toc-search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  toc.querySelectorAll('li').forEach(li=>{
+    const a=li.querySelector('a'); if(!a)return;
+    li.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none';
+  });
+});
+// 滚动进度 + scrollspy
+const prog=document.getElementById('progress');
+const links=[...toc.querySelectorAll('a[href^="#"]')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...document.querySelectorAll('h2[id],h3[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s;else break}
+  links.forEach(a=>a.classList.remove('active'));
+  if(cur&&map.has(cur.id)){map.get(cur.id).classList.add('active');map.get(cur.id).closest('li').style.display=''}
+},{passive:true});
+const fab=document.getElementById('fab-top');
+addEventListener('scroll',()=>{fab.style.display=scrollY>500?'block':'none'},{passive:true});
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>
